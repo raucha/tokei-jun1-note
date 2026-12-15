@@ -574,11 +574,11 @@
         const condVar = Math.max(0.02, 1 - rho * rho);
         const condSd = Math.sqrt(condVar);
 
-        const W = 660, H = 235;
+        const W = 640, H = 290;
         const root = S.svg(W, H);
-        // Left: 2D bivariate normal contours
-        const p1 = S.makePlot(320, H, { l: 42, r: 12, t: 22, b: 36 }, [-3.2, 3.2], [-3.2, 3.2]);
-        S.drawAxes(root, p1, { xLabel: "X1", yLabel: "X2", xTicks: 6, yTicks: 6 });
+        // Left: 2D bivariate normal contours (exact 1:1 scale)
+        const p1 = S.makePlot(286, H, { l: 42, r: 12, t: 22, b: 36 }, [-3.2, 3.2], [-3.2, 3.2]);
+        S.drawAxes(root, p1, { xLabel: "X1", yLabel: "X2", xTicks: 4, yTicks: 4 });
         // Regression line E[X2|X1] = rho * X1
         S.el("line", { x1: p1.sx(-3), y1: p1.sy(-3 * rho), x2: p1.sx(3), y2: p1.sy(3 * rho), stroke: C.green, "stroke-width": 1.6, "stroke-dasharray": "4 3" }, root);
         // Contours at Mahalanobis r = 1, 2
@@ -597,8 +597,8 @@
         S.text(root, 170, 14, "標準2変量正規の等高線と切断線", { "font-size": 10.5 });
 
         // Right: Conditional density X2 | X1=x1 vs Marginal N(0,1)
-        const g2 = S.el("g", { transform: "translate(340,0)" }, root);
-        const p2 = S.makePlot(310, H, { l: 42, r: 14, t: 22, b: 36 }, [-3.5, 3.5], [0, 1.05]);
+        const g2 = S.el("g", { transform: "translate(304,0)" }, root);
+        const p2 = S.makePlot(326, H, { l: 42, r: 14, t: 22, b: 36 }, [-3.5, 3.5], [0, 1.05]);
         S.drawAxes(g2, p2, { xLabel: "X2", yLabel: "密度", xTicks: 6, yTicks: 4 });
         const mPts = [], cPts = [];
         for (let i = 0; i <= 140; i++) {

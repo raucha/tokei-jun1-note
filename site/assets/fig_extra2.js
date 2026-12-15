@@ -389,10 +389,10 @@
         const yx = len * Math.cos(rad), yy = len * Math.sin(rad);
         const r2 = Math.cos(rad) ** 2;
 
-        const W = 640, H = 225;
+        const W = 392, H = 376;
         const root = S.svg(W, H);
-        const plot = S.makePlot(W, H, { l: 48, r: 24, t: 20, b: 36 }, [-1, 11.5], [-0.5, 10.5]);
-        S.drawAxes(root, plot, { xLabel: "計画行列の列空間 Col(X) 方向", yLabel: "直交補空間方向" });
+        const plot = S.makePlot(W, H, { l: 48, r: 24, t: 20, b: 36 }, [-1, 11], [-1, 11]);
+        S.drawAxes(root, plot, { xLabel: "計画行列の列空間 Col(X) 方向", yLabel: "直交補空間方向", xTicks: 6, yTicks: 6 });
 
         // Base subspace line
         S.el("line", { x1: plot.sx(0), y1: plot.sy(0), x2: plot.sx(11), y2: plot.sy(0), stroke: C.gray, "stroke-width": 2 }, root);

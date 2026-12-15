@@ -447,7 +447,7 @@
       let radius = 1.6;
       const bHat = [1.0, 2.6];
       const draw = () => {
-        const W = 660, H = 260;
+        const W = 636, H = 300;
         const root = S.svg(W, H);
         // Solve 2D constrained RSS numerically on boundary for crisp accuracy
         // Q(b) = (b1 - b1h)^2 + 0.5*(b2 - b2h)^2 + 0.6*(b1-b1h)*(b2-b2h)
@@ -484,8 +484,8 @@
 
         const drawPanel = (tx, title, mode, best, bestVal) => {
           const g = S.el("g", { transform: `translate(${tx},0)` }, root);
-          const plot = S.makePlot(315, H, { l: 42, r: 16, t: 24, b: 36 }, [-2.5, 3.2], [-2.0, 3.5]);
-          S.drawAxes(g, plot, { xLabel: "β1", yLabel: "β2", xTicks: 5, yTicks: 5 });
+          const plot = S.makePlot(298, H, { l: 42, r: 16, t: 24, b: 36 }, [-2.5, 3.5], [-2.5, 3.5]);
+          S.drawAxes(g, plot, { xLabel: "β1", yLabel: "β2", xTicks: 6, yTicks: 6 });
           // Zero axes
           S.el("line", { x1: plot.sx(0), y1: plot.p.t, x2: plot.sx(0), y2: plot.p.t + plot.ph, stroke: C.axis, "stroke-width": 1 }, g);
           S.el("line", { x1: plot.p.l, y1: plot.sy(0), x2: plot.p.l + plot.pw, y2: plot.sy(0), stroke: C.axis, "stroke-width": 1 }, g);
@@ -522,7 +522,7 @@
         };
 
         drawPanel(0, "リッジ回帰（L2: β1² + β2² ≤ s²）", "l2", bestL2, minL2);
-        drawPanel(335, "ラッソ回帰（L1: |β1| + |β2| ≤ s）", "l1", bestL1, minL1);
+        drawPanel(328, "ラッソ回帰（L1: |β1| + |β2| ≤ s）", "l1", bestL1, minL1);
 
         stage.innerHTML = "";
         stage.appendChild(root);
@@ -673,20 +673,37 @@
         const projVar = wx * wx * sxx + 2 * wx * wy * sxy + wy * wy * syy;
         const residVar = Math.max(0, totalVar - projVar);
 
-        const W = 640, H = 260;
+        const W = 430, H = 414;
         const root = S.svg(W, H);
-        const plot = S.makePlot(W, H, { l: 48, r: 20, t: 18, b: 36 }, [-5.5, 5.5], [-4.0, 4.0]);
-        S.drawAxes(root, plot, { xLabel: "x1（中心化済）", yLabel: "x2（中心化済）", xTicks: 6, yTicks: 4 });
+        const plot = S.makePlot(W, H, { l: 48, r: 22, t: 18, b: 36 }, [-6, 6], [-6, 6]);
+        S.drawAxes(root, plot, { xLabel: "x1（中心化済）", yLabel: "x2（中心化済）", xTicks: 6, yTicks: 6 });
+        // Origin reference lines
+        S.el("line", { x1: plot.sx(0), y1: plot.p.t, x2: plot.sx(0), y2: plot.p.t + plot.ph, stroke: C.axis, "stroke-width": 0.9, opacity: 0.4 }, root);
+        S.el("line", { x1: plot.p.l, y1: plot.sy(0), x2: plot.p.l + plot.pw, y2: plot.sy(0), stroke: C.axis, "stroke-width": 0.9, opacity: 0.4 }, root);
 
-        // Projection line
-        S.el("line", { x1: plot.sx(-6 * wx), y1: plot.sy(-6 * wy), x2: plot.sx(6 * wx), y2: plot.sy(6 * wy), stroke: C.navy, "stroke-width": 2.2 }, root);
+        // Projection line clipped neatly to [-5.8, 5.8]^2
+        const tLim = 5.8 / Math.max(Math.abs(wx), Math.abs(wy), 1e-6);
+        S.el("line", { x1: plot.sx(-tLim * wx), y1: plot.sy(-tLim * wy), x2: plot.sx(tLim * wx), y2: plot.sy(tLim * wy), stroke: C.navy, "stroke-width": 2.2 }, root);
+        let maxResid = -1, markPt = null;
         pts.forEach(([x, y]) => {
           const z = x * wx + y * wy;
           const px = z * wx, py = z * wy;
-          S.el("line", { x1: plot.sx(x), y1: plot.sy(y), x2: plot.sx(px), y2: plot.sy(py), stroke: C.red, "stroke-width": 0.9, opacity: 0.5 }, root);
-          S.el("circle", { cx: plot.sx(x), cy: plot.sy(y), r: 3.3, fill: C.navy, opacity: 0.78 }, root);
-          S.el("circle", { cx: plot.sx(px), cy: plot.sy(py), r: 2.3, fill: C.red }, root);
+          const d = Math.hypot(x - px, y - py);
+          if (d > maxResid) { maxResid = d; markPt = { x, y, px, py, d }; }
+          S.el("line", { x1: plot.sx(x), y1: plot.sy(y), x2: plot.sx(px), y2: plot.sy(py), stroke: C.red, "stroke-width": 1.0, opacity: 0.55 }, root);
+          S.el("circle", { cx: plot.sx(x), cy: plot.sy(y), r: 3.4, fill: C.navy, opacity: 0.82 }, root);
+          S.el("circle", { cx: plot.sx(px), cy: plot.sy(py), r: 2.4, fill: C.red }, root);
         });
+        // Draw right-angle symbol at the foot of the longest residual segment
+        if (markPt && markPt.d > 0.45) {
+          const { x, y, px, py, d } = markPt;
+          const nx = (x - px) / d, ny = (y - py) / d;
+          const sz = 0.30;
+          const a = [px + sz * wx, py + sz * wy];
+          const b = [px + sz * wx + sz * nx, py + sz * wy + sz * ny];
+          const c = [px + sz * nx, py + sz * ny];
+          S.el("path", { d: S.curvePath(plot, [a, b, c]), fill: "none", stroke: C.red, "stroke-width": 1.3 }, root);
+        }
 
         stage.innerHTML = "";
         stage.appendChild(root);

@@ -27,7 +27,7 @@
           return ll1 - ll2;
         };
 
-        const W = 640, H = 260;
+        const W = 468, H = 376;
         const root = S.svg(W, H);
         const plot = S.makePlot(W, H, { l: 48, r: 20, t: 20, b: 36 }, [-5, 5], [-4, 4]);
         S.drawAxes(root, plot, { xLabel: "x1", yLabel: "x2", xTicks: 5, yTicks: 4 });
@@ -156,7 +156,7 @@
           return acc + (x - c[0]) ** 2 + (y - c[1]) ** 2;
         }, 0);
 
-        const W = 640, H = 255;
+        const W = 406, H = 394;
         const root = S.svg(W, H);
         const plot = S.makePlot(W, H, { l: 46, r: 20, t: 18, b: 36 }, [0, 10], [0, 10]);
         S.drawAxes(root, plot, { xLabel: "x1", yLabel: "x2", xTicks: 5, yTicks: 5 });
@@ -227,10 +227,11 @@
         }));
         const vm = varimax(rot);
 
-        const W = 640, H = 260;
+        const W = 410, H = 394;
         const root = S.svg(W, H);
-        const plot = S.makePlot(W, H, { l: 50, r: 20, t: 18, b: 36 }, [-1.05, 1.05], [-1.05, 1.05]);
+        const plot = S.makePlot(W, H, { l: 50, r: 20, t: 18, b: 36 }, [-1.1, 1.1], [-1.1, 1.1]);
         S.drawAxes(root, plot, { xLabel: "第1因子負荷量 λ1", yLabel: "第2因子負荷量 λ2", xTicks: 4, yTicks: 4 });
+        S.el("circle", { cx: plot.sx(0), cy: plot.sy(0), r: plot.sx(1) - plot.sx(0), fill: "none", stroke: C.grid, "stroke-dasharray": "4 3", "stroke-width": 1.3 }, root);
         S.el("line", { x1: plot.sx(0), y1: plot.p.t, x2: plot.sx(0), y2: plot.p.t + plot.ph, stroke: C.axis, "stroke-width": 1.2 }, root);
         S.el("line", { x1: plot.p.l, y1: plot.sy(0), x2: plot.p.l + plot.pw, y2: plot.sy(0), stroke: C.axis, "stroke-width": 1.2 }, root);
 

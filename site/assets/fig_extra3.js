@@ -41,19 +41,22 @@
         const wx = Math.cos(rad), wy = Math.sin(rad);
         const jCur = scoreJ(rad);
 
-        const W = 640, H = 240;
+        const W = 430, H = 414;
         const root = S.svg(W, H);
-        const plot = S.makePlot(W, H, { l: 46, r: 20, t: 18, b: 36 }, [-4.5, 4.5], [-3.8, 3.8]);
-        S.drawAxes(root, plot, { xLabel: "x1", yLabel: "x2" });
-        S.el("line", { x1: plot.sx(-4.2 * wx), y1: plot.sy(-4.2 * wy), x2: plot.sx(4.2 * wx), y2: plot.sy(4.2 * wy), stroke: C.ink, "stroke-width": 1.8 }, root);
+        const plot = S.makePlot(W, H, { l: 48, r: 22, t: 18, b: 36 }, [-5, 5], [-5, 5]);
+        S.drawAxes(root, plot, { xLabel: "x1", yLabel: "x2", xTicks: 5, yTicks: 5 });
+        const tLim = 4.8 / Math.max(Math.abs(wx), Math.abs(wy), 1e-6);
+        S.el("line", { x1: plot.sx(-tLim * wx), y1: plot.sy(-tLim * wy), x2: plot.sx(tLim * wx), y2: plot.sy(tLim * wy), stroke: C.ink, "stroke-width": 1.8 }, root);
         g1.forEach(([x, y]) => {
           const z = x * wx + y * wy;
-          S.el("circle", { cx: plot.sx(x), cy: plot.sy(y), r: 3.6, fill: C.navy, opacity: 0.78 }, root);
+          S.el("line", { x1: plot.sx(x), y1: plot.sy(y), x2: plot.sx(z * wx), y2: plot.sy(z * wy), stroke: C.navy, "stroke-width": 0.8, opacity: 0.35 }, root);
+          S.el("circle", { cx: plot.sx(x), cy: plot.sy(y), r: 3.6, fill: C.navy, opacity: 0.82 }, root);
           S.el("circle", { cx: plot.sx(z * wx), cy: plot.sy(z * wy), r: 2.5, fill: C.navy }, root);
         });
         g2.forEach(([x, y]) => {
           const z = x * wx + y * wy;
-          S.el("circle", { cx: plot.sx(x), cy: plot.sy(y), r: 3.6, fill: C.red, opacity: 0.78 }, root);
+          S.el("line", { x1: plot.sx(x), y1: plot.sy(y), x2: plot.sx(z * wx), y2: plot.sy(z * wy), stroke: C.red, "stroke-width": 0.8, opacity: 0.35 }, root);
+          S.el("circle", { cx: plot.sx(x), cy: plot.sy(y), r: 3.6, fill: C.red, opacity: 0.82 }, root);
           S.el("circle", { cx: plot.sx(z * wx), cy: plot.sy(z * wy), r: 2.5, fill: C.red }, root);
         });
 
@@ -379,10 +382,10 @@
         }
         const stress = Math.sqrt(num / den);
 
-        const W = 640, H = 225;
+        const W = 410, H = 394;
         const root = S.svg(W, H);
-        const plot = S.makePlot(W, H, { l: 48, r: 20, t: 20, b: 36 }, [-4.2, 4.2], [-3.8, 3.8]);
-        S.drawAxes(root, plot, { xLabel: "MDS 第1軸", yLabel: "MDS 第2軸" });
+        const plot = S.makePlot(W, H, { l: 48, r: 22, t: 18, b: 36 }, [-4.2, 4.2], [-4.2, 4.2]);
+        S.drawAxes(root, plot, { xLabel: "MDS 第1軸", yLabel: "MDS 第2軸", xTicks: 4, yTicks: 4 });
         for (let i = 0; i < pts.length - 1; i++) {
           S.el("line", { x1: plot.sx(pts[i].x), y1: plot.sy(pts[i].y), x2: plot.sx(pts[i + 1].x), y2: plot.sy(pts[i + 1].y), stroke: C.grid, "stroke-width": 1.5 }, root);
         }
