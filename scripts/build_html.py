@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build static HTML textbook with 100 inline interactive figures from Markdown sources."""
 import html
+import json
 import re
 from pathlib import Path
+from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -117,6 +119,15 @@ def build_sidebar(current_rel: str, depth: int) -> str:
         f'<a class="sidebar-brand" href="{prefix}index.html">'
         f"統計検定準1級 学習テキスト"
         f"<small>全33章・100点のインタラクティブ図版</small></a>",
+        '<div class="sidebar-search">'
+        '<div class="search-input-wrap">'
+        '<input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索">'
+        '<button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button>'
+        "</div>"
+        '<div id="site-search-meta" class="search-meta" hidden></div>'
+        '<div id="site-search-results" class="search-results" hidden></div>'
+        "</div>",
+        '<div id="sidebar-toc-wrap">',
         '<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">',
     ]
     for rel, label in [
@@ -140,13 +151,17 @@ def build_sidebar(current_rel: str, depth: int) -> str:
         cls = ' class="active"' if current_rel == rel else ""
         parts.append(f'<li><a href="{prefix}{rel}"{cls}>{num} {title}</a></li>')
     parts.append("</ul>")
+    parts.append("</div>")
     return "\n".join(parts)
 
 
 def wrap_page(title: str, body_html: str, current_rel: str, depth: int, extra_scripts=None) -> str:
     prefix = "../" * depth
     sidebar_html = build_sidebar(current_rel, depth)
-    scripts = [f'<script src="{prefix}assets/app.js"></script>']
+    scripts = [
+        f'<script src="{prefix}assets/search_index.js"></script>',
+        f'<script src="{prefix}assets/app.js"></script>',
+    ]
     if extra_scripts:
         for sc in extra_scripts:
             scripts.append(f'<script src="{prefix}assets/{sc}"></script>')
@@ -164,7 +179,7 @@ def wrap_page(title: str, body_html: str, current_rel: str, depth: int, extra_sc
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {{delimiters:[{{left:'$$',right:'$$',display:true}},{{left:'$',right:'$',display:false}}], throwOnError:false}});"></script>
 </head>
-<body>
+<body data-root="{prefix}">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
@@ -307,9 +322,101 @@ def build_index():
     (SITE / "index.html").write_text(page, encoding="utf-8")
 
 
+def add_heading_ids(html_body: str) -> str:
+    """Assign stable sec-N anchor IDs to h2 and h3 headings for direct search jumps."""
+    counter = [0]
+
+    def repl(m):
+        tag, inner = m.group(1), m.group(2)
+        counter[0] += 1
+        return f'<{tag} id="sec-{counter[0]}">{inner}</{tag}>'
+
+    return re.sub(r"<(h[23])>([\s\S]*?)</\1>", repl, html_body)
+
+
+def clean_search_text(raw: str) -> str:
+    """Normalize LaTeX math and HTML text into readable, searchable Japanese/ASCII text."""
+    s = raw
+    # Replace common Greek/math LaTeX macros with readable glyphs
+    repls = [
+        (r"\\chi\^2", "χ² カイ二乗"),
+        (r"\\chi", "χ カイ"),
+        (r"\\sigma", "σ"), (r"\\mu", "μ"), (r"\\lambda", "λ"),
+        (r"\\beta", "β"), (r"\\alpha", "α"), (r"\\theta", "θ"),
+        (r"\\rho", "ρ"), (r"\\pi", "π"), (r"\\phi", "φ"),
+        (r"\\tau", "τ"), (r"\\varepsilon|\\epsilon", "ε"),
+        (r"\\Sigma", "Σ"), (r"\\Omega", "Ω"), (r"\\Lambda", "Λ"),
+        (r"\\Delta", "Δ"), (r"\\times", "×"),
+        (r"\\text\{([^}]*)\}|\\mathrm\{([^}]*)\}|\\operatorname\{([^}]*)\}", r" \1\2\3 "),
+        (r"\\[a-zA-Z]+", " "),
+        (r"[\$\{\}\^_~`\\]", " "),
+    ]
+    for pat, rep in repls:
+        s = re.sub(pat, rep, s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def extract_index_entries(page_rel: str, chapter_label: str, body_html: str, ch_code: str = None, kind_default: str = "sec"):
+    """Extract section-level and figure-level search index entries from rendered HTML."""
+    soup = BeautifulSoup(body_html, "html.parser")
+    entries = []
+
+    # 1. Interactive figure entries (for chapters and overview map)
+    if ch_code and ch_code in CHAPTER_FIGURES:
+        for _, fid, flabel in CHAPTER_FIGURES[ch_code]:
+            entries.append({
+                "p": f"{page_rel}#{fid}",
+                "c": chapter_label,
+                "s": f"図版：{flabel}",
+                "t": f"{chapter_label} インタラクティブ図 {flabel}",
+                "k": "fig",
+            })
+
+    # 2. Split by h2/h3 headings to index each section cleanly
+    h1 = soup.find("h1")
+    intro_parts = []
+    cur_sec_id = ""
+    cur_sec_title = chapter_label
+    cur_buf = []
+
+    def flush():
+        txt = clean_search_text(" ".join(cur_buf))
+        if not txt:
+            return
+        url = f"{page_rel}#{cur_sec_id}" if cur_sec_id else page_rel
+        entries.append({
+            "p": url,
+            "c": chapter_label,
+            "s": clean_search_text(cur_sec_title),
+            "t": txt[:1400],
+            "k": kind_default,
+        })
+
+    for node in soup.children:
+        if not getattr(node, "name", None):
+            continue
+        if node.name == "h1":
+            continue
+        if node.name in ("div",) and (node.get("class") == ["fig-toc"] or (node.get("id") or "").startswith("fig-")):
+            continue
+        if node.name == "nav":
+            continue
+        if node.name in ("h2", "h3"):
+            flush()
+            cur_sec_id = node.get("id", "")
+            cur_sec_title = node.get_text(" ", strip=True)
+            cur_buf = []
+        else:
+            cur_buf.append(node.get_text(" ", strip=True))
+    flush()
+    return entries
+
+
 def build_chapters():
     out_dir = SITE / "chapters"
     out_dir.mkdir(parents=True, exist_ok=True)
+    all_entries = []
     for idx, (slug, num, title, _, js_part, js_extra, _) in enumerate(CHAPTERS):
         src = ROOT / "chapters" / f"{slug}.md"
         md_text = src.read_text(encoding="utf-8")
@@ -317,23 +424,37 @@ def build_chapters():
         ch_code = slug[:2]
         body = inject_figures_inline(body, ch_code)
         body = wrap_answers_collapsible(body)
+        body = add_heading_ids(body)
         body = replace_footer_nav(body, idx)
+        rel = f"chapters/{slug}.html"
+        all_entries.extend(extract_index_entries(rel, f"{num} {title}", body, ch_code=ch_code))
         page = wrap_page(
             f"{num} {title}",
             body,
-            f"chapters/{slug}.html",
+            rel,
             depth=1,
             extra_scripts=["fig_core.js", js_part, js_extra],
         )
         (out_dir / f"{slug}.html").write_text(page, encoding="utf-8")
+    return all_entries
 
 
 def build_appendices():
     app_dir = SITE / "appendix"
     app_dir.mkdir(parents=True, exist_ok=True)
+    all_entries = []
+
     ov_md = (ROOT / "appendix" / "overview_map.md").read_text(encoding="utf-8")
     ov_md = re.sub(r"```mermaid[\s\S]*?```", '<div id="fig-overview"></div>', ov_md)
-    ov_body = render_markdown_with_math(ov_md)
+    ov_body = add_heading_ids(render_markdown_with_math(ov_md))
+    all_entries.append({
+        "p": "appendix/overview_map.html#fig-overview",
+        "c": "全体系統図と学習ルート",
+        "s": "図版：全33章インタラクティブ理論系統図",
+        "t": "全体系統図 依存関係 学習ルート ロードマップ",
+        "k": "fig",
+    })
+    all_entries.extend(extract_index_entries("appendix/overview_map.html", "全体系統図と学習ルート", ov_body, kind_default="app"))
     ov_page = wrap_page(
         "全体系統図と学習ルート",
         ov_body,
@@ -344,7 +465,8 @@ def build_appendices():
     (app_dir / "overview_map.html").write_text(ov_page, encoding="utf-8")
 
     fm_md = (ROOT / "appendix" / "formula_reference.md").read_text(encoding="utf-8")
-    fm_body = render_markdown_with_math(fm_md)
+    fm_body = add_heading_ids(render_markdown_with_math(fm_md))
+    all_entries.extend(extract_index_entries("appendix/formula_reference.html", "公式と分布の早見表", fm_body, kind_default="app"))
     search_bar = (
         '<div class="filter-bar">'
         '<input id="formula-filter" type="search" placeholder="分布名・検定名・キーワードで絞り込む（例：ポアソン、デルタ法、AIC）">'
@@ -363,7 +485,8 @@ def build_appendices():
     docs_dir = SITE / "docs"
     docs_dir.mkdir(parents=True, exist_ok=True)
     doc_md = (ROOT / "docs" / "anti_ai_writing_research.md").read_text(encoding="utf-8")
-    doc_body = render_markdown_with_math(doc_md)
+    doc_body = add_heading_ids(render_markdown_with_math(doc_md))
+    all_entries.extend(extract_index_entries("docs/anti_ai_writing_research.html", "編集規範とAI臭さ対策", doc_body, kind_default="app"))
     doc_page = wrap_page(
         "編集規範とAI臭さ対策",
         doc_body,
@@ -371,15 +494,18 @@ def build_appendices():
         depth=1,
     )
     (docs_dir / "anti_ai_writing_research.html").write_text(doc_page, encoding="utf-8")
+    return all_entries
 
 
 def main():
     build_index()
-    build_chapters()
-    build_appendices()
+    entries = build_chapters()
+    entries.extend(build_appendices())
+    idx_js = "window.SEARCH_INDEX = " + json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    (SITE / "assets" / "search_index.js").write_text(idx_js, encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
     total_figs = sum(len(v) for v in CHAPTER_FIGURES.values()) + 1
-    print(f"Built HTML textbook in {SITE} ({len(CHAPTERS) + 4} pages, {total_figs} interactive figures).")
+    print(f"Built HTML textbook in {SITE} ({len(CHAPTERS) + 4} pages, {total_figs} interactive figures, {len(entries)} search entries).")
 
 
 if __name__ == "__main__":

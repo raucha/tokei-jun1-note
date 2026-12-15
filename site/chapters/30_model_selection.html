@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
@@ -67,6 +69,7 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
@@ -115,7 +118,7 @@
 </tbody>
 </table></div>
 <p>残差平方和を最小にする基準で選ぶなら、常にすべての変数を投入した $M_4$ が勝つ。関係のない乱数データを説明変数に加えても、標本内の当てはまりは決して悪化しないためである。手元のデータに対する誤差の小ささと、これから新たに観測される未知物件の家賃を当てる精度とは別物になっている。このずれを数理的に定式化し、予測精度や真の構造の見極めに応じた選択規準を導くことがここでの主題となる。</p>
-<h2>訓練誤差と汎化誤差のバイアス分散分解</h2>
+<h2 id="sec-1">訓練誤差と汎化誤差のバイアス分散分解</h2>
 <p>未知の入力 $x_0$ に対する応答変数 $Y_0$ が、真の回帰関数 $f(x_0)$ と平均 $0$・分散 $\sigma^2$ の独立な誤差 $\varepsilon_0$ によって $Y_0 = f(x_0) + \varepsilon_0$ と生成されるとしよう。訓練データから構成した予測関数を $\hat{f}(x_0)$ と書く。手元の標本に対する平均二乗誤差 $\frac{1}{n}\sum_{i=1}^n (y_i - \hat{f}(x_i))^2$ を<strong>訓練誤差</strong>と呼び、新しいデータ $(x_0, Y_0)$ に対する期待二乗予測誤差 $E[(Y_0 - \hat{f}(x_0))^2]$ を<strong>汎化誤差</strong>と呼ぶ。</p>
 <p>汎化誤差の内部に $f(x_0)$ と $E[\hat{f}(x_0)]$ を足し引きして展開すると、誤差の発生源が3つに分かれる。まず $Y_0 - \hat{f}(x_0) = \varepsilon_0 + \bigl(f(x_0) - \hat{f}(x_0)\bigr)$ と書き、$\varepsilon_0$ が訓練データと独立で平均 $0$ である性質を使う。</p>
 <p>$$E\bigl[(Y_0 - \hat{f}(x_0))^2\bigr] = E[\varepsilon_0^2] + E\bigl[(f(x_0) - \hat{f}(x_0))^2\bigr]$$</p>
@@ -126,7 +129,7 @@
 <p>第1項 $\sigma^2$ はデータ本来のノイズであり、どれほど優れたモデルを使っても減らせない。第2項は予測関数の平均的なずれを表すバイアスの二乗であり、説明変数が不足した単純すぎるモデルでは大きくなる。第3項は訓練データの取り替えに伴う予測値の揺らぎを表す分散であり、パラメータ数が増えるほど増大する。モデルを複雑にしすぎて訓練データのノイズまで拾い込み、バイアスは小さくても分散が膨らんで汎化誤差が悪化する現象を<strong>過学習</strong>と呼ぶ。モデル選択とは、バイアスと分散の均衡点を探す作業にほかならない。</p>
 
 <div id="fig-ch30-a"></div>
-<h2>残差平方和の過小評価を補正するマローズの Cp</h2>
+<h2 id="sec-2">残差平方和の過小評価を補正するマローズの Cp</h2>
 <p>線形回帰モデル $Y = X\beta + \varepsilon$（$\varepsilon \sim N(0, \sigma^2 I_n)$、切片を含むパラメータ数 $p$）において、訓練データと同じ設計行列 $X$ の下で新たな観測値 $Y^* = X\beta + \varepsilon^*$ が得られたときの予測誤差の期待値を計算してみる。射影行列 $H = X(X^\top X)^{-1}X^\top$ を用いると予測値は $\hat{Y} = HY$ となり、真のモデルにバイアスがない場合（$E[\hat{Y}] = X\beta$）には次の関係が成り立つ。</p>
 <p>$$E\bigl[\|Y^* - \hat{Y}\|^2\bigr] = E\bigl[\|\varepsilon^* - H\varepsilon\|^2\bigr] = E[\|\varepsilon^*\|^2] + E[\|H\varepsilon\|^2]$$</p>
 <p>$\varepsilon^*$ と $\varepsilon$ が独立なため交差項は消えた。ここで $\operatorname{tr}(H) = p$ であるから、$E[\|H\varepsilon\|^2] = \sigma^2 \operatorname{tr}(H^\top H) = \sigma^2 \operatorname{tr}(H) = p\sigma^2$ となる。よって期待予測平方和は $(n + p)\sigma^2$ に等しい。</p>
@@ -142,7 +145,7 @@
 <li>$M_4$（$p = 5$）：$150.0 / 10.0 - 20 + 10 = 5.00$</li>
 </ul>
 <p>$M_1$ は $C_p = 18.00$ と $p = 2$ を大きく上回っており、変数の欠落によるバイアスが強い。$C_p$ が最小となるのは $M_3$ の $3.80$ であり、フルモデルの $5.00$ より小さい。なおフルモデル自身では定義上必ず $C_p = p$ となる点にも注意したい。</p>
-<h2>カルバック・ライブラー情報量から赤池情報量規準へ</h2>
+<h2 id="sec-3">カルバック・ライブラー情報量から赤池情報量規準へ</h2>
 <p>マローズの $C_p$ は等分散の正規線形回帰に限られる。ロジスティック回帰やポアソン回帰を含む一般の確率モデル $f(y \mid \theta)$（自由パラメータの個数 $k$）を比較するため、真の確率密度 $g(y)$ と推定された予測分布 $f(y \mid \hat{\theta})$ の隔たりを<strong>カルバック・ライブラー（KL）情報量</strong>で測る。</p>
 <p>$$D_{\text{KL}}\bigl(g \,\|\, f(\cdot \mid \hat{\theta})\bigr) = \int g(y)\log\frac{g(y)}{f(y \mid \hat{\theta})}\,dy = \int g(y)\log g(y)\,dy - \int g(y)\log f(y \mid \hat{\theta})\,dy$$</p>
 <p>KL情報量は常に $0$ 以上であり、$g$ と $f(\cdot \mid \hat{\theta})$ が一致するときに限り $0$ をとる。右辺第1項は候補モデルに依存しない定数なので、予測分布の良さを比べるには第2項の平均対数尤度 $E_Y[\log f(Y \mid \hat{\theta})]$ を大きくするモデルを探せばよい。</p>
@@ -164,7 +167,7 @@
 <p>なお、AICの導出は漸近近似に頼っているため、標本サイズ $n$ がパラメータ数 $k$ に比べて小さいとき（目安として $n / k &lt; 40$）はペナルティが不十分となり、複雑なモデルを過大に選びやすい。正規線形回帰における2次のバイアス補正を加えた規準が**小標本補正AIC（$\text{AIC}_c$）**である。</p>
 <p>$$\text{AIC}_c = \text{AIC} + \frac{2k(k + 1)}{n - k - 1}$$</p>
 <p>$n$ が大きくなると補正項は $0$ に近づき、通常のAICと一致する。</p>
-<h2>真のモデルを当てるための BIC と AIC の違い</h2>
+<h2 id="sec-4">真のモデルを当てるための BIC と AIC の違い</h2>
 <p>AICは「未知データへの予測誤差を最小にする」目的に向けた規準である。別の立場として、候補の中に真のデータ生成モデルが含まれると想定し、各モデルの事後確率 $P(M_j \mid y)$ を最大にしたい場合を考える。第31章で扱う周辺尤度 $m(y \mid M_j) = \int p(y \mid \theta, M_j)\pi(\theta \mid M_j)\,d\theta$ をラプラス近似で展開し、$-2\log m(y \mid M_j)$ の主要項を取り出すと、シュワルツによる**ベイズ情報量規準（BIC）**が現れる。</p>
 <p>$$\text{BIC} = -2\ell(\hat{\theta}) + k\log n$$</p>
 <p>正規線形回帰で定数項を省いた比較用の形は $n\log(\text{RSS}/n) + k\log n$ である。AICとの違いはパラメータ1個あたりのペナルティが $2$ から $\log n$ に変わる点にある。$\log n &gt; 2$ となるのは $n &gt; e^2 \approx 7.39$ のとき、すなわち $n \ge 8$ の標本では常にBICのほうがパラメータ数に対する罰則が厳しい。</p>
@@ -234,7 +237,7 @@
 <p>理論上の性質にも明確な対比がある。候補群に真の有限次元モデルが含まれているとき、$n \to \infty$ で真のモデルを選ぶ確率が $1$ に収束する性質をモデル選択の<strong>一致性</strong>と呼ぶ。BICは一致性をもつが、AICは真のモデルより少し過剰なパラメータを含むモデルを正の確率で選び続けるため一致性を満たさない。逆に、現実の現象のように真のモデルが無限に複雑で候補群に含まれない状況では、AICのほうが漸近的に最小の予測誤差を達成する（漸近的効率性）。予測重視ならAICや $\text{AIC}_c$、少ない変数で真の構造を絞り込みたいならBICという使い分けが生まれる。</p>
 
 <div id="fig-ch30"></div>
-<h2>データ分割による予測誤差の評価と交差検証</h2>
+<h2 id="sec-5">データ分割による予測誤差の評価と交差検証</h2>
 <p>AICやBICは確率モデルの尤度と漸近近似を前提とする。ノンパラメトリック手法や複雑な機械学習モデルのように有効パラメータ数 $k$ を定義しにくい場合、あるいはモデル仮定の誤りに頑健な予測誤差を知りたい場合には、データ自体を訓練用と検証用に分けて直接予測誤差を測る<strong>交差検証法</strong>が用いられる。</p>
 <p>データを無作為にほぼ等しい大きさの $K$ 個のグループ $G_1, \dots, G_K$ に分け、$G_j$ を除いた残り $K-1$ 個のデータでモデルを学習して $G_j$ の応答値を予測する。これを $j = 1, \dots, K$ すべてで行い、二乗誤差を平均したものが <strong>$K$-分割交差検証</strong>の評価値である。</p>
 <p>$$\text{CV}_{(K)} = \frac{1}{n}\sum_{j=1}^K \sum_{i \in G_j} \bigl(y_i - \hat{f}^{(-G_j)}(x_i)\bigr)^2$$</p>
@@ -296,12 +299,12 @@
 <p>試しに $i = 4$ の点 $(2, 9)$ を抜いた残り3点 $(-2, 1), (-1, 2), (1, 4)$ に直線を当てはめると、ちょうど傾き $1$、切片 $3$ の直線 $y = x + 3$ 上に3点が乗る。この直線による $x_4 = 2$ での予測値は $5$ であり、実測値 $9$ との差は $9 - 5 = 4$ となる。表の公式値 $1.4 / (1 - 0.65) = 1.4 / 0.35 = 4.000$ とぴったり一致した。訓練誤差 $\text{RSS}/4 = (0.36 + 0.04 + 3.24 + 1.96)/4 = 1.40$ に対し、LOOCVは $(1.714^2 + (-0.308)^2 + (-2.769)^2 + 4^2)/4 \approx 6.68$ と大きく膨らむ。端の点ほどてこ比 $h_{ii}$ が大きく、分母 $1 - h_{ii}$ が小さくなるため、外れ気味の端点が予測誤差に強く響く構造が見える。</p>
 
 <div id="fig-ch30-b"></div>
-<h2>変数選択の手順と多重性の落とし穴</h2>
+<h2 id="sec-6">変数選択の手順と多重性の落とし穴</h2>
 <p>説明変数の候補が $q$ 個あるとき、切片のみから全変数まで含めると $2^q$ 通りの部分モデルが存在する。$q \le 15$ 程度であれば、すべての組み合わせに対して $C_p$ や AIC、BIC を計算して最適モデルを探す<strong>総当たり法</strong>が実行できる。</p>
 <p>候補が数十個を超えると $2^q$ は爆発的に増えるため、段階的に変数を出し入れする近似探索法が採られる。変数を1つも含まないヌルモデルから出発し、AICや偏 $F$ 検定の基準を最も改善する変数を1つずつ加えていく方法が変数増加法である。反対に、全変数を含むフルモデルから最も不要な変数を1つずつ削っていく方法を変数減少法と呼ぶ。変数を追加した後に不要になった既存変数を除く（あるいは削除後に再追加を許す）双方向の探索が<strong>ステップワイズ法</strong>である。これらは計算が速い反面、相関の高い説明変数が混在する場面では局所最適解に陥り、総当たり法で見つかる最適モデルを逃すことがある。</p>
 <p>変数選択後の推測には、もう一つ見過ごせない罠がある。同じデータを用いてステップワイズ法などで「よく効く変数」を選び出した直後に、選ばれたモデルに対して通常の $t$ 検定の $p$ 値や95%信頼区間を計算すると、選択過程の多重性が無視される。偶然に強い相関を示したノイズ変数ほど選ばれやすいため、選択後の回帰係数は絶対値が過大に推定され、$p$ 値は本来の水準より不当に小さくなる。推測の妥当性を保つには、変数選択用と推測用にあらかじめデータを分割しておくか、第19章で扱うリッジ回帰・Lassoのような正則化法や選択後推測の枠組みを併用する必要がある。</p>
-<h2>確認問題</h2>
-<h3>問題1</h3>
+<h2 id="sec-7">確認問題</h2>
+<h3 id="sec-8">問題1</h3>
 <p>標本サイズ $n = 35$ のデータに対し、4つの入れ子になった正規線形回帰モデルを当てはめたところ、次の残差平方和が得られた。フルモデルであるモデルDの不偏分散推定量 $\hat{\sigma}^2$ を用いて、各モデルのマローズの $C_p$、定数項を除いた $\text{AIC}' = n\log(\text{RSS}/n) + 2k$、$\text{AIC}_c'$、$\text{BIC}' = n\log(\text{RSS}/n) + k\log n$ を計算し、それぞれの規準で選ばれるモデルを答えよ。ただし、$\log(200/35) \approx 1.7430$、$\log(138/35) \approx 1.3719$、$\log(126/35) \approx 1.2809$、$\log(120/35) \approx 1.2321$、$\log 35 \approx 3.5553$ を用いてよい。</p>
 <div class="table-wrap"><table>
 <thead>
@@ -334,7 +337,7 @@
 </tr>
 </tbody>
 </table></div>
-<h3>問題2</h3>
+<h3 id="sec-9">問題2</h3>
 <p>ある単回帰モデルを $n = 5$ 個のデータに当てはめたところ、各点の残差 $e_i$ とてこ比 $h_{ii}$ が次のように得られた。</p>
 <div class="table-wrap"><table>
 <thead>
@@ -371,14 +374,14 @@
 <li>てこ比の公式を用いて LOOCV の値を求めよ。</li>
 <li>5つの点のてこ比の和 $\sum_{i=1}^5 h_{ii}$ が $2$ になっている理由を述べよ。</li>
 </ol>
-<h3>問題3</h3>
+<h3 id="sec-10">問題3</h3>
 <p>正規分布に限らない一般のパラメトリックモデルにおいて、あるモデル $M_0$ にパラメータを1個追加した拡張モデル $M_1$ を考える。標本サイズを $n$ とし、最大対数尤度の増加量を $\Delta\ell = \ell(\hat{\theta}_1) - \ell(\hat{\theta}_0)$ とおく。</p>
 <ol>
 <li>AIC が $M_1$ を選ぶための $\Delta\ell$ の条件、および BIC が $M_1$ を選ぶための $\Delta\ell$ の条件を求めよ。</li>
 <li>標本サイズ $n = 100$（$\log 100 \approx 4.605$）のとき、$\Delta\ell = 1.8$ であれば AIC と BIC はそれぞれどちらのモデルを選ぶか。また、自由度1の尤度比検定（有意水準5%、上側5%点 $\chi^2_{1, 0.05} \approx 3.84$）の判定と比べよ。</li>
 </ol>
 <details class="answer-box"><summary>解答と解説を表示する</summary><div class="answer-body">
-<h3>問題1の解答</h3>
+<h3 id="sec-11">問題1の解答</h3>
 <p>フルモデルDの自由度は $n - p_{\text{full}} = 35 - 5 = 30$ なので、$\hat{\sigma}^2 = 120.0 / 30 = 4.0$ である。また正規線形回帰では誤差分散 $\sigma^2$ も推定するため、自由パラメータ数は $k = p + 1$ となる。各モデルの $C_p = \text{RSS}/4.0 - 35 + 2p$ と情報量規準を計算する。</p>
 <ul>
 <li>モデルA（$p = 2, k = 3$）：
@@ -391,7 +394,7 @@ $C_p = 126/4 - 35 + 8 = 4.50$。$35\log(126/35) \approx 44.83$ より、$\text{A
 $C_p = 120/4 - 35 + 10 = 5.00$。$35\log(120/35) \approx 43.12$ より、$\text{AIC}' = 43.12 + 12 = 55.12$、$\text{AIC}_c' = 55.12 + \frac{2 \times 6 \times 7}{28} = 58.12$、$\text{BIC}' = 43.12 + 6 \times 3.5553 \approx 64.46$。</li>
 </ul>
 <p>以上より、$C_p$、$\text{AIC}$、$\text{AIC}_c$ はいずれも<strong>モデルC</strong>を選び、ペナルティの重い BIC は<strong>モデルB</strong>を選ぶ。</p>
-<h3>問題2の解答</h3>
+<h3 id="sec-12">問題2の解答</h3>
 <ol>
 <li>
 <p>残差平方和は $\text{RSS} = 1.2^2 + (-0.8)^2 + (-0.4)^2 + (-1.0)^2 + 1.0^2 = 1.44 + 0.64 + 0.16 + 1.00 + 1.00 = 4.24$ なので、訓練誤差は $\text{RSS}/5 = 4.24 / 5 = 0.848$ である。</p>
@@ -411,7 +414,7 @@ $C_p = 120/4 - 35 + 10 = 5.00$。$35\log(120/35) \approx 43.12$ より、$\text{
 <p>射影行列 $H = X(X^\top X)^{-1}X^\top$ のトレースは設計行列 $X$ の階数（切片と傾きを合わせたパラメータ数 $p$）に等しい。単回帰モデルでは $p = 2$ であるため、$\sum_{i=1}^5 h_{ii} = \operatorname{tr}(H) = 2$ となる。</p>
 </li>
 </ol>
-<h3>問題3の解答</h3>
+<h3 id="sec-13">問題3の解答</h3>
 <ol>
 <li>パラメータが1個増えるため、AICの差は $\text{AIC}_1 - \text{AIC}_0 = -2\Delta\ell + 2$ である。これが負になる条件は $2\Delta\ell &gt; 2$、すなわち $\Delta\ell &gt; 1$ となる。同様にBICの差は $\text{BIC}_1 - \text{BIC}_0 = -2\Delta\ell + \log n$ なので、BICが $M_1$ を選ぶ条件は $2\Delta\ell &gt; \log n$、すなわち $\Delta\ell &gt; \frac{1}{2}\log n$ である。</li>
 <li>$n = 100$ のとき、$2\Delta\ell = 3.6$ である。AICの閾値 $2$ を超えているため <strong>AICは $M_1$ を選ぶ</strong>。一方、BICの閾値 $\log 100 \approx 4.605$ より小さいため <strong>BICは $M_0$ を選ぶ</strong>。また尤度比検定統計量 $2\Delta\ell = 3.6$ は5%有意水準の棄却域 $\chi^2_{1, 0.05} \approx 3.84$ を超えないため、<strong>有意水準5%の尤度比検定でも帰無仮説 $M_0$ は棄却されない</strong>。このようにAICは尤度比検定における有意水準約15.7%（$P(\chi^2_1 &gt; 2) \approx 0.157$）の基準に対応し、予測のためならやや緩やかに変数を取り込む性質をもつ。</li>
@@ -422,6 +425,7 @@ $C_p = 120/4 - 35 + 10 = 5.00$。$35\log(120/35) \approx 43.12$ より、$\text{
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/fig_core.js"></script>
   <script src="../assets/fig_part3.js"></script>

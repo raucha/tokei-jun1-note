@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html" class="active">全体系統図と学習ルート</a></li>
@@ -67,14 +69,15 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
         <h1>全体系統図と学習ルート</h1>
 <p>本文の各章は具体例と問いの展開を軸にしているため、単元どうしの遠景を一覧できるように全33章の依存関係と対応表をここにまとめた。復習時の位置確認や、苦手分野から遡る際の道標として使ってほしい。</p>
-<h2>全33章の理論的なつながり</h2>
+<h2 id="sec-1">全33章の理論的なつながり</h2>
 <div id="fig-overview"></div>
-<h2>章ごとの役割と前後関係</h2>
+<h2 id="sec-2">章ごとの役割と前後関係</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -319,8 +322,8 @@
 </tr>
 </tbody>
 </table></div>
-<h2>目的別の学習ルート</h2>
-<h3>試験の頻出計算を先に固めるルート</h3>
+<h2 id="sec-3">目的別の学習ルート</h2>
+<h3 id="sec-4">試験の頻出計算を先に固めるルート</h3>
 <p>本試験で数値入力や標準的な計算問題として繰り返し出題される領域から優先的に押さえる順路である。</p>
 <ol>
 <li>第1〜3章（条件付き確率・ベイズ更新・母関数・条件付き期待値）</li>
@@ -330,7 +333,7 @@
 <li>第22〜23章、第27〜28章（主成分分析の固有値計算・判別分析・AR/MAの自己相関・分割表のオッズ比）</li>
 <li>残りの章（第13〜15章、第19章、第21章、第24〜26章、第29〜33章）を順に埋める</li>
 </ol>
-<h3>実践モデリングの視点で読むルート</h3>
+<h3 id="sec-5">実践モデリングの視点で読むルート</h3>
 <p>データ分析の実務で扱う手法の背後にある数理を辿る順路である。</p>
 <ol>
 <li>回帰系：第16章 → 第17章 → 第18章 → 第19章 → 第30章</li>
@@ -345,6 +348,7 @@
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/fig_core.js"></script>
   <script src="../assets/fig_part3.js"></script>

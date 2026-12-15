@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
@@ -67,6 +69,7 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
@@ -74,7 +77,7 @@
 <div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch04-a">1次元変換とヤコビアン</a> <a href="#fig-ch04-b">非単調変換 Z²→χ²(1)</a> <a href="#fig-ch04">順序統計量の密度</a></div>
 <p>区間 $(0, 1)$ 上の一様乱数 $U \sim U(0, 1)$ を2倍して $Y = 2U$ を作ると、$Y$ は区間 $(0, 2)$ 上の一様分布に従う。このとき $U$ の確率密度は $f_U(u) = 1$ だが、$Y$ の密度にそのまま $u = y/2$ を代入して $f_Y(y) = 1$ とすると、区間 $[0, 2]$ 上の面積が $2$ になってしまい確率の公理に反する。横軸が2倍に引き伸ばされた分だけ密度の高さは $1/2$ 倍に縮み、$f_Y(y) = 1/2$ でなければならない。</p>
 <p>確率変数に何らかの変換を施したとき、新しい確率変数の密度関数を求めるには、元の密度へ逆変換を代入するだけでなく「軸の伸縮率」を必ず掛け合わせる必要がある。1次元の単調変換・非単調変換から、2次元のヤコビアン、和の畳み込み、さらに順序統計量まで、この原理が一貫して貫いている。</p>
-<h2>1次元の単調変換と逆関数法</h2>
+<h2 id="sec-1">1次元の単調変換と逆関数法</h2>
 <p>計算機で一様乱数 $U \sim U(0, 1)$ しか作れない状況で、指数分布 $\text{Exp}(\lambda)$ に従う乱数を生成したいとする。変換 $Y = -\frac{1}{\lambda}\ln(1 - U)$（$\lambda &gt; 0$）を施したとき、$Y$ の確率密度関数はどうなるか。</p>
 <p>最も間違いが少なく汎用性の高い手順は、まず<strong>累積分布関数（CDF）経由の方法</strong>で $F_Y(y) = P(Y \le y)$ を書き下し、その後で $y$ で微分することである。$0 &lt; U &lt; 1$ なので $Y &gt; 0$ であり、任意の $y &gt; 0$ に対して不等式を $U$ について解き直す。</p>
 <p>$$
@@ -106,7 +109,7 @@ $$</p>
 <p>が直ちに導かれる。変換後の変数 $y$ が取り得る範囲（台）を明記し忘れないことが、変数変換の計算では常に要になる。</p>
 
 <div id="fig-ch04-a"></div>
-<h2>非単調な変換で区間の重なりを処理する</h2>
+<h2 id="sec-2">非単調な変換で区間の重なりを処理する</h2>
 <p>変換 $y = g(x)$ が単調でない場合、1つの $y$ に対応する $x$ が複数個現れるため、上の単調変換の公式はそのままでは使えない。代表的な例が、標準正規分布 $Z \sim N(0, 1)$ の2乗 $Y = Z^2$ である。$y &gt; 0$ に対して $z = +\sqrt{y}$ と $z = -\sqrt{y}$ の2点が同じ $y$ へ写る。</p>
 <p>ここでもCDF経由の方法に戻れば迷わず処理できる。$Y \ge 0$ であり、$y &gt; 0$ に対して</p>
 <p>$$
@@ -127,7 +130,7 @@ $$</p>
 <p>となり、これは<strong>自由度1のカイ二乗分布</strong> $\chi^2(1)$（ガンマ分布 $\text{Gamma}(1/2, 1/2)$ とも同じ）の確率密度関数と一致する。一般に非単調変換では、CDFを $X$ の区間の和として書き下してから微分する手順を徹底すれば、2対1や非対称な定義域でも符号や係数のミスを防げる。</p>
 
 <div id="fig-ch04-b"></div>
-<h2>2次元変数変換とヤコビアン</h2>
+<h2 id="sec-3">2次元変数変換とヤコビアン</h2>
 <p>2つの連続型確率変数 $(X, Y)$（同時密度 $f_{X,Y}(x, y)$）から、1対1かつ滑らかな変換 $U = g_1(X, Y)$、$V = g_2(X, Y)$ によって $(U, V)$ を作るとき、1次元の伸縮率 $\left|\frac{dx}{dy}\right|$ に相当するのが面積の拡大率を表す<strong>ヤコビアン</strong>（ヤコビ行列式）である。逆変換 $x = h_1(u, v)$、$y = h_2(u, v)$ を用いて</p>
 <p>$$
 J = \frac{\partial(x, y)}{\partial(u, v)} = \det \begin{pmatrix} \dfrac{\partial x}{\partial u} &amp; \dfrac{\partial x}{\partial v} \\[8pt] \dfrac{\partial y}{\partial u} &amp; \dfrac{\partial y}{\partial v} \end{pmatrix} = \frac{\partial x}{\partial u}\frac{\partial y}{\partial v} - \frac{\partial x}{\partial v}\frac{\partial y}{\partial u}
@@ -175,7 +178,7 @@ $$</p>
 X = \sqrt{-2\ln U_1}\cos(2\pi U_2), \qquad Y = \sqrt{-2\ln U_1}\sin(2\pi U_2)
 $$</p>
 <p>と計算すれば、互いに独立な2個の標準正規乱数が得られる。正規分布のCDFには初等的な逆関数が存在しないが、2次元へ広げて極座標変換を挟むことで初等関数だけの変換が実現する。</p>
-<h2>和の分布を直接求める畳み込み公式</h2>
+<h2 id="sec-4">和の分布を直接求める畳み込み公式</h2>
 <p>互いに独立な連続型確率変数 $X, Y$ の和 $U = X + Y$ の確率密度関数を求めるには、補助変数として $V = X$ を添えて2次元変換を行う。逆変換は $x = v$、$y = u - v$ であり、ヤコビアンは</p>
 <p>$$
 J = \det \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; -1 \end{pmatrix} = -1
@@ -193,7 +196,7 @@ $$f_{X + Y}(u) = \int_0^u 1\,dv = u$$</li>
 $$f_{X + Y}(u) = \int_{u - 1}^1 1\,dv = 1 - (u - 1) = 2 - u$$</li>
 </ul>
 <p>それ以外の $u$ では重なりが空なので $0$ である。グラフを描くと底辺 $[0, 2]$、頂点 $(1, 1)$ の二等辺三角形（三角分布）になり、面積は $\frac{1}{2} \times 2 \times 1 = 1$ と整合する。</p>
-<h2>順序統計量の分布と信頼性への応用</h2>
+<h2 id="sec-5">順序統計量の分布と信頼性への応用</h2>
 <p>同じ規格の部品を $n$ 個組み込んだシステムを考える。各部品の寿命 $X_1, X_2, \dots, X_n$ が互いに独立に同一の連続分布（密度 $f$、累積分布関数 $F$）に従うとき、これらを小さい順に並べ替えた確率変数</p>
 <p>$$
 X_{(1)} \le X_{(2)} \le \dots \le X_{(n)}
@@ -246,19 +249,19 @@ $$</p>
 <p>と求まる。なお最初の1個が壊れるまでの期待時間 $1/3$ と、残り2個から次の1個が壊れるまでの期待時間 $1/2$ の和 $1/3 + 1/2 = 5/6$ とも一致している。</p>
 
 <div id="fig-ch04"></div>
-<h2>確認問題</h2>
-<h3>問題1</h3>
+<h2 id="sec-6">確認問題</h2>
+<h3 id="sec-7">問題1</h3>
 <p>確率変数 $X$ が区間 $[-1, 2]$ 上の一様分布 $U(-1, 2)$ に従うとき、$Y = X^2$ の確率密度関数 $f_Y(y)$ を求めよ。また得られた $f_Y(y)$ から $E[Y]$ を計算し、$E[X^2]$ の直接計算と一致することを確かめよ。</p>
-<h3>問題2</h3>
+<h3 id="sec-8">問題2</h3>
 <p>確率変数 $X, Y$ が互いに独立に標準指数分布 $\text{Exp}(1)$ に従うとする。変数変換 $U = X + Y$、$W = X / Y$ を行うとき、
 (1) $(U, W)$ の同時確率密度関数 $f_{U,W}(u, w)$ を求めよ。
 (2) $W$ の周辺確率密度関数 $f_W(w)$ を求め、さらに $U$ と $W$ が独立であることを示せ。</p>
-<h3>問題3</h3>
+<h3 id="sec-9">問題3</h3>
 <p>$X_1, X_2, X_3, X_4$ が互いに独立に区間 $[0, \theta]$（$\theta &gt; 0$）上の一様分布 $U(0, \theta)$ に従うとする。
 (1) 最大値 $X_{(4)}$ の確率密度関数、期待値、分散を求めよ。
 (2) 最小値 $X_{(1)}$ が $\theta / 5$ より大きくなる確率 $P(X_{(1)} &gt; \theta / 5)$ を求めよ。</p>
 <details class="answer-box"><summary>解答と解説を表示する</summary><div class="answer-body">
-<h3>問題1の解答</h3>
+<h3 id="sec-10">問題1の解答</h3>
 <p>$X$ の密度は $-1 \le x \le 2$ で $f_X(x) = 1/3$（範囲外で $0$）であり、$Y = X^2$ の取り得る範囲は $0 \le y \le 4$ である。$X$ の定義域が原点について非対称なため、$y$ が $1$ 以下か $1$ より大きいかで場合分けが生じる。</p>
 <ul>
 <li>$0 \le y \le 1$ のとき: $X^2 \le y \iff -\sqrt{y} \le X \le \sqrt{y}$ はすべて $[-1, 2]$ に収まるから、
@@ -274,7 +277,7 @@ $$F_Y(y) = P(-1 \le X \le \sqrt{y}) = \frac{\sqrt{y} - (-1)}{3} = \frac{\sqrt{y}
 E[Y] = \int_0^1 y \cdot \frac{1}{3\sqrt{y}}\,dy + \int_1^4 y \cdot \frac{1}{6\sqrt{y}}\,dy = \frac{1}{3}\left[\frac{2}{3}y^{3/2}\right]_0^1 + \frac{1}{6}\left[\frac{2}{3}y^{3/2}\right]_1^4 = \frac{2}{9} + \frac{1}{9}(8 - 1) = \frac{9}{9} = 1
 $$</p>
 <p>となる。一方、$X$ から直接 $E[X^2]$ を計算しても $\int_{-1}^2 \frac{x^2}{3}\,dx = \left[\frac{x^3}{9}\right]_{-1}^2 = \frac{8 - (-1)}{9} = 1$ となり一致する。</p>
-<h3>問題2の解答</h3>
+<h3 id="sec-11">問題2の解答</h3>
 <p>(1) $X, Y$ の同時密度は $x &gt; 0, y &gt; 0$ で $f_{X,Y}(x, y) = e^{-(x + y)}$ である。$u = x + y, w = x / y$ を $(x, y)$ について解くと、$x = wy$ を代入して $(1 + w)y = u$ より、</p>
 <p>$$
 x = \frac{uw}{1 + w}, \qquad y = \frac{u}{1 + w} \qquad (u &gt; 0,\; w &gt; 0)
@@ -296,7 +299,7 @@ $$</p>
 f_W(w) = \int_0^{\infty} u e^{-u}\,du \cdot \frac{1}{(1 + w)^2} = \frac{1}{(1 + w)^2} \qquad (w &gt; 0)
 $$</p>
 <p>である（$\int_0^{\infty} \frac{1}{(1 + w)^2}\,dw = \left[-\frac{1}{1 + w}\right]_0^{\infty} = 1$）。また $U$ の周辺密度は $f_U(u) = u e^{-u}$（$u &gt; 0$）となり、すべての $u &gt; 0, w &gt; 0$ で $f_{U,W}(u, w) = f_U(u) f_W(w)$ が成り立つため、$U$ と $W$ は互いに独立である。</p>
-<h3>問題3の解答</h3>
+<h3 id="sec-12">問題3の解答</h3>
 <p>(1) $0 \le x \le \theta$ で $F(x) = x / \theta$、$f(x) = 1 / \theta$ である。最大値 $X_{(4)}$ の密度関数は</p>
 <p>$$
 f_{(4)}(x) = 4 \left(\frac{x}{\theta}\right)^3 \cdot \frac{1}{\theta} = \frac{4x^3}{\theta^4} \qquad (0 \le x \le \theta)
@@ -324,6 +327,7 @@ $$</p>
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/fig_core.js"></script>
   <script src="../assets/fig_part1.js"></script>

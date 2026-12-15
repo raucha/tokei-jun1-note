@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
@@ -67,6 +69,7 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
@@ -74,7 +77,7 @@
 <div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch07-a">チェビシェフ上界と実裾確率</a> <a href="#fig-ch07">中心極限定理シミュレーション</a> <a href="#fig-ch07-b">デルタ法の線形近似</a></div>
 <p>表の出る確率が $p = 0.4$ の硬貨を繰り返し投げ、表が出た割合 $\hat{p}_n$ を記録していく。10回投げたときの $\hat{p}_{10}$ の標準偏差は $\sqrt{0.4 \times 0.6 / 10} \approx 0.155$ とかなり大きく、表が2回しか出なかったり6回出たりすることは珍しくない。しかし100回投げると標準偏差は $0.049$ に縮み、10000回投げると $0.0049$ まで小さくなって、$\hat{p}_n$ の分布は真の値 $0.4$ の一点に鋭く潰れていく。</p>
 <p>ところが、同じ $\hat{p}_n$ から $0.4$ を引いて $\sqrt{n}$ を掛けた量 $\sqrt{n}(\hat{p}_n - 0.4)$ を観察すると、まったく別の現象が見える。こちらの標準偏差は $n$ をいくら大きくしても $\sqrt{0.24} \approx 0.490$ で一定のまま保たれ、ヒストグラムの輪郭は次第に正規分布の鐘型へ近づく。標本サイズ $n$ を大きくしたときに現れるこの2つの振る舞い、すなわち「一点への集中」と「拡大した誤差の分布の安定化」を厳密に定式化したのが大数の法則と中心極限定理であり、それらを支える道具立てが漸近理論である。</p>
-<h2>分布の詳細を知らずに確率を抑える不等式</h2>
+<h2 id="sec-1">分布の詳細を知らずに確率を抑える不等式</h2>
 <p>母集団の分布の形が一切わからなくても、期待値や分散さえわかっていれば確率の上界を見積もることができる。その出発点が<strong>マルコフの不等式</strong>である。</p>
 <p>非負の確率変数 $X \ge 0$ と任意の正の定数 $a &gt; 0$ に対し、次が成り立つ。</p>
 <p>$$
@@ -101,7 +104,7 @@ $$</p>
 <p>と求められる。もし母集団が正規分布だとわかっていれば $1.96 \times 10/\sqrt{n} \le 2$ より $n \ge 97$ で足りるため、チェビシェフの不等式はかなり保守的な見積もりになる。その代わり、分布の正規性などを一切仮定せずに使える強みがある。</p>
 
 <div id="fig-ch07-a"></div>
-<h2>確率変数の収束を測る4つの基準</h2>
+<h2 id="sec-2">確率変数の収束を測る4つの基準</h2>
 <p>確率変数の列 $X_1, X_2, \dots$ が極限の確率変数 $X$ に近づくといっても、通常の数列と違って試行ごとに値が変動するため、「近づく」の意味を厳密に区別する必要がある。漸近理論では主に4つの収束モードを使い分ける。</p>
 <p>1つ目は<strong>確率収束</strong>（$X_n \xrightarrow{p} X$）である。任意の $\varepsilon &gt; 0$ に対して</p>
 <p>$$
@@ -127,11 +130,11 @@ $$</p>
 $$</p>
 <p>二乗平均収束から確率収束が従うことは、$(X_n - X)^2$ にマルコフの不等式を適用して $P(|X_n - X| \ge \varepsilon) \le E[(X_n - X)^2]/\varepsilon^2 \to 0$ とすれば一目でわかる。一方で二乗平均収束と概収束の間には一般に含意関係はない。</p>
 <p>逆向きの矢印が成り立たないことも簡単な例で確認しておこう。まず $X \sim N(0, 1)$ に対して $X_n = -X$ とおくと、対称性から $X_n$ は常に $N(0, 1)$ に従うため $X_n \xrightarrow{d} X$ である。しかし $|X_n - X| = 2|X|$ は $0$ に近づかないので確率収束はしない。ただし、極限が定数 $c$ のときに限り、$X_n \xrightarrow{d} c$ と $X_n \xrightarrow{p} c$ は同値になる。次に $P(X_n = n) = 1/n^2$、$P(X_n = 0) = 1 - 1/n^2$ と定めると、任意の $\varepsilon &gt; 0$ に対して $P(|X_n - 0| \ge \varepsilon) = 1/n^2 \to 0$ なので $X_n \xrightarrow{p} 0$ である。それでも $E[X_n^2] = n^2 \cdot (1/n^2) = 1 \not\to 0$ となり二乗平均収束しない。ごく小さな確率で極端に大きな値をとる場合、確率収束はしても二乗平均は収束しないのである。</p>
-<h2>標本平均が母平均に近づく大数の法則</h2>
+<h2 id="sec-3">標本平均が母平均に近づく大数の法則</h2>
 <p>$X_1, X_2, \dots$ が平均 $\mu$ をもつ独立同分布（i.i.d.）な確率変数列のとき、標本平均 $\bar{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$ が $\mu$ に確率収束する（$\bar{X}_n \xrightarrow{p} \mu$）という定理を<strong>大数の弱法則</strong>、概収束する（$\bar{X}_n \xrightarrow{\text{a.s.}} \mu$）という定理を<strong>大数の強法則</strong>と呼ぶ。</p>
 <p>分散 $\sigma^2 &lt; \infty$ が存在する場合の大数の弱法則は、先ほどチェビシェフの不等式で証明したとおり $P(|\bar{X}_n - \mu| \ge \varepsilon) \le \sigma^2/(n\varepsilon^2) \to 0$ でただちに示される。実際はさらに強い条件のもとで分散の存在は不要であり、$E[|X_1|] &lt; \infty$（期待値が有限に存在すること）だけで大数の強法則、したがって弱法則も成り立つことが知られている（コルモゴロフの定理）。</p>
 <p>逆に期待値が存在しない場合には大数の法則は成立しない。前章で扱った標準コーシー分布から $n$ 個の独立標本をとって標本平均 $\bar{X}_n$ を作ると、特性関数の計算から $\bar{X}_n$ は元の $X_1$ とまったく同じ標準コーシー分布に従うことがわかる。標本を100万個に増やしても標本平均のばらつきは少しも縮まらない。大数の法則を使う背後には、母集団の期待値が有限であるという条件が静かに効いている。</p>
-<h2>標準化した和が正規分布に近づく中心極限定理</h2>
+<h2 id="sec-4">標準化した和が正規分布に近づく中心極限定理</h2>
 <p>大数の法則によって $\bar{X}_n$ は $\mu$ に収束することがわかったが、有限の $n$ における誤差 $\bar{X}_n - \mu$ の大きさと分布の形までは教えてくれない。誤差に $\sqrt{n}$ を掛けて尺度を一定に保った統計量</p>
 <p>$$
 Z_n = \frac{\sqrt{n}(\bar{X}_n - \mu)}{\sigma} = \frac{\sum_{i=1}^{n} (X_i - \mu)}{\sqrt{n}\sigma}
@@ -160,7 +163,7 @@ $$</p>
 <p>を得る。右辺は標準正規分布 $N(0, 1)$ の積率母関数にほかならない。積率母関数の収束は分布収束を含意する（より一般的にはMGFの代わりに特性関数 $\varphi(t) = E[e^{itU_1}]$ を用いれば、分散が有限であるだけでまったく同じ2次展開で証明できる）。展開の途中で元の分布の歪度や尖度に相当する3次以降の項はすべて $n^{-3/2}$ 以上の高次項に押し込められ、$n$ 乗したあとも極限で消えてしまう。だからこそ、元の分布の細かい形によらず必ず正規分布が現れるのである。</p>
 
 <div id="fig-ch07"></div>
-<h2>離散分布の正規近似と連続修正</h2>
+<h2 id="sec-5">離散分布の正規近似と連続修正</h2>
 <p>中心極限定理の最も身近な応用が、二項分布とポアソン分布の正規近似である。二項確率変数 $X \sim \mathrm{Bin}(n, p)$ は独立なベルヌーイ確率変数 $n$ 個の和だから、$n$ が大きいとき（目安として $np \ge 5$ かつ $n(1 - p) \ge 5$）、平均 $np$、分散 $np(1 - p)$ の正規分布で近似できる。</p>
 <p>$X \sim \mathrm{Bin}(100, 0.3)$ のときに $P(X \le 35)$ を計算してみよう。期待値は $\mu = 30$、分散は $\sigma^2 = 100 \times 0.3 \times 0.7 = 21$、標準偏差は $\sigma = \sqrt{21} \approx 4.5826$ である。そのまま $x = 35$ を標準化すると</p>
 <p>$$
@@ -177,7 +180,7 @@ $$</p>
 z = \frac{29.5 - 25}{5} = 0.90, \qquad P(Z \ge 0.90) = 1 - 0.8159 = 0.1841
 $$</p>
 <p>を得る（正確なポアソン確率は $0.1821$、連続修正なしの $z = 1.00$ では $0.1587$）。</p>
-<h2>極限の中で演算をつなぐスラツキーの定理</h2>
+<h2 id="sec-6">極限の中で演算をつなぐスラツキーの定理</h2>
 <p>中心極限定理によって $\frac{\sqrt{n}(\bar{X}_n - \mu)}{\sigma} \xrightarrow{d} N(0, 1)$ が得られたとしても、実際のデータ分析では母標準偏差 $\sigma$ は未知である。そこで $\sigma$ を標本不偏標準偏差 $s_n = \sqrt{\frac{1}{n - 1}\sum_{i=1}^n (X_i - \bar{X}_n)^2}$ で置き換えた統計量 $\frac{\sqrt{n}(\bar{X}_n - \mu)}{s_n}$ がやはり $N(0, 1)$ に分布収束するかどうかを確かめたい。</p>
 <p>一般には $X_n \xrightarrow{d} X$ と $Y_n \xrightarrow{d} Y$ から $X_n + Y_n \xrightarrow{d} X + Y$ や $X_n / Y_n \xrightarrow{d} X / Y$ は言えない（同時分布の情報がないため）。しかし片方が定数 $c$ に確率収束するならば、極限と四則演算を安全に組み合わせられる。これが<strong>スラツキーの定理</strong>である。</p>
 <p>$X_n \xrightarrow{d} X$ かつ $Y_n \xrightarrow{p} c$（$c$ は定数）が成り立つとき、次がすべて成り立つ。</p>
@@ -190,7 +193,7 @@ $$</p>
 \frac{\sqrt{n}(\bar{X}_n - \mu)}{s_n} = \frac{\sqrt{n}(\bar{X}_n - \mu) / \sigma}{s_n / \sigma} \xrightarrow{d} \frac{N(0, 1)}{1} = N(0, 1)
 $$</p>
 <p>が保証される。標本サイズが大きければ、母集団の正規性を仮定できなくても、未知の $\sigma$ を $s_n$ で置き換えたまま正規近似で区間推定や検定を行える理論的根拠がここにある。</p>
-<h2>非線形変換の漸近分布を求めるデルタ法</h2>
+<h2 id="sec-7">非線形変換の漸近分布を求めるデルタ法</h2>
 <p>標本平均 $\bar{X}_n$ そのものではなく、その逆数 $1/\bar{X}_n$ や対数 $\ln \bar{X}_n$、あるいはオッズ $\hat{p}_n / (1 - \hat{p}_n)$ のような非線形変換の漸近分布を知りたい場面が統計推測では頻出する。これを系統的に計算する手法が<strong>デルタ法</strong>である。</p>
 <p>確率変数列 $T_n$ が定数 $\theta$ の周りで漸近正規性</p>
 <p>$$
@@ -234,28 +237,28 @@ $$</p>
 <p>と母数 $p$ に依存しない一定の漸近分散が得られる。</p>
 
 <div id="fig-ch07-b"></div>
-<h2>確認問題</h2>
-<h3>問題1</h3>
+<h2 id="sec-8">確認問題</h2>
+<h3 id="sec-9">問題1</h3>
 <p>ある工場で製造される部品の不良率は $p = 0.2$ である。独立に $n = 400$ 個を検査したときの不良個数を $X$ とする。</p>
 <ol>
 <li>チェビシェフの不等式を用いて、$P(|X - 80| \ge 16)$ の上界を求めよ。</li>
 <li>連続修正を用いた正規近似により、$P(X \ge 90)$ を求めよ（標準正規分布の上側確率として $P(Z \ge 1.19) \approx 0.1170$、$P(Z \ge 1.25) \approx 0.1056$ を用いてよい）。</li>
 </ol>
-<h3>問題2</h3>
+<h3 id="sec-10">問題2</h3>
 <p>確率変数列 $X_n$ と定数 $c$ に関する次の記述の正誤を判定し、理由を簡潔に述べよ。</p>
 <ol>
 <li>$X_n \xrightarrow{d} 3$ ならば、$X_n \xrightarrow{p} 3$ が成り立つ。</li>
 <li>$X_n \xrightarrow{p} 0$ ならば、必ず $\lim_{n \to \infty} E[X_n^2] = 0$ が成り立つ。</li>
 <li>$U_n \xrightarrow{d} N(0, 1)$ かつ $V_n \xrightarrow{p} 2$ のとき、$U_n / V_n + 1$ は $N(1, 1/4)$ に分布収束する。</li>
 </ol>
-<h3>問題3</h3>
+<h3 id="sec-11">問題3</h3>
 <p>独立同分布なベルヌーイ確率変数 $X_1, \dots, X_n \sim \mathrm{Bern}(p)$（$0 &lt; p &lt; 1$）から標本比率 $\hat{p}_n = \bar{X}_n$ を計算する。</p>
 <ol>
 <li>デルタ法を用いて、オッズの推定量 $\hat{\omega}_n = \frac{\hat{p}_n}{1 - \hat{p}_n}$ について $\sqrt{n}\left(\hat{\omega}_n - \frac{p}{1 - p}\right)$ の漸近分布を求めよ。</li>
 <li>さらに対数オッズ $\ln\left(\frac{\hat{p}_n}{1 - \hat{p}_n}\right)$ について、$\sqrt{n}\left\{\ln\left(\frac{\hat{p}_n}{1 - \hat{p}_n}\right) - \ln\left(\frac{p}{1 - p}\right)\right\}$ の漸近分散を求めよ。</li>
 </ol>
-<h2>確認問題の解答</h2>
-<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3>解答1</h3>
+<h2 id="sec-12">確認問題の解答</h2>
+<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3 id="sec-13">解答1</h3>
 <ol>
 <li>$X \sim \mathrm{Bin}(400, 0.2)$ より、期待値は $\mu = 400 \times 0.2 = 80$、分散は $\sigma^2 = 400 \times 0.2 \times 0.8 = 64$（標準偏差 $\sigma = 8$）である。チェビシェフの不等式に $\varepsilon = 16$ を代入すると
 $$
@@ -267,13 +270,13 @@ $$
    $$
 よって $P(X \ge 90) \approx P(Z \ge 1.19) \approx 0.1170$ を得る（連続修正を行わない場合は $z = 10/8 = 1.25$ となり $0.1056$ と過小評価される）。</li>
 </ol>
-<h3>解答2</h3>
+<h3 id="sec-14">解答2</h3>
 <ol>
 <li>正しい。一般に分布収束は確率収束より弱いが、極限が定数 $c$ のときに限って $X_n \xrightarrow{d} c$ と $X_n \xrightarrow{p} c$ は同値になる。</li>
 <li>誤り。確率収束は二乗平均収束を含意しない。たとえば $P(X_n = n) = 1/n^2$、$P(X_n = 0) = 1 - 1/n^2$ とすると $X_n \xrightarrow{p} 0$ だが $E[X_n^2] = 1 \not\to 0$ となる。</li>
 <li>正しい。スラツキーの定理より $U_n / V_n \xrightarrow{d} Z / 2 \sim N(0, 1/4)$（$Z \sim N(0, 1)$）であり、さらに定数 $1$ を加えて $U_n / V_n + 1 \xrightarrow{d} N(1, 1/4)$ となる。</li>
 </ol>
-<h3>解答3</h3>
+<h3 id="sec-15">解答3</h3>
 <ol>
 <li>中心極限定理より $\sqrt{n}(\hat{p}_n - p) \xrightarrow{d} N(0, p(1 - p))$ である。$g(p) = \frac{p}{1 - p}$ を微分すると、商の微分公式から
 $$
@@ -299,6 +302,7 @@ $$
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/fig_core.js"></script>
   <script src="../assets/fig_part1.js"></script>

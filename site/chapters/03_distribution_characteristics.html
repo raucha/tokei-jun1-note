@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
@@ -67,6 +69,7 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
@@ -80,7 +83,7 @@ $$</p>
 E[X_2] = (-0.5)(0.8) + 2(0.2) = 0, \qquad V[X_2] = (-0.5)^2(0.8) + 2^2(0.2) = 0.2 + 0.8 = 1
 $$</p>
 <p>となり、期待値も分散も完全に一致する。しかし分布の形はまったく異なる。$X_1$ は左右対称だが、$X_2$ は低い値に確率が偏りつつ右側へ大きく伸びている。期待値と分散だけでは分布の非対称性や外れ値の出やすさを捉えきれないため、高次のモーメントや分位点といった特性値を使い分ける必要が生じる。</p>
-<h2>位置と散らばり、単位を消す変動係数</h2>
+<h2 id="sec-1">位置と散らばり、単位を消す変動係数</h2>
 <p>分布の代表的な中心は期待値 $\mu = E[X]$、散らばりの標準的な尺度は分散 $\sigma^2 = V[X]$ とその正の平方根である標準偏差 $\sigma = \sqrt{V[X]}$ である。標準偏差は元の確率変数 $X$ と同じ単位を持つため解釈しやすいが、平均の水準が大きく異なる2つの変数を比べるときにはそのまま使いにくい。</p>
 <p>たとえば部品Aの寸法は平均 $10\text{ mm}$、標準偏差 $1\text{ mm}$ であり、部品Bの寸法は平均 $100\text{ mm}$、標準偏差 $5\text{ mm}$ だとする。標準偏差だけを見れば部品Bのほうが5倍大きいが、目標サイズに対する相対的なばらつきは部品Aが $1/10 = 0.10$（10%）、部品Bが $5/100 = 0.05$（5%）であり、精度としては部品Bのほうが高い。このように正の値を取る比率尺度の変数に対して、標準偏差を平均で割った無次元の指標を<strong>変動係数</strong>（CV）と呼ぶ。</p>
 <p>$$
@@ -94,7 +97,7 @@ $$</p>
 <p>$$
 \mu_3 = E[X^3 - 3\mu X^2 + 3\mu^2 X - \mu^3] = \mu_3' - 3\mu \mu_2' + 2\mu^3
 $$</p>
-<h2>非対称さと裾の重さを測る歪度と尖度</h2>
+<h2 id="sec-2">非対称さと裾の重さを測る歪度と尖度</h2>
 <p>分布の形だけを単位やスケールから切り離して比較するには、標準化変数 $Z = (X - \mu)/\sigma$ の高次モーメントを使う。3次モーメントが<strong>歪度</strong>（skewness）である。</p>
 <p>$$
 \alpha_3 = E[Z^3] = \frac{E[(X - \mu)^3]}{\sigma^3} = \frac{\mu_3}{\sigma^3}
@@ -119,11 +122,11 @@ $$</p>
 <p>となる。指数分布は強い右歪みと重い裾を持っている。</p>
 
 <div id="fig-ch03"></div>
-<h2>分位点と順序に基づく要約量</h2>
+<h2 id="sec-3">分位点と順序に基づく要約量</h2>
 <p>極端な外れ値が混じるデータや、コーシー分布のようにそもそも期待値や分散が発散する分布では、モーメントに基づく指標が使えない。そこで累積分布関数 $F(x)$ の値から位置と散らばりを読み取るのが<strong>分位点</strong>である。</p>
 <p>$0 &lt; p &lt; 1$ に対して、$F(x) \ge p$ を満たす最小の $x$（連続で狭義単調増加な $F$ なら $F(q_p) = p$ の解）を $p$ 分位点（$100p$ パーセンタイル）といい $q_p$ と書く。特に $q_{0.5}$ を中央値（メジアン）、$Q_1 = q_{0.25}$ を第1四分位数、$Q_3 = q_{0.75}$ を第3四分位数、その差 $\text{IQR} = Q_3 - Q_1$ を四分位範囲と呼ぶ。</p>
 <p>標準指数分布 $\text{Exp}(1)$ では $F(x) = 1 - e^{-x}$（$x \ge 0$）なので、$1 - e^{-q_p} = p$ を解くと $q_p = -\ln(1 - p)$ を得る。具体的に値を求めると、中央値は $\ln 2 \approx 0.693$、$Q_1 = \ln(4/3) \approx 0.288$、$Q_3 = \ln 4 \approx 1.386$、四分位範囲は $\text{IQR} = \ln 4 - \ln(4/3) = \ln 3 \approx 1.099$ である。右に裾を引く分布では平均 $1$ が中央値 $0.693$ より大きく右へ引っ張られることが、ここでも具体的に確認できる。</p>
-<h2>2変数の直線的関係と無相関の限界</h2>
+<h2 id="sec-4">2変数の直線的関係と無相関の限界</h2>
 <p>2つの確率変数 $X, Y$（平均 $\mu_X, \mu_Y$、分散 $\sigma_X^2, \sigma_Y^2$）が同じ向きに連動して動く度合いを測る指標が<strong>共分散</strong>である。</p>
 <p>$$
 \text{Cov}(X, Y) = E[(X - \mu_X)(Y - \mu_Y)] = E[XY] - E[X]E[Y]
@@ -149,7 +152,7 @@ $$</p>
 <p>となり $\rho_{XY} = 0$ である。一方で $P(X = 0, Y = 1) = 0$ だが $P(X = 0)P(Y = 1) = (1/3)(2/3) = 2/9 \neq 0$ なので独立ではない。相関係数が $0$ だからといって独立と結論づけてはならない。</p>
 
 <div id="fig-ch03-a"></div>
-<h2>条件付き期待値と全分散の公式を階層モデルで計算する</h2>
+<h2 id="sec-5">条件付き期待値と全分散の公式を階層モデルで計算する</h2>
 <p>次の2段階の確率実験を考える。まず偏りのないサイコロを1回振って出た目を $X \in \{1, 2, 3, 4, 5, 6\}$ とし、次に偏りのない硬貨を $X$ 回投げて表が出た回数を $Y$ とする。このとき $Y$ の期待値と分散を求めたい。$Y$ の周辺分布 $P(Y = y)$ をすべての $y = 0, \dots, 6$ について直接書き下すのは手間がかかる。しかし $X = x$ を固定した条件付き分布なら $Y \mid X = x \sim B(x, 1/2)$ と一目でわかる。</p>
 <p>一般に、$X = x$ が与えられたときの $Y$ の条件付き分布における期待値と分散を、それぞれ<strong>条件付き期待値</strong> $E[Y \mid X = x]$、条件付き分散 $V[Y \mid X = x]$ と書く。これらを $X$ の関数と見なした確率変数が $E[Y \mid X]$ と $V[Y \mid X]$ である。上の実験では二項分布の公式から、</p>
 <p>$$
@@ -198,7 +201,7 @@ $$</p>
 E[S] = E[N]\,E[X_1], \qquad V[S] = E[N]\,V[X_1] + \{E[X_1]\}^2 V[N]
 $$</p>
 <p>が直ちに導かれる。</p>
-<h2>分布の形を知らずに評価するイェンセンの不等式とチェビシェフの不等式</h2>
+<h2 id="sec-6">分布の形を知らずに評価するイェンセンの不等式とチェビシェフの不等式</h2>
 <p>期待値や分散だけを頼りに、具体的な分布形を仮定せず大小関係や確率の上界を導く不等式が2つある。</p>
 <p>1つ目は<strong>イェンセンの不等式</strong>である。関数 $g(x)$ が下に凸（2階微分可能なら $g''(x) \ge 0$）であるとき、期待値が存在すれば</p>
 <p>$$
@@ -223,17 +226,17 @@ $$</p>
 <p>標準正規分布で実際の確率と比べると、$k = 2$ のとき $P(|Z| \ge 2) \approx 0.0455$ であるのに対しチェビシェフの上界は $1/4 = 0.25$、$k = 3$ のとき $P(|Z| \ge 3) \approx 0.0027$ に対し上界は $1/9 \approx 0.111$ とかなり緩い。しかしこの不等式の強みは、正規性や対称性を一切仮定せず、分散が有限であるすべての分布に対して例外なく成立する点にある。大数の弱法則の証明でも、この汎用性がそのまま活かされる。</p>
 
 <div id="fig-ch03-b"></div>
-<h2>確認問題</h2>
-<h3>問題1</h3>
+<h2 id="sec-7">確認問題</h2>
+<h3 id="sec-8">問題1</h3>
 <p>成功確率 $p$（$0 &lt; p &lt; 1$）のベルヌーイ分布に従う確率変数 $X$（$P(X = 1) = p$、$P(X = 0) = 1 - p$）について、歪度 $\alpha_3$ と尖度 $\alpha_4 = E[Z^4]$（および超過尖度 $\gamma_2 = \alpha_4 - 3$）を $p$ の式で表せ。また $p = 0.1$ のときの値を求めよ。</p>
-<h3>問題2</h3>
+<h3 id="sec-9">問題2</h3>
 <p>ある損害保険会社に1日に寄せられる保険金請求の件数 $N$ は平均 $4$ のポアソン分布 $\text{Po}(4)$ に従い、各請求の支払額 $X_i$（万円）は互いに独立かつ $N$ とも独立に平均 $30$ 万円、標準偏差 $40$ 万円の分布に従うとする。1日の総支払額 $S = \sum_{i=1}^N X_i$（$N = 0$ のとき $S = 0$）の期待値と標準偏差を求めよ。</p>
-<h3>問題3</h3>
+<h3 id="sec-10">問題3</h3>
 <p>確率変数 $X$ は平均 $50$、標準偏差 $4$ を持つ。
 (1) チェビシェフの不等式を用いて、$P(40 &lt; X &lt; 60)$ の下界を求めよ。
 (2) 別の確率変数 $Y$ は平均 $30$、標準偏差 $5$ であり、$\text{Cov}(X, Y) = -10$ であるとする。相関係数 $\rho_{XY}$ と $V[2X - Y]$ を求めよ。</p>
 <details class="answer-box"><summary>解答と解説を表示する</summary><div class="answer-body">
-<h3>問題1の解答</h3>
+<h3 id="sec-11">問題1の解答</h3>
 <p>$q = 1 - p$ とおく。$\mu = E[X] = p$、$\sigma^2 = V[X] = pq$、$\sigma = \sqrt{pq}$ である。平均周りの3次と4次のモーメントを定義通り計算する。</p>
 <p>$$
 \begin{aligned}
@@ -253,7 +256,7 @@ $$</p>
 \alpha_3 = \frac{1 - 0.2}{0.3} = \frac{8}{3} \approx 2.67, \qquad \alpha_4 = \frac{1}{0.09} - 3 = \frac{73}{9} \approx 8.11, \qquad \gamma_2 = \frac{46}{9} \approx 5.11
 $$</p>
 <p>となる。</p>
-<h3>問題2の解答</h3>
+<h3 id="sec-12">問題2の解答</h3>
 <p>ポアソン分布 $\text{Po}(4)$ では $E[N] = 4$、$V[N] = 4$ である。また $E[X_1] = 30$、$V[X_1] = 40^2 = 1600$ である。</p>
 <p>件数 $N$ を与えたときの条件付き期待値と条件付き分散は、独立性より</p>
 <p>$$
@@ -268,7 +271,7 @@ $$</p>
 V[S] = E[1600N] + V[30N] = 1600 E[N] + 30^2 V[N] = 1600 \times 4 + 900 \times 4 = 6400 + 3600 = 10000
 $$</p>
 <p>を得る。よって総支払額の標準偏差は $\sqrt{10000} = 100$ 万円である。</p>
-<h3>問題3の解答</h3>
+<h3 id="sec-13">問題3の解答</h3>
 <p>(1) 求める確率は $P(|X - 50| &lt; 10) = 1 - P(|X - 50| \ge 10)$ である。標準偏差 $\sigma = 4$ なので、$10 = 2.5 \times 4$ より $k = 2.5 = 5/2$ にあたる。チェビシェフの不等式から</p>
 <p>$$
 P(|X - 50| \ge 10) \le \frac{1}{(5/2)^2} = \frac{4}{25} = 0.16
@@ -289,6 +292,7 @@ $$</p>
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/fig_core.js"></script>
   <script src="../assets/fig_part1.js"></script>

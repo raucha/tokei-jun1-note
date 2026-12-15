@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
@@ -67,13 +69,14 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
         <h1>公式と分布の早見表</h1>
 <div class="filter-bar"><input id="formula-filter" type="search" placeholder="分布名・検定名・キーワードで絞り込む（例：ポアソン、デルタ法、AIC）"><span id="formula-filter-status" style="font-size:0.85rem;color:#565d66;"></span></div>
 <p>本文では導出の流れを重視しているため、後から式だけを引き直せるように主要な確率分布・推測公式・検定統計量・多変量および時系列の基本式をまとめた。各式の背景や適用条件の細部は、対応する本文の章を参照されたい。</p>
-<h2>1. 離散型確率分布（第5章）</h2>
+<h2 id="sec-1">1. 離散型確率分布（第5章）</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -145,7 +148,7 @@
 </tbody>
 </table></div>
 <p>幾何分布と負の二項分布は「失敗回数 $x\ge 0$」と「総試行回数 $y\ge r$」の2流儀があるため、問題文の定義域を必ず確認する。</p>
-<h2>2. 連続型確率分布と標本分布（第6章）</h2>
+<h2 id="sec-2">2. 連続型確率分布と標本分布（第6章）</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -233,7 +236,7 @@
 </tbody>
 </table></div>
 <p>ガンマ分布の尺度母数は率 $\beta$ と尺度 $\theta = 1/\beta$ の両流儀がある。ここでは率母数 $\beta$ を用いた。$\theta=1/\beta$ 流儀では期待値が $\alpha\theta$、分散が $\alpha\theta^2$ となる。</p>
-<h2>3. 確率・特性値・変数変換・漸近理論の基本式（第1〜4, 7章）</h2>
+<h2 id="sec-3">3. 確率・特性値・変数変換・漸近理論の基本式（第1〜4, 7章）</h2>
 <ul>
 <li>ベイズの定理：$P(A_i\mid B) = \dfrac{P(B\mid A_i)P(A_i)}{\sum_j P(B\mid A_j)P(A_j)}$</li>
 <li>繰り返し期待値の法則：$E[Y] = E[E[Y\mid X]]$</li>
@@ -244,7 +247,7 @@ $$f_{(k)}(x) = \frac{n!}{(k-1)!(n-k)!}\{F(x)\}^{k-1}\{1-F(x)\}^{n-k}f(x)$$</li>
 <li>チェビシェフの不等式：$P(|X-\mu|\ge k\sigma) \le \dfrac{1}{k^2}$</li>
 <li>1変数デルタ法：$\sqrt{n}(T_n-\theta)\xrightarrow{d} N(0,\sigma^2)$ のとき $\sqrt{n}\{g(T_n)-g(\theta)\}\xrightarrow{d} N(0, \{g'(\theta)\}^2\sigma^2)$</li>
 </ul>
-<h2>4. 推定と検定の基本式（第8〜13章）</h2>
+<h2 id="sec-4">4. 推定と検定の基本式（第8〜13章）</h2>
 <ul>
 <li>平均二乗誤差の分解：$\text{MSE}(\hat{\theta}) = V[\hat{\theta}] + (E[\hat{\theta}]-\theta)^2$</li>
 <li>フィッシャー情報量（1観測あたり）：
@@ -258,7 +261,7 @@ $$\nu = \frac{(s_1^2/n_1 + s_2^2/n_2)^2}{\dfrac{(s_1^2/n_1)^2}{n_1-1} + \dfrac{(
 <li>ウィルコクソン順位和統計量 $W$ とマン・ホイットニー $U$（2群サイズ $n_1, n_2$）：
 $$U = W - \frac{n_1(n_1+1)}{2},\quad E[W] = \frac{n_1(n_1+n_2+1)}{2},\quad V[W] = \frac{n_1 n_2(n_1+n_2+1)}{12}$$</li>
 </ul>
-<h2>5. 確率過程・回帰・実験計画・標本調査（第14〜21章）</h2>
+<h2 id="sec-5">5. 確率過程・回帰・実験計画・標本調査（第14〜21章）</h2>
 <ul>
 <li>離散マルコフ連鎖の定常分布：$\pi P = \pi,\ \sum_i \pi_i = 1$、詳細釣り合い条件 $\pi_i p_{ij} = \pi_j p_{ji}$</li>
 <li>$M/M/1$ 待ち行列（$\rho = \lambda/\mu &lt; 1$）：
@@ -271,7 +274,7 @@ $$\hat{\beta} = (X^TX)^{-1}X^Ty,\quad H = X(X^TX)^{-1}X^T,\quad s^2 = \frac{\tex
 <li>単純無作為非復元抽出の標本平均分散：$V[\bar{y}] = \dfrac{N-n}{N-1}\dfrac{\sigma^2}{n} = \left(1-\dfrac{n}{N}\right)\dfrac{S^2}{n}$（$S^2$ は $N-1$ で割る母集団分散）</li>
 <li>層化抽出のネイマン配分：$n_h = n\dfrac{N_h S_h}{\sum_k N_k S_k}$</li>
 </ul>
-<h2>6. 多変量・時系列・分割表・モデル選択・ベイズ・因果推論（第22〜33章）</h2>
+<h2 id="sec-6">6. 多変量・時系列・分割表・モデル選択・ベイズ・因果推論（第22〜33章）</h2>
 <ul>
 <li>主成分分析：$Sw_k = \lambda_k w_k$、第 $k$ 主成分の寄与率 $\dfrac{\lambda_k}{\sum_{j=1}^p \lambda_j}$、相関行列での負荷量 $r(z_k, x_j) = \sqrt{\lambda_k}w_{kj}$</li>
 <li>2群線形判別（等共分散 $\Sigma$）：判別係数 $a = \Sigma^{-1}(\mu_1 - \mu_2)$、マハラノビス平方距離 $D^2 = (\mu_1-\mu_2)^T\Sigma^{-1}(\mu_1-\mu_2)$</li>
@@ -296,6 +299,7 @@ $$\widehat{\text{ATE}}_{\text{IPW}} = \frac{1}{n}\sum_{i=1}^n \left(\frac{Z_i Y_
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
 </body>
 </html>

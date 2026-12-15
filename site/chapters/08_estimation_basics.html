@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
@@ -67,13 +69,14 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
         <h1>第8章 統計的推定の基礎</h1>
 <div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch08-a">バイアス・分散トレードオフ</a> <a href="#fig-ch08-b">クラメール・ラオ下限比較</a> <a href="#fig-ch08">対数尤度とフィッシャー情報量</a></div>
 <p>正規母集団 $N(\mu, \sigma^2)$ から得られた $n = 5$ 個のデータを使って母分散 $\sigma^2$ を1つの数値で当てたいとする。偏差平方和を $S = \sum_{i=1}^{5}(X_i - \bar{X})^2$ と書いたとき、教科書でよく見るのは自由度 $n - 1 = 4$ で割る不偏分散 $s^2 = S/4$ であり、最尤法からは標本サイズ $n = 5$ で割る標本分散 $S/5$ が現れる。ところが「真の $\sigma^2$ からの二乗誤差の期待値を最小にする」という基準で比べると、実はどちらよりも $n + 1 = 6$ で割る $S/6$ の方が成績が良い。母集団の未知のパラメータをデータから1つの値で推定する点推定では、「良い推定量」の基準が1つではない。その基準と代表的な構成法を順に解き明かしていく。</p>
-<h2>推定量の良さを測る基準と平均二乗誤差</h2>
+<h2 id="sec-1">推定量の良さを測る基準と平均二乗誤差</h2>
 <p>未知の母数 $\theta$ を含む分布から得られた標本 $\mathbf{X} = (X_1, \dots, X_n)$ の関数として構成された統計量 $\hat{\theta} = T(\mathbf{X})$ を<strong>点推定量</strong>（具体的なデータ値を代入した結果を点推定値）という。推定量の性能を評価するための基本指標には、有限標本での性質と大標本での性質がある。</p>
 <p>有限の標本サイズ $n$ でまず問われるのが<strong>不偏性</strong>である。任意の $\theta$ に対して</p>
 <p>$$
@@ -141,7 +144,7 @@ $$</p>
 <p>標本サイズ $n$ を大きくしたときの基準としては、<strong>一致性</strong>と<strong>漸近正規性</strong>が用いられる。任意の $\theta$ で $n \to \infty$ のとき $\hat{\theta}_n \xrightarrow{p} \theta$ となれば一致推定量である。MSEの分解から、$\mathrm{Bias}(\hat{\theta}_n) \to 0$ かつ $V[\hat{\theta}_n] \to 0$ ならば二乗平均収束が成り立つので、一致性も保証される（上の3つの分散推定量はいずれも一致推定量である）。さらに定数 $v(\theta) &gt; 0$ が存在して $\sqrt{n}(\hat{\theta}_n - \theta) \xrightarrow{d} N(0, v(\theta))$ となるとき漸近正規性をもつといい、$v(\theta)$ を漸近分散と呼ぶ。</p>
 
 <div id="fig-ch08-a"></div>
-<h2>データを要約しても情報が失われない十分統計量</h2>
+<h2 id="sec-2">データを要約しても情報が失われない十分統計量</h2>
 <p>標本が100個あるとき、母数 $\theta$ を推定するために100個すべての数値を持ち歩く必要があるのか、それとも合計や最大値といった少数の要約量だけで足りるのかを考えたい。</p>
 <p>成功確率 $p$ のベルヌーイ試行を3回行い、合計成功回数 $T = X_1 + X_2 + X_3$ が $2$ だったとする。この条件のもとで、個々の結果が $(1, 0, 1)$ であった条件付き確率を計算すると、</p>
 <p>$$
@@ -173,7 +176,7 @@ $$</p>
 \delta^*(T) = E[I(X_1 = 0) \mid T] = P(X_1 = 0 \mid T) = \left(1 - \frac{1}{n}\right)^T
 $$</p>
 <p>という改良された不偏推定量が自動的に導かれる。</p>
-<h2>推定精度の限界を定めるフィッシャー情報量とクラメール・ラオの不等式</h2>
+<h2 id="sec-3">推定精度の限界を定めるフィッシャー情報量とクラメール・ラオの不等式</h2>
 <p>不偏推定量の中で分散をどこまで小さくできるのか。その理論的な下限を与えるのがフィッシャー情報量とクラメール・ラオの不等式である。</p>
 <p>確率（密度）関数 $f(x; \theta)$ について、対数密度を母数 $\theta$ で偏微分した関数</p>
 <p>$$
@@ -217,14 +220,14 @@ $$</p>
 <p>なお、クラメール・ラオの下限を達成する推定量が存在しない場合でも UMVUE は存在しうる。また一様分布 $U(0, \theta)$ のように台が $\theta$ に依存する分布では積分と微分の交換ができず正則条件が破れるため、この不等式は適用できない（実際に $U(0, \theta)$ の不偏推定量 $\frac{n+1}{n}X_{(n)}$ の分散は $\frac{\theta^2}{n(n+2)}$ となり、$1/n$ より速い $1/n^2$ のオーダーで減少する）。</p>
 
 <div id="fig-ch08-b"></div>
-<h2>標本モーメントから解くモーメント法</h2>
+<h2 id="sec-4">標本モーメントから解くモーメント法</h2>
 <p>推定量を具体的に作り出す古典的かつ手軽な方法が<strong>モーメント法</strong>である。未知母数が $k$ 個あるとき、分布の1次から $k$ 次までの母モーメント $\mu_r'(\theta_1, \dots, \theta_k) = E[X^r]$ を、データから計算した標本モーメント $m_r' = \frac{1}{n}\sum_{i=1}^n X_i^r$ に等置して連立方程式を解く。</p>
 <p>ガンマ分布 $\mathrm{Ga}(\alpha, \beta)$（レート表記）を例にとる。1次母モーメントは $E[X] = \alpha/\beta$、母分散は $E[X^2] - (E[X])^2 = \alpha/\beta^2$ である。これらを標本平均 $\bar{x}$ と標本分散 $m_2 = \frac{1}{n}\sum_{i=1}^n (x_i - \bar{x})^2$ に等置すると、</p>
 <p>$$
 \frac{\hat{\alpha}}{\hat{\beta}} = \bar{x}, \qquad \frac{\hat{\alpha}}{\hat{\beta}^2} = m_2
 $$</p>
 <p>1つ目の式を2つ目の式で割ると $\hat{\beta} = \bar{x} / m_2$ となり、これを戻して $\hat{\alpha} = \bar{x}^2 / m_2$ が求まる。たとえば観測データから $\bar{x} = 6$、$m_2 = 12$ が得られたなら、$\hat{\beta} = 6/12 = 0.5$、$\hat{\alpha} = 36/12 = 3$ と四則演算だけで推定できる。ガンマ分布の最尤方程式はディガンマ関数を含み手計算では解けないが、モーメント法なら即座に一致推定量が得られる。</p>
-<h2>尤度を最大化する最尤法と最小二乗法とのつながり</h2>
+<h2 id="sec-5">尤度を最大化する最尤法と最小二乗法とのつながり</h2>
 <p>現代の推測統計で最も標準的に用いられる構成法が<strong>最尤法</strong>である。観測データ $\mathbf{x} = (x_1, \dots, x_n)$ を固定した上で、同時確率（密度）関数を未知母数 $\theta$ の関数とみなしたものを尤度関数 $L(\theta) = \prod_{i=1}^n f(x_i; \theta)$ と呼ぶ。今手元にあるデータが最も起こりやすくなるような $\theta$、すなわち $L(\theta)$ を最大にする $\hat{\theta}_{\mathrm{MLE}}$ を<strong>最尤推定量</strong>（MLE）とする。</p>
 <p>積のままでは微分しにくいため、単調増加関数である自然対数をとった対数尤度関数</p>
 <p>$$
@@ -254,28 +257,28 @@ $$</p>
 <p>となる。$\sigma^2 &gt; 0$ を固定して $\boldsymbol{\beta}$ について $\ell(\boldsymbol{\beta}, \sigma^2)$ を最大化することは、第2項の残差平方和 $\sum_{i=1}^n \{y_i - \mu_i(\boldsymbol{\beta})\}^2$ を最小化することと完全に同値である。正規誤差のもとでは最小二乗推定量と最尤推定量は一致する。</p>
 
 <div id="fig-ch08"></div>
-<h2>確認問題</h2>
-<h3>問題1</h3>
+<h2 id="sec-6">確認問題</h2>
+<h3 id="sec-7">問題1</h3>
 <p>成功確率 $p$ の独立なベルヌーイ試行を $n$ 回行ったときの成功回数を $X \sim \mathrm{Bin}(n, p)$ とし、標本比率 $\hat{p} = X/n$ に代えて、縮小推定量 $\tilde{p} = \frac{X + 1}{n + 2}$ を考える。</p>
 <ol>
 <li>$\tilde{p}$ のバイアスと分散を求め、$\mathrm{MSE}(\tilde{p})$ を $n$ と $p$ で表せ。</li>
 <li>$n = 4$、$p = 0.5$ のとき、$\mathrm{MSE}(\hat{p})$ と $\mathrm{MSE}(\tilde{p})$ を計算して比較せよ。</li>
 </ol>
-<h3>問題2</h3>
+<h3 id="sec-8">問題2</h3>
 <p>平均 $\mu &gt; 0$ の指数分布（確率密度関数 $f(x; \mu) = \frac{1}{\mu} e^{-x/\mu}$、$x &gt; 0$）からの大きさ $n$ の独立標本 $X_1, \dots, X_n$ を考える。</p>
 <ol>
 <li>ネイマン・フィッシャーの分解定理を用いて、$\mu$ の十分統計量を1つ求めよ。</li>
 <li>1標本あたりのフィッシャー情報量 $I(\mu)$ を求め、不偏推定量の分散に対するクラメール・ラオの下限を示せ。</li>
 <li>標本平均 $\bar{X}$ が $\mu$ の有効推定量であることを確認せよ。</li>
 </ol>
-<h3>問題3</h3>
+<h3 id="sec-9">問題3</h3>
 <p>ある連続確率変数 $X$ の確率密度関数が未知母数 $\theta &gt; 0$ を用いて $f(x; \theta) = \theta x^{\theta - 1}$（$0 &lt; x &lt; 1$）で与えられるとする。大きさ $n$ の独立標本 $x_1, \dots, x_n$ が観測された。</p>
 <ol>
 <li>モーメント法による $\theta$ の推定量 $\hat{\theta}_{\mathrm{MM}}$ を求めよ。</li>
 <li>最尤法による $\theta$ の推定量 $\hat{\theta}_{\mathrm{MLE}}$ を求めよ。また $n = 3$ でデータが $x_1 = 0.5$、$x_2 = 0.8$、$x_3 = 0.9$ のとき、$\hat{\theta}_{\mathrm{MM}}$ の値を求めよ。</li>
 </ol>
-<h2>確認問題の解答</h2>
-<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3>解答1</h3>
+<h2 id="sec-10">確認問題の解答</h2>
+<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3 id="sec-11">解答1</h3>
 <ol>
 <li>$E[X] = np$、$V[X] = np(1 - p)$ より、
 $$
@@ -295,7 +298,7 @@ $$
    $$
 となる。$p$ が $0.5$ に近い領域では、$\tilde{p}$ の方がはるかに小さい MSE を実現する（逆に $p$ が $0$ や $1$ に極端に近い領域ではバイアスが大きくなり $\hat{p}$ に逆転される）。</li>
 </ol>
-<h3>解答2</h3>
+<h3 id="sec-12">解答2</h3>
 <ol>
 <li>同時確率密度関数は
 $$
@@ -313,7 +316,7 @@ $$
 よって標本サイズ $n$ に対するクラメール・ラオの下限は $\frac{1}{n I(\mu)} = \frac{\mu^2}{n}$ となる。</li>
 <li>$E[\bar{X}] = \mu$（不偏）かつ $V[\bar{X}] = \frac{V[X_1]}{n} = \frac{\mu^2}{n}$ であり、クラメール・ラオの下限に一致するため、$\bar{X}$ は $\mu$ の有効推定量である。</li>
 </ol>
-<h3>解答3</h3>
+<h3 id="sec-13">解答3</h3>
 <ol>
 <li>1次母モーメントを計算すると
 $$
@@ -342,6 +345,7 @@ $$
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/fig_core.js"></script>
   <script src="../assets/fig_part1.js"></script>

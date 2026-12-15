@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
@@ -67,6 +69,7 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
@@ -74,7 +77,7 @@
 <div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch25-a">共通性と独自性の分散分解</a> <a href="#fig-ch25">因子負荷量の直交回転</a> <a href="#fig-ch25-b">精度行列Ωと無向グラフ</a></div>
 <p>生徒たちの4科目（数学・物理・国語・英語）の試験成績を調べると、数学と物理の相関が高く、国語と英語の相関も高い一方で、理系科目と文系科目の相関は低いという結果がよく得られる。第22章の主成分分析では、これら4科目の点数 $x_1, x_2, x_3, x_4$ を線形結合して少数の合成変数 $z = w^T x$ を作った。つまり観測変数から合成変数へ向かう縮約である。</p>
 <p>しかし成績の背後にある構造を説明したいとき、因果の向きは逆にとらえる方が自然だろう。目に見えない「理数的な思考力」や「言語的な理解力」といった少数の潜在変数がまず存在し、それらが各科目の点数に反映され、さらに科目ごとの得意・不得意や当日の体調といった固有の揺らぎが加わって観測値が決まる。この生成モデルを定式化したのが<strong>因子分析</strong>である。章の後半では、潜在変数を置かずに観測変数どうしの条件付き独立関係をグラフで直接表現する<strong>グラフィカルモデル</strong>へ視点を広げる。</p>
-<h2>25.1 因子分析モデルの構造と数値例</h2>
+<h2 id="sec-1">25.1 因子分析モデルの構造と数値例</h2>
 <p>標準化した $p$ 次元観測ベクトル $x = (x_1, \dots, x_p)^T$（平均 $0$、分散 $1$）に対し、$m$ 個の観測できない<strong>共通因子</strong> $f = (f_1, \dots, f_m)^T$（$m &lt; p$）と各変数固有の<strong>独自因子</strong> $\varepsilon = (\varepsilon_1, \dots, \varepsilon_p)^T$ を用いて、</p>
 <p>$$x = \Lambda f + \varepsilon$$</p>
 <p>と表す。$p \times m$ 行列 $\Lambda = (\lambda_{jk})$ を<strong>因子負荷量行列</strong>と呼ぶ。直交因子モデルでは次の仮定を置く。</p>
@@ -93,7 +96,7 @@
 <p>とする。各科目の共通性と独自性（標準化変数なので $\psi_j = 1 - h_j^2$）を計算すると、数学（第1行）は $h_1^2 = 0.8^2 + 0.1^2 = 0.65,\ \psi_1 = 0.35$、物理（第2行）は $h_2^2 = 0.7^2 + 0.2^2 = 0.53,\ \psi_2 = 0.47$ となる。国語と英語も対称に $h_3^2 = 0.65,\ h_4^2 = 0.53$ である。また、モデルが予測する数学と物理の相関は $0.8 \times 0.7 + 0.1 \times 0.2 = 0.58$、数学と国語の相関は $0.8 \times 0.1 + 0.1 \times 0.8 = 0.16$ となる。</p>
 
 <div id="fig-ch25-a"></div>
-<h2>25.2 負荷量の推定と回転の不定性</h2>
+<h2 id="sec-2">25.2 負荷量の推定と回転の不定性</h2>
 <p>標本相関行列 $R$ から $\Lambda$ と $\Psi$ を推定する際、モデルの自由度には上限がある。対称行列 $\Sigma$ の独立な成分数は $p(p+1)/2$ 個なのに対し、$\Lambda$ と $\Psi$ の未知母数は $pm + p$ 個ある。さらに後述する直交回転の自由度 $m(m-1)/2$ 個の制約を差し引くと、実質的な自由度は</p>
 <p>$$\mathrm{df} = \frac{p(p+1)}{2} - \left\{pm + p - \frac{m(m-1)}{2}\right\} = \frac{(p - m)^2 - (p + m)}{2}$$</p>
 <p>となる。この値が $0$ 以上でなければモデルを識別できない。たとえば $p=4$ 変数では、$m=1$ なら $\mathrm{df} = (9-5)/2 = 2$ で識別可能だが、$m=2$ だと $\mathrm{df} = (4-6)/2 = -1$ となり、追加の制約なしでは一意に推定できない。</p>
@@ -104,7 +107,7 @@
 <p>因子どうしの無相関を保ったまま直交行列 $T$ で回す方法が<strong>直交回転</strong>であり、列ごとの負荷量2乗の分散の和を最大化する<strong>バリマックス回転</strong>が広く使われる。一方、理数能力と言語能力のように現実の因子どうしには相関があると考える方が自然な場面も多い。因子間の相関行列 $\Phi$ を許して $\Sigma = \Lambda\Phi\Lambda^T + \Psi$ とする<strong>斜交回転</strong>（プロマックス回転やオブリミン回転）では、負荷量の解釈がいっそう明瞭になりやすい。回転後に個々の標本 $x_i$ の因子値を見積もるには、共通因子の事後平均に相当する回帰法 $\hat{f}_i = \hat{\Lambda}^T\hat{\Sigma}^{-1}(x_i - \bar{x})$ や、独自分散の逆数を重みにするバートレット法 $\hat{f}_i = (\hat{\Lambda}^T\hat{\Psi}^{-1}\hat{\Lambda})^{-1}\hat{\Lambda}^T\hat{\Psi}^{-1}(x_i - \bar{x})$ を用いる。</p>
 
 <div id="fig-ch25"></div>
-<h2>25.3 精度行列と無向グラフィカルモデル</h2>
+<h2 id="sec-3">25.3 精度行列と無向グラフィカルモデル</h2>
 <p>ここからは潜在変数を仮定せず、観測変数 $X_1, \dots, X_p$ どうしの直接的なつながりと見かけの相関を切り分ける枠組みへ移る。各変数を頂点（ノード）、直接の関連を辺（エッジ）で結んだ図が<strong>グラフィカルモデル</strong>である。</p>
 <p>無向グラフ $G = (V, E)$ で表されるモデル（マルコフ確率場）では、「2つの頂点 $i, j$ の間に辺がないこと」が、「残りのすべての変数を固定したときの条件付き独立 $X_i \perp X_j \mid X_{-\{i,j\}}$」に対応する。</p>
 <p>多変量正規分布 $X \sim N(\mu, \Sigma)$ にこの考え方を適用した<strong>ガウシアン・グラフィカルモデル</strong>（GGM）では、驚くほどすっきりした行列の性質が現れる。共分散行列の逆行列 $\Omega = \Sigma^{-1} = (\omega_{ij})$ を<strong>精度行列</strong>と呼ぶと、他の全変数を固定したときの $X_i$ と $X_j$ の偏相関係数は</p>
@@ -118,7 +121,7 @@
 <p>高次元データ（$p$ が大きい場合）では標本共分散行列 $S$ の逆行列が不安定になり、推定した $\hat{\Omega}$ の成分が厳密に $0$ にならない。そこで第19章のラッソと同じ $L_1$ 正則化を精度行列の非対角成分に課し、対数尤度 $\log\det\Omega - \mathrm{tr}(S\Omega) - \lambda\sum_{i\neq j}|\omega_{ij}|$ を最大化して疎な無向グラフを推定するのが<strong>グラフィカルラッソ</strong>である。</p>
 
 <div id="fig-ch25-b"></div>
-<h2>25.4 有向非巡回グラフと条件付き独立</h2>
+<h2 id="sec-4">25.4 有向非巡回グラフと条件付き独立</h2>
 <p>無向グラフは対称な関連しか表せないが、変数の生成順序や因果の向きまで込めたいときは、矢印を持ち閉路を含まない<strong>有向非巡回グラフ</strong>（DAG、ベイジアンネットワーク）を用いる。DAGでは各頂点 $X_j$ の親集合を $\mathrm{pa}(X_j)$ と書くと、同時分布が局所的な条件付き分布の積</p>
 <p>$$p(x_1, \dots, x_p) = \prod_{j=1}^p p(x_j \mid \mathrm{pa}(x_j))$$</p>
 <p>に分解される。DAG上で2変数間の経路が「ブロックされる（条件付き独立になる）」かどうかを判定する基準が <strong>$d$ 分離</strong>であり、3つの基本構造の見分けが土台になる。</p>
@@ -129,7 +132,7 @@
 </ul>
 <p>無向グラフでは「間の頂点を条件付ければ常に独立になる」のに対し、DAGの合流点では条件付けが逆に依存関係を開く。この性質は第33章の統計的因果推論で交絡因子の選択と選択バイアスの回避を論じる際の土台になる。</p>
 <hr />
-<h2>確認問題</h2>
+<h2 id="sec-5">確認問題</h2>
 <ol>
 <li>標準化した $p=5$ 変数のデータに直交因子分析モデルを当てはめたい。識別可能な最大因子数 $m$ はいくつか。また、ある変数の2因子モデルにおける因子負荷量が $(\lambda_{j1}, \lambda_{j2}) = (0.6, -0.5)$ であるとき、この変数の共通性 $h_j^2$ と独自性 $\psi_j$ を求めよ。</li>
 <li>3変量正規分布に従う $(X_1, X_2, X_3)$ の精度行列が
@@ -166,6 +169,7 @@ $\omega_{13} = 0$ なので $X_1$ と $X_3$ の間には辺がなく、無向グ
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/fig_core.js"></script>
   <script src="../assets/fig_part3.js"></script>

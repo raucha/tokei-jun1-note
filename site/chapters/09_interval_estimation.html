@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
@@ -67,13 +69,14 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
         <h1>第9章 区間推定</h1>
 <div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch09">信頼区間の反復抽出実験</a> <a href="#fig-ch09-a">母分散の非対称信頼区間</a> <a href="#fig-ch09-b">ワルド型 vs ウィルソン型</a></div>
 <p>点推定は母数のもっともらしい値を1点に絞り込むが、その値が真の母数からどれほど離れうるかを直接は語らない。たとえば工場で製造したボルト16本の直径を測り、標本平均 $\bar{x} = 10.12\,\mathrm{mm}$ を得たとする。同じ $10.12\,\mathrm{mm}$ でも、測定本数が16本の場合と1,600本の場合では推定の確かさが大きく異なる。推定値に不確かさの幅を添える枠組みが<strong>区間推定</strong>である。</p>
-<h2>9.1 標本平均の分布から信頼区間を組み立てる</h2>
+<h2 id="sec-1">9.1 標本平均の分布から信頼区間を組み立てる</h2>
 <p>上のボルトの例をもう少し具体的にしよう。製造工程のばらつきが過去の実績から母標準偏差 $\sigma = 0.20\,\mathrm{mm}$ と知られており、個々のボルト径 $X_1, \dots, X_{16}$ が独立に正規分布 $N(\mu, 0.20^2)$ に従うとみなせる場合を考える。第6章の結果より、標本平均 $\bar{X}$ は $N(\mu, 0.20^2/16)$、すなわち $N(\mu, 0.05^2)$ に従う。標準化すると、</p>
 <p>$$Z = \frac{\bar{X} - \mu}{0.05} \sim N(0, 1)$$</p>
 <p>となる。標準正規分布の上側 $2.5\%$ 点は $z_{0.025} = 1.96$ なので、$Z$ が $-1.96$ から $1.96$ の間に収まる確率は $0.95$ である。</p>
@@ -85,14 +88,14 @@
 <p>上の導出がうまくいったのは、統計量 $Z = (\bar{X}-\mu)/(\sigma/\sqrt{n})$ が未知母数 $\mu$ を含むにもかかわらず、その確率分布 $N(0,1)$ が $\mu$ にまったく依存しないためである。このように、標本と未知母数の関数でありながら分布が未知母数によらない量を<strong>ピボット量</strong>と呼ぶ。区間推定の多くは、適切なピボット量を見つけて確率不等式を母数について逆算する手続きに帰着する。</p>
 
 <div id="fig-ch09"></div>
-<h2>9.2 母分散が未知のときに起きること</h2>
+<h2 id="sec-2">9.2 母分散が未知のときに起きること</h2>
 <p>実際のデータ解析で母分散 $\sigma^2$ が既知である場面はまれである。先のボルト16本について、$\sigma$ は未知で標本から不偏標準偏差 $s = 0.24\,\mathrm{mm}$ が得られたとしよう。未知の $\sigma$ を $s$ で置き換えた量</p>
 <p>$$T = \frac{\bar{X} - \mu}{s / \sqrt{n}}$$</p>
 <p>を考える。第6章で見たように、正規標本では $\bar{X}$ と $s^2$ が独立であり、$(n-1)s^2/\sigma^2 \sim \chi^2(n-1)$ が成り立つ。したがって $T$ は母数 $\mu, \sigma^2$ によらず自由度 $n-1$ の $t$ 分布に従うピボット量になる。</p>
 <p>自由度 $n-1$ の $t$ 分布の上側 $\alpha/2$ 点を $t_{n-1}(\alpha/2)$ と書けば、母平均 $\mu$ の $100(1-\alpha)\%$ 信頼区間は</p>
 <p>$$\left[\bar{x} - t_{n-1}(\alpha/2)\frac{s}{\sqrt{n}},\quad \bar{x} + t_{n-1}(\alpha/2)\frac{s}{\sqrt{n}}\right]$$</p>
 <p>で与えられる。$n=16$ のとき自由度は $15$、$t_{15}(0.025) = 2.131$ となる。標準誤差は $s/\sqrt{16} = 0.24/4 = 0.06$ なので、半幅は $2.131 \times 0.06 = 0.12786 \approx 0.128$ である。したがって $95\%$ 信頼区間は $[9.992,\ 10.248]$ となる。正規分布の $1.96$ より $t_{15}(0.025) = 2.131$ が大きい分だけ、$\sigma$ を推定する不確かさが区間の幅に上乗せされる。</p>
-<h2>9.3 母分散の信頼区間と非対称性</h2>
+<h2 id="sec-3">9.3 母分散の信頼区間と非対称性</h2>
 <p>次に、ボルト径のばらつきそのもの、つまり母分散 $\sigma^2$ を区間推定したい。不偏分散 $s^2$ を含むピボット量として、第6章の</p>
 <p>$$W = \frac{(n-1)s^2}{\sigma^2} \sim \chi^2(n-1)$$</p>
 <p>を用いる。$\chi^2(n-1)$ の上側 $\alpha/2$ 点を $\chi^2_{n-1}(\alpha/2)$、上側 $1-\alpha/2$ 点（下側 $\alpha/2$ 点）を $\chi^2_{n-1}(1-\alpha/2)$ とおくと、</p>
@@ -105,9 +108,9 @@
 <p>を得る。$s^2 = 0.0576$ に対して下側への距離は $0.0262$、上側への距離は $0.0804$ であり、上側に大きく開いた区間になっている。母標準偏差 $\sigma$ の $95\%$ 信頼区間が必要なら、両端の正の平方根を取って $[0.177,\ 0.371]$（単位 $\mathrm{mm}$）とすればよい。</p>
 
 <div id="fig-ch09-a"></div>
-<h2>9.4 2つの正規母集団を比べる</h2>
+<h2 id="sec-4">9.4 2つの正規母集団を比べる</h2>
 <p>実務では1群の母数だけでなく、新旧の製法や2種類の処理の差を区間推定したい場面が多い。独立な2つの正規母集団 $N(\mu_1, \sigma_1^2)$、$N(\mu_2, \sigma_2^2)$ から、それぞれ大きさ $n_1, n_2$ の標本が得られ、標本平均 $\bar{x}_1, \bar{x}_2$ と不偏分散 $s_1^2, s_2^2$ が計算されたとする。</p>
-<h3>等分散を仮定できるときの母平均の差</h3>
+<h3 id="sec-5">等分散を仮定できるときの母平均の差</h3>
 <p>$\sigma_1^2 = \sigma_2^2 = \sigma^2$ とみなせる場合、2群の残差平方和を合算して共通分散の<strong>プール不偏分散</strong></p>
 <p>$$s_p^2 = \frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1 + n_2 - 2}$$</p>
 <p>を作る。$(n_1+n_2-2)s_p^2/\sigma^2 \sim \chi^2(n_1+n_2-2)$ であり、$\bar{X}_1 - \bar{X}_2 \sim N\!\left(\mu_1-\mu_2,\ \sigma^2\left(\frac{1}{n_1}+\frac{1}{n_2}\right)\right)$ とは独立になる。よって</p>
@@ -116,20 +119,20 @@
 <p>$$(\bar{x}_1 - \bar{x}_2) \pm t_{n_1+n_2-2}(\alpha/2)\,s_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}$$</p>
 <p>で得られる。</p>
 <p>数値例として、飼料Aを与えた10頭の体重増が $\bar{x}_1 = 52.0,\ s_1^2 = 16.0$、飼料Bを与えた10頭が $\bar{x}_2 = 48.0,\ s_2^2 = 20.0$ であったとする。プール分散は $s_p^2 = (9\times 16.0 + 9\times 20.0)/18 = 18.0$、標準誤差は $\sqrt{18.0(1/10 + 1/10)} = \sqrt{3.6} \approx 1.897$ である。自由度 $18$ で $t_{18}(0.025) = 2.101$ なので、半幅は $2.101 \times 1.897 \approx 3.986$ となり、差 $\mu_1-\mu_2$ の $95\%$ 信頼区間は $[0.014,\ 7.986]$ となる。</p>
-<h3>分散が異なるときと対応があるとき</h3>
+<h3 id="sec-6">分散が異なるときと対応があるとき</h3>
 <p>2群の母分散が等しいと保証できない場合（ベーレンス・フィッシャー問題）、厳密な $t$ 分布に従うピボット量は存在しない。そこで、標準誤差に $\sqrt{s_1^2/n_1 + s_2^2/n_2}$ を用い、自由度を<strong>ウェルチ・サタスウェイトの近似自由度</strong></p>
 <p>$$\nu = \frac{\left(\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}\right)^2}{\dfrac{(s_1^2/n_1)^2}{n_1 - 1} + \dfrac{(s_2^2/n_2)^2}{n_2 - 1}}$$</p>
 <p>で近似した $t(\nu)$ の分位点を使う。たとえば $n_1=n_2=10$ でも $s_1^2=4.0,\ s_2^2=36.0$ とばらつきが大きく異なれば、$s_1^2/n_1 = 0.4,\ s_2^2/n_2 = 3.6$ より</p>
 <p>$$\nu = \frac{(0.4 + 3.6)^2}{0.4^2/9 + 3.6^2/9} = \frac{16.0}{(0.16 + 12.96)/9} = \frac{144}{13.12} \approx 10.98$$</p>
 <p>と自由度が $18$ からおよそ $11$ まで下がり、区間は控えめに広くなる。</p>
 <p>一方、同じ被験者の投与前後のように標本どうしがペアを組む場合は、個体差を消すために各ペアの差 $d_i = x_{1i} - x_{2i}\ (i=1,\dots,n)$ を作る。差の標本平均 $\bar{d}$ と不偏標準偏差 $s_d$ を使えば、9.2節の1標本 $t$ 信頼区間 $\bar{d} \pm t_{n-1}(\alpha/2)\,s_d/\sqrt{n}$ にそのまま帰着する。</p>
-<h3>母分散の比の信頼区間</h3>
+<h3 id="sec-7">母分散の比の信頼区間</h3>
 <p>2群のばらつきの比 $\sigma_1^2 / \sigma_2^2$ を推定するときは、独立な $\chi^2$ 変数の比から構成される</p>
 <p>$$F = \frac{s_1^2 / \sigma_1^2}{s_2^2 / \sigma_2^2} \sim F(n_1 - 1,\ n_2 - 1)$$</p>
 <p>をピボット量とする。$F$ 分布の逆数関係 $F_{m_1, m_2}(1-\alpha/2) = 1 / F_{m_2, m_1}(\alpha/2)$ を使うと、$\sigma_1^2/\sigma_2^2$ の $100(1-\alpha)\%$ 信頼区間は</p>
 <p>$$\left[\frac{s_1^2}{s_2^2}\cdot\frac{1}{F_{n_1-1,\,n_2-1}(\alpha/2)},\quad \frac{s_1^2}{s_2^2}\cdot F_{n_2-1,\,n_1-1}(\alpha/2)\right]$$</p>
 <p>と書ける。分母の自由度と分子の自由度が下端と上端で入れ替わる点に注意したい。</p>
-<h2>9.5 母比率の信頼区間と標本サイズ設計</h2>
+<h2 id="sec-8">9.5 母比率の信頼区間と標本サイズ設計</h2>
 <p>世論調査で有権者 $n=400$ 人に尋ねたところ、ある政策に賛成が $240$ 人（標本比率 $\hat{p} = 0.60$）だったとする。賛成数 $X$ は二項分布 $\text{Bin}(n, p)$ に従い、$n$ が十分大きければ中心極限定理によって</p>
 <p>$$\frac{\hat{p} - p}{\sqrt{p(1-p)/n}} \approx N(0, 1)$$</p>
 <p>と近似できる。未知の $p$ を分母で $\hat{p}$ に置き換えたものが<strong>ワルド型信頼区間</strong>である。</p>
@@ -145,7 +148,7 @@
 <p>$\hat{p}=0,\ n=10,\ z_{0.025}=1.96$ を代入すると、$z^2/n = 0.38416$ より $[0,\ 0.38416/1.38416] = [0,\ 0.278]$ というもっともらしい上限が得られる。</p>
 
 <div id="fig-ch09-b"></div>
-<h2>9.6 最尤推定量とデルタ法による大標本区間</h2>
+<h2 id="sec-9">9.6 最尤推定量とデルタ法による大標本区間</h2>
 <p>ここまでの個別分布に限らず、一般の正則なモデルでも大標本なら同じ手順で信頼区間を組める。第8章で導いたように、最尤推定量 $\hat{\theta}$ は漸近的に正規分布に従い、その漸近分散は総フィッシャー情報量 $I_n(\theta) = n I_1(\theta)$ の逆数になる。</p>
 <p>$$\hat{\theta} \approx N\!\left(\theta,\ \frac{1}{I_n(\theta)}\right)$$</p>
 <p>未知の $\theta$ に $\hat{\theta}$ を代入した観測フィッシャー情報量 $J(\hat{\theta}) = -\ell''(\hat{\theta})$ または期待情報量 $I_n(\hat{\theta})$ を用いれば、漸近的な $100(1-\alpha)\%$ 信頼区間は</p>
@@ -156,7 +159,7 @@
 <p>$$\text{SE}(\hat{\eta}) = \frac{1}{\hat{p}(1-\hat{p})}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}} = \frac{1}{\sqrt{n\hat{p}(1-\hat{p})}} = \frac{1}{\sqrt{400 \times 0.24}} = \frac{1}{\sqrt{96}} \approx 0.1021$$</p>
 <p>となり、対数オッズの $95\%$ 信頼区間は $0.4055 \pm 1.96 \times 0.1021 = [0.205,\ 0.606]$ である。両端の指数を取れば、オッズ $p/(1-p)$ の $95\%$ 信頼区間 $[1.228,\ 1.833]$ が得られる。正の値しか取らない母数では、対数変換した尺度で区間を作ってから指数で戻すと、下限が負にはみ出す不自然さを防げる。</p>
 <hr />
-<h2>確認問題</h2>
+<h2 id="sec-10">確認問題</h2>
 <ol>
 <li>正規母集団 $N(\mu, \sigma^2)$ から大きさ $n=9$ の無作為標本を抽出したところ、標本平均 $\bar{x} = 25.0$、不偏分散 $s^2 = 36.0$ を得た。母平均 $\mu$ と母分散 $\sigma^2$ それぞれの $95\%$ 信頼区間を求めよ。ただし $t_8(0.025) = 2.306$、$\chi^2_8(0.025) = 17.535$、$\chi^2_8(0.975) = 2.180$ とする。</li>
 <li>ある製品の不良率 $p$ について、$95\%$ 信頼区間の幅（上限と下限の差）を $0.04$ 以下に抑えたい。真の $p$ が未知のとき、最低何個を検査すればよいか。また、事前情報から $p \le 0.10$ と分かっている場合は最低何個になるか（$z_{0.025}=1.96$ とする）。</li>
@@ -190,6 +193,7 @@ $$0.25 \pm 1.96 \times 0.025 = 0.25 \pm 0.049 = [0.201,\ 0.299]$$
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/fig_core.js"></script>
   <script src="../assets/fig_part1.js"></script>

@@ -464,6 +464,137 @@ details.answer-box .answer-body {
   border-color: var(--accent);
 }
 
+/* Sidebar keyword search */
+.sidebar-search {
+  margin-bottom: 14px;
+}
+
+.search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input-wrap input {
+  width: 100%;
+  padding: 7px 26px 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-family: inherit;
+}
+
+.search-input-wrap input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(34, 75, 122, 0.14);
+}
+
+.search-clear {
+  position: absolute;
+  right: 5px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 5px;
+}
+
+.search-clear:hover {
+  color: var(--ink);
+}
+
+.search-meta {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin: 6px 2px 4px;
+}
+
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.search-item {
+  display: block;
+  padding: 7px 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.12s ease;
+}
+
+.search-item:hover, .search-item.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.search-item-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.search-badge {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+
+.search-badge.fig {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: rgba(42, 107, 72, 0.28);
+}
+
+.search-item-title {
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.search-snippet {
+  margin-top: 3px;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  word-break: break-word;
+}
+
+.search-item mark {
+  background: #f5e29e;
+  color: var(--ink);
+  padding: 0 1px;
+  border-radius: 2px;
+}
+
+.article h2[id], .article h3[id], .interactive-fig[id] {
+  scroll-margin-top: 20px;
+}
+
+.article h2:target, .article h3:target {
+  background: var(--accent-soft);
+  padding-left: 6px;
+  border-radius: 3px;
+}
+
 /* Formula search bar */
 .filter-bar {
   margin: 16px 0 22px;

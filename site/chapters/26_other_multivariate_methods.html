@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
@@ -67,6 +69,7 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
@@ -74,7 +77,7 @@
 <div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch26-a">MDSによる距離からの配置復元</a> <a href="#fig-ch26">決定木の分割閾値とジニ</a> <a href="#fig-ch26-b">バギングの分散削減</a></div>
 <p>体力測定で、生徒ごとの筋力に関する2指標（握力 $X_1$、背筋力 $X_2$）と、持久力・柔軟性に関する2指標（持久走スコア $Y_1$、長座体前屈 $Y_2$）を記録したとする。個々のペアの相関係数は4つ得られるが、「筋力グループ全体」と「持久力・柔軟性グループ全体」の結びつきを最も強く引き出す合成指標を作れないだろうか。目的変数が1つであれば重回帰分析で説明変数の線形結合を作れば済むが、目的変数の側も複数になると、左右それぞれの合成変数を同時に最適化する必要がある。</p>
 <p>多変量データには、このような2組の変数群の関係だけでなく、対象間の距離表しか手元にないケース、カテゴリ変数のクロス集計表を地図のように描きたいケース、あるいは非線形な条件分岐で予測したいケースもある。これらは主成分分析や因子分析とは別の問いに答える手法であり、固有値分解・特異値分解・貪欲探索といった共通の数理基盤でつながっている。</p>
-<h2>2組の変数群をつなぐ正準相関分析</h2>
+<h2 id="sec-1">2組の変数群をつなぐ正準相関分析</h2>
 <p>$p$ 次元の確率ベクトル $\mathbf{X} = (X_1, \dots, X_p)^\top$ と $q$ 次元の確率ベクトル $\mathbf{Y} = (Y_1, \dots, Y_q)^\top$ に対し、それぞれの線形結合 $u = \mathbf{a}^\top \mathbf{X}$ と $v = \mathbf{b}^\top \mathbf{Y}$ の相関係数 $\mathrm{Corr}(u, v)$ を最大化する手法を<strong>正準相関分析</strong>（CCA）と呼ぶ。平均はあらかじめ差し引いて $E[\mathbf{X}] = \mathbf{0}$、$E[\mathbf{Y}] = \mathbf{0}$ とし、共分散行列をブロック分割して表す。</p>
 <p>$$
 \mathrm{Cov}\begin{pmatrix} \mathbf{X} \\ \mathbf{Y} \end{pmatrix} = \begin{pmatrix} \Sigma_{XX} &amp; \Sigma_{XY} \\ \Sigma_{YX} &amp; \Sigma_{YY} \end{pmatrix}
@@ -107,7 +110,7 @@ M = \Sigma_{XX}^{-1}\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX} = \begin{pmatrix} 0.6
 $$</p>
 <p>$2\times 2$ 対称行列の対角成分が等しいとき、固有値は和と差から直ちに求まる。第1固有値は $\rho_1^2 = 0.40 + 0.24 = 0.64$、第2固有値は $\rho_2^2 = 0.40 - 0.24 = 0.16$ であり、正準相関係数は $\rho_1 = 0.8$、$\rho_2 = 0.4$ となる。$\rho_1^2 = 0.64$ の固有ベクトルは $(1, 1)^\top$ の定数倍だが、$\mathrm{Var}(u_1) = \mathbf{a}_1^\top \Sigma_{XX} \mathbf{a}_1 = c^2(1 + 1 + 2\cdot 0.5) = 3c^2 = 1$ より $c = 1/\sqrt{3}$ が定まる。対称性から $\mathbf{b}_1 = \frac{1}{\sqrt{3}}(1, 1)^\top$ となり、第1正準変量 $u_1 = \frac{X_1+X_2}{\sqrt{3}}$ と $v_1 = \frac{Y_1+Y_2}{\sqrt{3}}$ は元の個別の相関係数（最大 $0.7$）を上回る $0.8$ の相関を示す。第2正準変量は $(1, -1)^\top$ の方向で $\mathbf{a}_2^\top \Sigma_{XX}\mathbf{a}_2 = 1 + 1 - 1 = 1$ より $u_2 = X_1 - X_2$、$v_2 = Y_1 - Y_2$ となる。</p>
 <p>ここで $q = 1$、すなわち $\mathbf{Y}$ が1変数 $Y$ のみの場合を考えると、$\Sigma_{YY} = \sigma_Y^2$、$\Sigma_{XY} = \boldsymbol{\sigma}_{XY}$（$p\times 1$ ベクトル）となり、固有値方程式の右辺に対応するスカラー値が $\rho^2 = \frac{1}{\sigma_Y^2}\boldsymbol{\sigma}_{XY}^\top \Sigma_{XX}^{-1}\boldsymbol{\sigma}_{XY}$ に一致する。これは $Y$ を $\mathbf{X}$ に重回帰したときの決定係数 $R^2$ そのものであり、正準係数の方向 $\Sigma_{XX}^{-1}\boldsymbol{\sigma}_{XY}$ は重回帰係数ベクトル $\boldsymbol{\beta}$ に比例する。正準相関分析は重回帰分析を多変量目的変数へ自然に拡張した枠組みになっている。</p>
-<h2>距離行列から配置を復元する多次元尺度構成法</h2>
+<h2 id="sec-2">距離行列から配置を復元する多次元尺度構成法</h2>
 <p>各地点の緯度経度は不明だが、3つの都市間の直線距離だけは測れていて、都市1と都市2が $8$、都市1と都市3が $5$、都市2と都市3が $5$ だとわかっているとする。この距離表だけから、3都市を平面上にどう配置すればよいか。このように、対象 $i, j$ 間の非類似度（距離）行列 $D = (d_{ij})$ のみから、距離関係をなるべく保つ低次元座標 $\mathbf{x}_1, \dots, \mathbf{x}_n \in \mathbb{R}^k$ を構成する手法を<strong>多次元尺度構成法</strong>（MDS）と呼ぶ。</p>
 <p>まず与えられた距離がユークリッド距離であるとみなす<strong>古典的MDS</strong>の仕組みを導こう。座標行列を $X = (\mathbf{x}_1, \dots, \mathbf{x}_n)^\top$（$n \times k$ 行列）とし、重心が原点にある（$\sum_{i=1}^n \mathbf{x}_i = \mathbf{0}$）と仮定する。2点間のユークリッド距離の2乗を内積で展開すると次の式を得る。</p>
 <p>$$
@@ -143,7 +146,7 @@ $$</p>
 <p>ストレス値が $0$ に近いほど低次元空間への当てはまりが良いと判断する。</p>
 
 <div id="fig-ch26-a"></div>
-<h2>分割表を低次元に映す対応分析</h2>
+<h2 id="sec-3">分割表を低次元に映す対応分析</h2>
 <p>数値データではなく、2つの質的変数から成る $I \times J$ 分割表 $N = (n_{ij})$ が与えられたとき、行カテゴリと列カテゴリの結びつきを2次元の散布図として可視化したい。たとえば次の表は、2つの年齢層（若年層・中高年層）の $n = 100$ 人に3種類の飲料（コーヒー・緑茶・紅茶）のうち最も好むものを尋ねた架空の集計結果である。</p>
 <div class="table-wrap"><table>
 <thead>
@@ -204,7 +207,7 @@ $$</p>
 \chi^2 = 2 \times \left(\frac{15^2}{25} + \frac{(-7.5)^2}{12.5} + \frac{(-7.5)^2}{12.5}\right) = 2 \times (9 + 4.5 + 4.5) = 36
 $$</p>
 <p>であり、総イナーシャは $\chi^2 / n = 36 / 100 = 0.36$ となる。行数が $I=2$ なので非ゼロの特異値は最大 $K = \min(2-1, 3-1) = 1$ 個しかなく、$\lambda_1^2 = 0.36$ すなわち $\lambda_1 = 0.6$ がすべてのイナーシャを1軸で説明し切る。また、個体とカテゴリの反応を $0/1$ のダミー行列で表したデータに対し、行スコアと列スコアの相関係数を最大化する<strong>数量化III類</strong>（林の数量化III類）は、数学的に対応分析と同じ固有値問題を解いており、得られる最大相関係数が特異値 $\lambda_1$ に一致する。</p>
-<h2>分岐で予測を作る決定木とアンサンブル学習</h2>
+<h2 id="sec-4">分岐で予測を作る決定木とアンサンブル学習</h2>
 <p>説明変数と目的変数の関係が「気温が $25^\circ\mathrm{C}$ 以上かつ湿度が $70\%$ 以上なら売上が急増する」といった段階的な条件分岐で決まる場合、線形回帰やロジスティック回帰では交互作用項を手動で増やさなければ捉えにくい。データを説明変数の閾値によって再帰的に2分割し、木構造で予測ルールを表す手法が<strong>決定木</strong>であり、分類と回帰の両方を統一的に扱うアルゴリズムとして <strong>CART</strong>（Classification and Regression Trees）が広く使われる。</p>
 <p>分類木では、分割後の子ノードがなるべく単一クラスに揃う（純度が高まる）ような説明変数と閾値の組を探す。ノード $t$ に含まれるクラス $k$ の割合を $p_k$ とすると、不純度の指標として次の2つが代表的である。</p>
 <p>$$
@@ -238,7 +241,7 @@ $$</p>
 <div id="fig-ch26"></div>
 
 <div id="fig-ch26-b"></div>
-<h2>確認問題</h2>
+<h2 id="sec-5">確認問題</h2>
 <p><strong>問1</strong>
 標準化された2変数 $\mathbf{X} = (X_1, X_2)^\top$ と1変数 $Y$ の相関行列が次で与えられている。</p>
 <p>$$
@@ -319,6 +322,7 @@ $$</p>
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/fig_core.js"></script>
   <script src="../assets/fig_part3.js"></script>

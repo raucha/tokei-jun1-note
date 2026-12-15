@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
@@ -67,6 +69,7 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
@@ -123,7 +126,7 @@
 </table></div>
 <p>平均はそれぞれ $\bar{x}_1 = 70$、$\bar{x}_2 = 60$ であり、右側の2列に平均を引いた中心化データ $\tilde{x}_{ij} = x_{ij} - \bar{x}_j$ を並べた。変数が2つなら散布図を描いて眺めるだけで済むが、もし10科目や50項目の検査値があれば、そのままでは全体の構造を把握しにくい。そこで、複数の変数を線形結合して少数の新しい合成変数を作り、もとのデータが持っていた情報の大部分を保ったまま次元を減らしたい。</p>
 <p>単純に合計点 $x_1 + x_2$ を作れば1次元にはなる。しかし、数学と物理でばらつき方が異なるとき、係数を $(1, 1)$ と決めてしまう必然性はない。どの方向へ射影すればデータの違いを最もよく残せるのか。この問いに答える手法が <strong>主成分分析</strong>（Principal Component Analysis, PCA）である。</p>
-<h2>情報の損失を抑える軸を分散で測る</h2>
+<h2 id="sec-1">情報の損失を抑える軸を分散で測る</h2>
 <p>中心化済みの $p$ 次元観測ベクトル $\tilde{x}_i = (\tilde{x}_{i1}, \dots, \tilde{x}_{ip})^T$（$i = 1, \dots, n$）を考える。ある重みベクトル $w = (w_1, \dots, w_p)^T$ を用いて1次元の合成変数</p>
 <p>$$z_i = w^T \tilde{x}_i = w_1 \tilde{x}_{i1} + w_2 \tilde{x}_{i2} + \dots + w_p \tilde{x}_{ip}$$</p>
 <p>を作るとき、$z_i$ は点 $\tilde{x}_i$ を $w$ の方向へ正射影した位置に対応する（ただし $\|w\| = 1$ とする）。もし5人の生徒がほとんど同じ値 $z_i$ に潰れてしまう軸を選んでしまうと、生徒間の違いが失われて要約の意味がない。逆に、射影後の値 $z_1, \dots, z_n$ の分散が大きい軸ほど、生徒同士のばらつきをよく保存している。</p>
@@ -137,7 +140,7 @@
 <p>これで、高次元データの要約という問題は「制約 $w^T w = 1$ のもとで $w^T S w$ を最大にするベクトル $w$ を求めよ」という最適化問題に帰着した。</p>
 
 <div id="fig-ch22"></div>
-<h2>ラグランジュの未定乗数法と固有値問題</h2>
+<h2 id="sec-2">ラグランジュの未定乗数法と固有値問題</h2>
 <p>制約付き最大化問題を解くため、未定乗数 $\lambda$ を導入したラグランジュ関数を定義する。</p>
 <p>$$L(w, \lambda) = w^T S w - \lambda (w^T w - 1)$$</p>
 <p>$S$ は対称行列なので、$w$ に関して微分してゼロと置くと次の式を得る。</p>
@@ -151,7 +154,7 @@
 <p>以下同様に続けると、実対称半正定値行列 $S$ の固有値を大きい順に $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_p \ge 0$、対応する正規直交固有ベクトルを $w_1, \dots, w_p$ として、第 $k$ 主成分が $z_k = w_k^T \tilde{x}$ と定まる。ここで行列のトレース（対角和）は固有値の和に一致する性質から、</p>
 <p>$$\sum_{k=1}^{p} \mathrm{Var}(z_k) = \sum_{k=1}^{p} \lambda_k = \mathrm{tr}(S) = \sum_{j=1}^{p} s_j^2$$</p>
 <p>が成り立つ。$s_j^2$ は元の第 $j$ 変数の分散である。主成分分析とは、元の変数群が持つ総分散 $\mathrm{tr}(S)$ を一切増減させず、互いに無相関な軸へ再配分する直交回転だと解釈できる。なお、固有ベクトルは $-w_k$ を選んでも同じ固有値と単位長を満たすため、主成分の符号には任意性がある。解釈しやすい向きに符号を揃えて構わない。</p>
-<h2>5人の得点データで第1主成分と第2主成分を計算する</h2>
+<h2 id="sec-3">5人の得点データで第1主成分と第2主成分を計算する</h2>
 <p>冒頭の5人のデータに戻り、不偏分散共分散行列 $S$ を手で計算してみよう。偏差の二乗和と積和はそれぞれ次のようになる。</p>
 <p>$$\sum_{i=1}^{5} \tilde{x}_{i1}^2 = (-5)^2 + (-1)^2 + 0^2 + 1^2 + 5^2 = 52$$</p>
 <p>$$\sum_{i=1}^{5} \tilde{x}_{i2}^2 = (-2)^2 + (-2)^2 + 0^2 + 2^2 + 2^2 = 16$$</p>
@@ -222,7 +225,7 @@
 <p>各主成分が総分散のどれだけの割合を説明しているかを表す指標が <strong>寄与率</strong>（proportion of variance explained）であり、第1主成分から第 $m$ 主成分までの和を <strong>累積寄与率</strong> と呼ぶ。</p>
 <p>$$\text{第}k\text{主成分の寄与率} = \frac{\lambda_k}{\sum_{j=1}^{p} \lambda_j}, \qquad \text{第}m\text{主成分までの累積寄与率} = \frac{\sum_{k=1}^{m} \lambda_k}{\sum_{j=1}^{p} \lambda_j}$$</p>
 <p>上の例では、第1主成分の寄与率は $16 / 17 \approx 0.941$（94.1%）、第2主成分は $1 / 17 \approx 0.059$（5.9%）となる。2科目のばらつきの94%以上が1本の総合軸 $z_1$ だけで捉えられている。</p>
-<h2>単位を変えると結果が変わる問題と相関行列</h2>
+<h2 id="sec-4">単位を変えると結果が変わる問題と相関行列</h2>
 <p>ここで1つ実験をしてみよう。先ほどのデータで、物理のテストだけ満点を10倍の1000点満点に換算したとする。実質的な学力の構造は何も変わっていないのに、$\tilde{x}_2$ が10倍になると不偏分散共分散行列は次のように激変する。</p>
 <p>$$S_{\text{新}} = \begin{pmatrix} 13 &amp; 60 \\ 60 &amp; 400 \end{pmatrix}$$</p>
 <p>この行列の固有値を求めると $\lambda_1 \approx 409.09$、$\lambda_2 \approx 3.91$ となり、第1主成分の固有ベクトルは $w_1 \approx (0.150, 0.989)^T$ に張り付いてしまう。分散共分散行列に基づく主成分分析は、分散の大きい変数に強く引きずられるため、変数の単位や尺度に依存する性質がある。</p>
@@ -234,7 +237,7 @@
 <p>$$\sum_{k=1}^{p} \lambda_k = \mathrm{tr}(R) = p$$</p>
 
 <div id="fig-ch22-a"></div>
-<h2>主成分負荷量とバイプロットの読み方</h2>
+<h2 id="sec-5">主成分負荷量とバイプロットの読み方</h2>
 <p>固有ベクトル $w_k$ の各成分 $w_{kj}$ は合成変数を作る際の重みだが、第 $k$ 主成分 $z_k$ と元の変数 $x_j$ がどれくらい強く結びついているかを直接示すには、両者の相関係数を見る方がわかりやすい。この相関係数を <strong>主成分負荷量</strong>（principal component loading）と呼ぶ。</p>
 <p>共分散 $\mathrm{Cov}(z_k, x_j)$ を計算してみよう。$z_k = w_k^T \tilde{x}$ であり、$x_j$ は単位ベクトル $e_j$（第 $j$ 成分のみ $1$、他は $0$）を使って $\tilde{x}_j = e_j^T \tilde{x}$ と書ける。よって</p>
 <p>$$\mathrm{Cov}(z_k, x_j) = w_k^T S e_j = (S w_k)^T e_j = \lambda_k w_k^T e_j = \lambda_k w_{kj}$$</p>
@@ -253,7 +256,7 @@
 <li>矢印の長さは第1・第2主成分の2軸でその変数の分散がどれだけ説明できているかに対応する。相関行列を用いた負荷量プロットでは、矢印の先端は必ず半径 $1$ の円の内側に収まり、円周に近いほど2軸での再現度が高い。</li>
 <li>ある個体の点から変数の矢印へ垂線を下ろしたとき、矢印の先端方向に大きく伸びていれば、その個体はその変数の値が平均より高い傾向を持つ。</li>
 </ol>
-<h2>特異値分解との対応</h2>
+<h2 id="sec-6">特異値分解との対応</h2>
 <p>ここまでは分散共分散行列 $S = \frac{1}{n-1} X_c^T X_c$ を作って固有値分解を行ってきた。ここで $X_c$ は第 $i$ 行に中心化データ $\tilde{x}_i^T$ を並べた $n \times p$ 行列である。線形代数の <strong>特異値分解</strong>（Singular Value Decomposition, SVD）を使うと、$S$ を明示的に計算せずに同じ主成分を得ることができる。</p>
 <p>任意の $n \times p$ 行列 $X_c$（階数 $r \le \min(n, p)$）は、次のように分解できる。</p>
 <p>$$X_c = U \Sigma V^T$$</p>
@@ -266,7 +269,7 @@
 <p>$$Z = U \Sigma V^T V = U \Sigma$$</p>
 <p>となり、左特異ベクトル $u_k$ に特異値 $\sigma_k$ を掛けたベクトル $\sigma_k u_k$ が第 $k$ 主成分得点に一致する。先ほどの5人データの $5 \times 2$ 中心化行列 $X_c$ を特異値分解すると特異値はちょうど $\sigma_1 = 8$、$\sigma_2 = 2$ となり、確かに $\sigma_1^2 / 4 = 64 / 4 = 16 = \lambda_1$、$\sigma_2^2 / 4 = 4 / 4 = 1 = \lambda_2$ を再現する。</p>
 <p>実際の統計ソフトウェアの多くは $X_c^T X_c$ を作らず SVD で主成分分析を実装している。理由は2つある。第1に、$X_c^T X_c$ を計算すると条件数が二乗されて丸め誤差が増幅しやすいが、SVD は数値的に安定している。第2に、遺伝子発現データや画像データのように変数の数 $p$ が標本サイズ $n$ より遥かに大きい状況（$p \gg n$）では、$p \times p$ 行列 $S$ を作るだけで計算量が膨大になるが、SVD なら必要な階数 $r \le n - 1$ だけを求めれば済む。</p>
-<h2>主成分をいくつ残すか</h2>
+<h2 id="sec-7">主成分をいくつ残すか</h2>
 <p>主成分分析で次元削減を行う際、第何主成分までを残すかに唯一絶対の数理的基準はなく、実務では複数の目安を組み合わせて判断する。</p>
 <p>1つ目は累積寄与率による基準で、目安として 70% から 80% 以上を超える最小の主成分数 $m$ を選ぶ方法がよく使われる。データのばらつきをどれだけ復元したいかという目的に直接対応する一方、変数の数 $p$ が非常に大きいデータでは少数の主成分で80%に届かないことも多い。</p>
 <p>2つ目は相関行列を用いた場合の <strong>カイザー基準</strong>（Kaiser criterion）であり、固有値が $1$ より大きい主成分だけを残す（$\lambda_k \ge 1$）。相関行列では標準化された元の1変数あたりの分散がちょうど $1$ なので、固有値が $1$ 未満の主成分は「元の変数1個分よりも情報量が少ない」とみなして切り捨てる考え方である。</p>
@@ -274,7 +277,7 @@
 <p>これらに加えて、得られた主成分負荷量から実質的な意味を解釈できるかどうかも判断材料になる。たとえば第3主成分までで累積寄与率が78%に達していても、第4主成分に明確な対比構造が見て取れるなら残す場合があるし、逆に単なるノイズの寄せ集めに見える軸は無理に解釈せず切り落とす。</p>
 
 <div id="fig-ch22-b"></div>
-<h2>確認問題</h2>
+<h2 id="sec-8">確認問題</h2>
 <p><strong>問1</strong> ある2変量データの不偏分散共分散行列が
 $$S = \begin{pmatrix} 10 &amp; 4 \\ 4 &amp; 4 \end{pmatrix}$$
 として与えられている。</p>
@@ -337,6 +340,7 @@ $$|r(z_1, x_1)| = \sqrt{\lambda_1} |w_{11}| = \sqrt{1.28} \times \frac{1}{\sqrt{
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/fig_core.js"></script>
   <script src="../assets/fig_part2.js"></script>

@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
@@ -67,13 +69,14 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
         <h1>第6章 連続型分布と標本分布</h1>
 <div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch06-a">指数分布とガンマ分布</a> <a href="#fig-ch06-b">2変量正規と条件付き分布</a> <a href="#fig-ch06">標本分布 χ²・t・F</a></div>
 <p>前章では不良品の個数や問い合わせ件数といった離散的な数え上げを扱った。しかし実際のデータ分析では、製品の長さ、部品の故障するまでの時間、テストの得点差といった連続量の方がはるかに多く登場する。さらに、正規母集団から標本を抽出して標本平均や不偏分散を計算したとき、それら統計量自体がどのような確率分布に従うのかを知らなければ、推定や検定の理論へ進むことができない。連続型分布の性質と、推測の土台になる標本分布の仕組みを順に追っていく。</p>
-<h2>区間上の一様なばらつきと正規分布</h2>
+<h2 id="sec-1">区間上の一様なばらつきと正規分布</h2>
 <p>ちょうど10分間隔で運行している路線バスの停留所に、時刻表を見ずにふらりと到着したとする。次のバスが来るまでの待ち時間 $X$ は区間 $[0, 10]$ のどこにも偏りなく落ちる。一般に区間 $[a, b]$ 上で確率密度関数が定数</p>
 <p>$$
 f(x) = \frac{1}{b - a} \qquad (a \le x \le b)
@@ -112,7 +115,7 @@ M_Y(t) &amp;= E[e^{t(aX_1 + bX_2)}] = M_{X_1}(at) M_{X_2}(bt) \\
 \end{aligned}
 $$</p>
 <p>これは平均 $a\mu_1 + b\mu_2$、分散 $a^2\sigma_1^2 + b^2\sigma_2^2$ の正規分布の積率母関数そのものである。たとえば、独立な $X_1 \sim N(50, 4^2)$ と $X_2 \sim N(60, 3^2)$ の和 $X_1 + X_2$ は $N(110, 4^2 + 3^2) = N(110, 25)$ に従い、$P(X_1 + X_2 \le 120) = P(Z \le (120 - 110)/5) = P(Z \le 2) \approx 0.9772$ と計算できる。</p>
-<h2>到着間隔を記述する指数分布とガンマ分布</h2>
+<h2 id="sec-2">到着間隔を記述する指数分布とガンマ分布</h2>
 <p>1時間あたり平均 $\lambda = 0.5$ 件の割合でランダムに問い合わせが来る窓口を考える。任意の長さ $t$ 時間の間に発生する問い合わせ件数 $N(t)$ がポアソン分布 $\mathrm{Po}(\lambda t)$ に従う確率過程をポアソン過程という。いま、ある時刻から最初の問い合わせが到着するまでの待ち時間 $T$ の分布を求めてみよう。</p>
 <p>待ち時間 $T$ が $t$ を超えるという事象は、「時刻 $0$ から $t$ の間に問い合わせが1件も来ない」という事象 $N(t) = 0$ と同じである。したがって</p>
 <p>$$
@@ -151,7 +154,7 @@ $$</p>
 <p>となる。$\alpha = 1$ のとき指数分布 $\mathrm{Exp}(\beta)$ に一致する。また積率母関数が $M_X(t) = (1 - t/\beta)^{-\alpha}$ ($t &lt; \beta$) となることから、レート $\beta$ が共通の独立なガンマ変数 $X_1 \sim \mathrm{Ga}(\alpha_1, \beta)$ と $X_2 \sim \mathrm{Ga}(\alpha_2, \beta)$ の和は $\mathrm{Ga}(\alpha_1 + \alpha_2, \beta)$ に従う（再生性）。$\lambda = 0.5$ の窓口で3件目の問い合わせまでの時間は $\mathrm{Ga}(3, 0.5)$ に従い、平均は $3/0.5 = 6$ 時間、分散は $3/0.5^2 = 12$ である。さらに $\alpha = \nu/2$、$\beta = 1/2$ とおいた特別なガンマ分布が、後述する自由度 $\nu$ のカイ二乗分布に一致する。</p>
 
 <div id="fig-ch06-a"></div>
-<h2>比率の分布と寿命や裾の重い分布</h2>
+<h2 id="sec-3">比率の分布と寿命や裾の重い分布</h2>
 <p>区間 $[0, 1]$ 上の比率や確率そのものの不確実性を表したいとき、よく使われるのが<strong>ベータ分布</strong> $\mathrm{Be}(\alpha, \beta)$ である。正のパラメータ $\alpha, \beta$ に対し、ベータ関数 $B(\alpha, \beta) = \frac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha + \beta)}$ を用いて確率密度関数は</p>
 <p>$$
 f(x) = \frac{1}{B(\alpha, \beta)} x^{\alpha - 1} (1 - x)^{\beta - 1} \qquad (0 &lt; x &lt; 1)
@@ -195,7 +198,7 @@ $$</p>
 \int_{-\infty}^{\infty} \frac{|x|}{\pi(1 + x^2)}\,dx = \frac{2}{\pi} \int_{0}^{\infty} \frac{x}{1 + x^2}\,dx = \frac{1}{\pi}\Big[\ln(1 + x^2)\Big]_{0}^{\infty} = \infty
 $$</p>
 <p>と発散してしまう。そのためコーシー分布には期待値も分散も存在しない。一見すると病的な例に思えるが、独立な2つの標準正規確率変数 $Z_1, Z_2 \sim N(0, 1)$ の比 $Z_1 / Z_2$ が標準コーシー分布に従う（後述する自由度 $1$ の $t$ 分布とも一致する）ため、比の推定を扱う場面では実際に顔を出す。</p>
-<h2>複数変量を同時に扱う多変量正規分布</h2>
+<h2 id="sec-4">複数変量を同時に扱う多変量正規分布</h2>
 <p>ここまでは1変量の分布を扱ってきたが、成人男性の身長 $X_1$ と体重 $X_2$ のように、相関をもつ複数の連続変量を同時にモデル化するには<strong>多変量正規分布</strong>を用いる。$p$ 次元確率ベクトル $\mathbf{X} = (X_1, \dots, X_p)^\top$ が平均ベクトル $\boldsymbol{\mu}$ と正定値対称な分散共分散行列 $\Sigma$ をもつ $p$ 変量正規分布 $N_p(\boldsymbol{\mu}, \Sigma)$ に従うとき、同時密度関数は</p>
 <p>$$
 f(\mathbf{x}) = \frac{1}{(2\pi)^{p/2} |\Sigma|^{1/2}} \exp\left\{-\frac{1}{2}(\mathbf{x} - \boldsymbol{\mu})^\top \Sigma^{-1} (\mathbf{x} - \boldsymbol{\mu})\right\}
@@ -229,7 +232,7 @@ $$</p>
 <p>となる。身長を知る前は体重の標準偏差が $8\,\mathrm{kg}$ あったのに対し、身長の情報が与えられると標準偏差は $\sqrt{40.96} = 6.4\,\mathrm{kg}$ に縮む。なお、多変量正規分布では共分散が $0$（無相関）であることと確率変数が互いに独立であることが同値になる。一般の分布では無相関でも独立とは限らないため、この同値性は正規分布ならではの性質である。</p>
 
 <div id="fig-ch06-b"></div>
-<h2>正規母集団から導かれる標本分布</h2>
+<h2 id="sec-5">正規母集団から導かれる標本分布</h2>
 <p>母集団 $N(\mu, \sigma^2)$ から大きさ $n$ の無作為標本 $X_1, \dots, X_n$ を抽出し、標本平均 $\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$ や不偏分散 $s^2 = \frac{1}{n - 1}\sum_{i=1}^n (X_i - \bar{X})^2$ を計算するとき、3つの標本分布が主役となる。</p>
 <p>第一の分布は<strong>カイ二乗分布</strong>である。$Z_1, \dots, Z_\nu$ が互いに独立に標準正規分布 $N(0, 1)$ に従うとき、二乗和</p>
 <p>$$
@@ -260,7 +263,7 @@ $$</p>
 <p>が成り立つ。この関係は単回帰分析における傾きの $t$ 検定と分散分析の $F$ 検定が一致する根拠でもある。</p>
 
 <div id="fig-ch06"></div>
-<h2>標本平均と不偏分散が独立になる仕組み</h2>
+<h2 id="sec-6">標本平均と不偏分散が独立になる仕組み</h2>
 <p>上で $\frac{\bar{X} - \mu}{s/\sqrt{n}}$ が $t(n - 1)$ に従うためには、実は2つの非自明な事実が満たされていなければならない。第一に $\frac{(n - 1)s^2}{\sigma^2} = \frac{1}{\sigma^2}\sum_{i=1}^n (X_i - \bar{X})^2$ が $\chi^2(n - 1)$ に従うこと、第二に標本平均 $\bar{X}$ と不偏分散 $s^2$ が互いに独立であることだ。一般の母集団分布では $\bar{X}$ と $s^2$ は独立にならない。なぜ正規母集団では独立になるのか、$n = 3$ の具体例で仕組みを確かめよう。</p>
 <p>$X_1, X_2, X_3 \stackrel{\text{i.i.d.}}{\sim} N(\mu, \sigma^2)$ に対し、次の3つの線形変換（ヘルマート変換）を考える。</p>
 <p>$$
@@ -285,28 +288,28 @@ $$</p>
 $$</p>
 <p>が同時に証明された。一般の標本サイズ $n$ でも、1行目に $\frac{1}{\sqrt{n}}(1, \dots, 1)$ を置いた $n \times n$ 直交行列 $H$ が必ず作れるため、同じ論法で $\bar{X}$ と $s^2$ の独立性と $\frac{(n - 1)s^2}{\sigma^2} \sim \chi^2(n - 1)$ が従う。</p>
 <p>この直交分解をさらに一般化したのがコクランの定理である。$n$ 次元空間上の標準正規ベクトル $\mathbf{Z} \sim N_n(\mathbf{0}, I_n)$ の二乗ノルム $\mathbf{Z}^\top \mathbf{Z}$ を、互いに直交する部分空間への射影に対応する二次形式の和 $Q_1 + Q_2 + \dots + Q_k$ に分解し、それぞれの階数（部分空間の次元）の和が $n$ に一致するとき、$Q_1, \dots, Q_k$ は互いに独立に自由度が各階数に等しいカイ二乗分布に従う。上の例は $n$ 次元空間を「定数ベクトルの張る1次元空間（$\bar{X}$ に対応）」と「それに直交する $n - 1$ 次元空間（偏差ベクトルに対応）」へ分けた最も単純なケースにあたる。第20章の分散分析で総平方和を群間平方和と群内平方和に分ける操作も、まさにコクランの定理の応用である。</p>
-<h2>確認問題</h2>
-<h3>問題1</h3>
+<h2 id="sec-7">確認問題</h2>
+<h3 id="sec-8">問題1</h3>
 <p>あるサーバーの障害は1週間あたり平均 $0.5$ 回の割合でポアソン過程に従って発生する。</p>
 <ol>
 <li>次の障害が起きるまでの待ち時間 $T$（単位：週）の期待値と分散を求めよ。</li>
 <li>4回目の障害が起きるまでの総時間 $S_4$ が従う分布の名称とパラメータを答え、$E[S_4]$ と $V[S_4]$ を求めよ。</li>
 </ol>
-<h3>問題2</h3>
+<h3 id="sec-9">問題2</h3>
 <p>ある集団の数学の得点 $X_1$ と英語の得点 $X_2$ は2変量正規分布に従い、$E[X_1] = 60$、$E[X_2] = 70$、$V[X_1] = 100$、$V[X_2] = 64$、相関係数 $\rho = 0.5$ であるとする。</p>
 <ol>
 <li>数学が $75$ 点であった人の英語の得点の条件付き分布を求めよ。</li>
 <li>別の確率変数 $W$ について $\ln W \sim N(1, 0.5^2)$ であるとき、$E[W]$ と $V[W]$ を $e$ を用いた式で表せ。</li>
 </ol>
-<h3>問題3</h3>
+<h3 id="sec-10">問題3</h3>
 <p>正規母集団 $N(\mu, \sigma^2)$ から大きさ $n = 10$ の無作為標本 $X_1, \dots, X_{10}$ を抽出し、標本平均 $\bar{X}$ と不偏分散 $s^2 = \frac{1}{9}\sum_{i=1}^{10}(X_i - \bar{X})^2$ を計算する。</p>
 <ol>
 <li>$\frac{9s^2}{\sigma^2}$ の分布と期待値・分散を答えよ。</li>
 <li>$\frac{\sqrt{10}(\bar{X} - \mu)}{s}$ が従う分布を答えよ。また、この統計量の二乗が従う分布を答えよ。</li>
 <li>同じ母集団から独立にもう1組の大きさ $m = 6$ の無作為標本を抽出し、その不偏分散を $s_Y^2$ とする。比 $s^2 / s_Y^2$ が従う分布を答えよ。</li>
 </ol>
-<h2>確認問題の解答</h2>
-<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3>解答1</h3>
+<h2 id="sec-11">確認問題の解答</h2>
+<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3 id="sec-12">解答1</h3>
 <ol>
 <li>ポアソン過程の到着間隔なので $T \sim \mathrm{Exp}(0.5)$ に従う。したがって
 $$
@@ -317,7 +320,7 @@ $$
    E[S_4] = \frac{4}{0.5} = 8\text{（週）}, \qquad V[S_4] = \frac{4}{0.5^2} = 16
    $$</li>
 </ol>
-<h3>解答2</h3>
+<h3 id="sec-13">解答2</h3>
 <ol>
 <li>標準偏差は $\sigma_1 = \sqrt{100} = 10$、$\sigma_2 = \sqrt{64} = 8$ である。2変量正規分布の条件付き分布の公式より、$X_1 = 75$ を与えたときの $X_2$ は正規分布に従い、条件付き平均と条件付き分散は
 $$
@@ -335,7 +338,7 @@ $$
    V[W] = e^{2(1) + 0.25}\left(e^{0.25} - 1\right) = e^{2.25}\left(e^{0.25} - 1\right)
    $$</li>
 </ol>
-<h3>解答3</h3>
+<h3 id="sec-14">解答3</h3>
 <ol>
 <li>正規標本における偏差平方和を $\sigma^2$ で割った統計量は自由度 $n - 1 = 9$ のカイ二乗分布 $\chi^2(9)$ に従う。期待値は $9$、分散は $2 \times 9 = 18$ である。</li>
 <li>$Z = \frac{\sqrt{10}(\bar{X} - \mu)}{\sigma} \sim N(0, 1)$ と $W = \frac{9s^2}{\sigma^2} \sim \chi^2(9)$ は互いに独立なので、
@@ -355,6 +358,7 @@ $$
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/fig_core.js"></script>
   <script src="../assets/fig_part1.js"></script>

@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
@@ -67,12 +69,13 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
         <h1>教材執筆における「AI臭さ」の調査と編集規範</h1>
 <p>本教材では、統計検定準1級の全33章（『統計学実践ワークブック 増補版』準拠）を扱うにあたり、生成AI特有の文体や構成の癖を排除するための調査を行い、以下の編集規範として全章に適用している。</p>
-<h2>1. AI臭さが生じる原因（調査の整理）</h2>
+<h2 id="sec-1">1. AI臭さが生じる原因（調査の整理）</h2>
 <p>日本語の技術文書編集（鹿野桂一郎氏の <code>japanese-tech-writing</code> 規範など）や Wikipedia の WikiProject AI Cleanup（Signs of AI writing）などで指摘されている「AIっぽい文章」の特徴は、文法誤りではなく統計的に無難な型が反復される点にある。代表的な兆候は次の5点に集約される。</p>
 <ol>
 <li>空虚な予告と総括の反復
@@ -86,9 +89,9 @@
 <li>全章・全節での画一的なテンプレート
 すべての章が「導入 → 定義 → 公式 → 例題 → まとめ」という同一の枠組みに収まっており、単元ごとの自然な問いの流れが見えない。</li>
 </ol>
-<h2>2. 本教材で適用する構成と文体のルール</h2>
+<h2 id="sec-2">2. 本教材で適用する構成と文体のルール</h2>
 <p>本教材では、「問題設定・展開型（散文による論理展開）」と「例題先行・導出型（計算例からの一般化）」の長所を掛け合わせつつ、上記のAI特有の癖を封じるため、以下の規則を全章で徹底する。</p>
-<h3>構成の規則（問題設定・展開型 × 例題先行・導出型）</h3>
+<h3 id="sec-3">構成の規則（問題設定・展開型 × 例題先行・導出型）</h3>
 <ul>
 <li>各章の冒頭で「本章では〜を学ぶ」と書かない。具体的な問い、データ、あるいは小さな数値例から本題に入る。</li>
 <li>定義や一般公式をいきなり天下りに並べるのではなく、手計算できる例題や前章までの手法が行き詰まる場面を先に示し、そこから一般化や新しい手法の導出へつなげる。</li>
@@ -96,14 +99,14 @@
 <li>計算過程を「整理すると〜となる」と省略しない。準1級CBTで持ち込める一般電卓（四則演算と平方根）で追える数値例を置き、途中の変形を明示する。</li>
 <li>「問題設定・展開型」と「例題先行・導出型」の弱点である公式の引きにくさ・全体像の俯瞰しにくさは、本文をテンプレート化せず、巻末の別表（<a href="../appendix/overview_map.html">全体系統図</a> と <a href="../appendix/formula_reference.html">公式・分布早見表</a>）で補う。</li>
 </ul>
-<h3>見出しの規則</h3>
+<h3 id="sec-4">見出しの規則</h3>
 <ul>
 <li>章タイトルは公式テキストと対応づけやすい実直な名詞句にする（例：<code>第8章 統計的推定の基礎</code>）。</li>
 <li>節見出しにコロン（<code>：</code>）、スラッシュ（<code>／</code>）、emダッシュ（<code>—</code>）、絵文字を使わない。</li>
 <li>「〜とは」「〜の重要性」「〜のポイント」「〜の極意」「まとめ」といった抽象的なテンプレ見出しを使わない。扱う対象や問いをそのまま書く（例：<code>母分散が未知のときに起きること</code>、<code>対数尤度による計算</code>、<code>定常性の条件を具体例で確かめる</code>）。</li>
 <li>すべての見出しの語尾を無理に揃えない。名詞句、言い切り、疑問形を内容に応じて混ぜる。</li>
 </ul>
-<h3>本文と記号の規則</h3>
+<h3 id="sec-5">本文と記号の規則</h3>
 <ul>
 <li>文体は日本の数理統計の教科書にならい、常体（だ・である調）で統一する。</li>
 <li>1段落1トピックを守り、論理のつながりを散文で書く。<code>**項目名**: 説明</code> 形式の箇条書きを安易に並べるのを避け、表や通常の段落に落とす。</li>
@@ -113,12 +116,13 @@
 <li>コールアウト記法（<code>&gt; [!NOTE]</code> など）や絵文字は一切使わない。</li>
 <li>文の長さに緩急をつけ、同じ文末（「〜である。」など）が3文以上連続しないよう整える。</li>
 </ul>
-<h2>3. 機械検査と推敲</h2>
+<h2 id="sec-6">3. 機械検査と推敲</h2>
 <p>全章の執筆完了後、禁止語句・記号・見出しパターン・太字密度・LaTeX数式の対応括弧を検査するスクリプトを実行し、検出された箇所を個別に見直して推敲する。</p>
 
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
 </body>
 </html>

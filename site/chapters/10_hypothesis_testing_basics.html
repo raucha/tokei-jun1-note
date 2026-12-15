@@ -10,12 +10,14 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
 </head>
-<body>
+<body data-root="../">
   <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-search"><div class="search-input-wrap"><input id="site-search" type="search" placeholder="キーワード検索（/）" autocomplete="off" aria-label="教材内キーワード検索"><button id="site-search-clear" class="search-clear" type="button" aria-label="検索をクリア" hidden>×</button></div><div id="site-search-meta" class="search-meta" hidden></div><div id="site-search-results" class="search-results" hidden></div></div>
+<div id="sidebar-toc-wrap">
 <div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
 <li><a href="../index.html">トップページ・目次</a></li>
 <li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
@@ -67,13 +69,14 @@
 <li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
 <li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
 </ul>
+</div>
     </aside>
     <main class="main-wrap">
       <article class="article">
         <h1>第10章 検定の基礎と検定法の導出</h1>
 <div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch10">過誤 α・β と検出力</a> <a href="#fig-ch10-a">検出力曲線と標本サイズ</a> <a href="#fig-ch10-b">多重検定とFWER爆発</a></div>
 <p>ある飲料工場のラインで、ペットボトルの内容量が規定どおり $500\text{ mL}$ に充填されているかを点検する場面を考える。過去の稼働記録から充填量の母標準偏差は $\sigma = 6\text{ mL}$ で安定しており、分布は正規分布に従うとする。ラインから無作為に $n = 36$ 本を抜き取って測ったところ、標本平均は $\bar{x} = 502.3\text{ mL}$ であった。規定値より $2.3\text{ mL}$ 多い。このずれを偶然のばらつきとみなすか、機械の調整不良と判断するか。統計的仮説検定は、このような二者択一に確率の根拠を与える枠組みである。</p>
-<h2>帰無仮説と棄却域の組み立て方</h2>
+<h2 id="sec-1">帰無仮説と棄却域の組み立て方</h2>
 <p>もし充填機の平均が本当に $\mu = 500$ であれば、$n = 36$ 本の標本平均 $\bar{X}$ は平均 $500$、標準誤差 $\sigma / \sqrt{n} = 6 / \sqrt{36} = 1.0\text{ mL}$ の正規分布 $N(500, 1.0^2)$ に従う。この前提を<strong>帰無仮説</strong>（null hypothesis）と呼び、$H_0: \mu = 500$ と書く。これに対し、データによって支持したい主張や検出したい異常を<strong>対立仮説</strong>（alternative hypothesis）と呼ぶ。過充填だけを警戒するなら $H_1: \mu &gt; 500$（片側対立仮説）、増減どちらのずれも問題視するなら $H_1: \mu \neq 500$（両側対立仮説）と置く。</p>
 <p>母数 $\theta$ の値を1点に特定する仮説（例：$H_0: \mu = 500$）を単純仮説といい、複数の値を含む仮説（例：$H_1: \mu &gt; 500$ や $H_0: \mu \le 500$）を複合仮説と呼ぶ。単純仮説のもとでは標本分布が一意に定まるため、極端なデータが出る確率を直接計算できる。</p>
 <p>工場の例で $H_0: \mu = 500$ 対 $H_1: \mu &gt; 500$ を考える。標本平均を標準化した統計量</p>
@@ -87,7 +90,7 @@ p = P(Z \ge 2.30 \mid H_0) = 1 - \Phi(2.30) \approx 0.0107
 $$</p>
 <p>となり、両側検定 $H_1: \mu \neq 500$ であれば左右両裾を合わせた $p = 2\{1 - \Phi(2.30)\} \approx 0.0214$ となる。p値が有意水準 $\alpha$ 以下であれば $H_0$ を棄却する手順は、臨界値による判定と完全に一致する。</p>
 <p>p値については誤った解釈が根強い。$p = 0.0107$ は「帰無仮説 $H_0$ が正しい確率が $1.07\%$ である」という意味ではない。頻度論の検定では $H_0$ の真偽は確定した事実であり、確率は $H_0$ を条件としたデータのばらつきに対して定義されている。また、p値が小さいことは「効果量が大きい」ことも直接は意味しない。標本サイズ $n$ が数万本あれば、実用上は無視できる $0.1\text{ mL}$ のずれであっても p値は $0.001$ 未満になり得る。</p>
-<h2>2種類の過誤と検出力から標本サイズを逆算する</h2>
+<h2 id="sec-2">2種類の過誤と検出力から標本サイズを逆算する</h2>
 <p>仮説検定の判断には2通りの誤りがつきまとう。真実が $H_0$ であるにもかかわらず $H_0$ を棄却してしまう誤りを<strong>第1種の過誤</strong>（生産者危険や偽陽性とも呼ばれる）といい、その確率を $\alpha$ で表す。逆に、真実が $H_1$ であるにもかかわらず $H_0$ を棄却し損ねる誤りを<strong>第2種の過誤</strong>（消費者危険や偽陰性）といい、その確率を $\beta$ で表す。</p>
 <div class="table-wrap"><table>
 <thead>
@@ -132,7 +135,7 @@ $$</p>
 <p>となる。整数に切り上げて、少なくとも $n = 56$ 本を抜き取る必要がある。両側検定で近似計算する場合は、$z_\alpha$ を $z_{\alpha/2}$ に置き換えればよい（真の $\mu_1$ と反対側の棄却域に入る確率は通常無視できるほど小さい）。</p>
 
 <div id="fig-ch10"></div>
-<h2>なぜ右裾を棄却域に選ぶのか ネイマン・ピアソンの基本補題</h2>
+<h2 id="sec-3">なぜ右裾を棄却域に選ぶのか ネイマン・ピアソンの基本補題</h2>
 <p>先ほどの工場の例で有意水準 $\alpha = 0.05$ の棄却域を $Z \ge 1.645$ としたが、$H_0$ のもとで確率が $0.05$ になる領域は他にも無数に存在する。たとえば $0 \le Z \le 0.126$ としても $P(0 \le Z \le 0.126 \mid H_0) \approx 0.05$ を満たす。それでも誰もが $Z \ge 1.645$ を選ぶのは、同じ第1種の過誤 $\alpha$ のもとで検出力 $1 - \beta$ を最大にするからである。</p>
 <p>単純帰無仮説 $H_0: \theta = \theta_0$ に対して単純対立仮説 $H_1: \theta = \theta_1$ を検定する問題で、有意水準 $\alpha$ 以下のすべての検定のうち検出力を最大にするものを最強力検定（most powerful test, MP検定）という。その構成法を与えるのが<strong>ネイマン・ピアソンの基本補題</strong>である。</p>
 <p>標本 $x = (x_1, \dots, x_n)$ の同時確率密度関数（離散型なら同時確率関数）を $L(\theta; x)$ と書く。ある定数 $k &gt; 0$ を用いて棄却域 $R$ を</p>
@@ -162,11 +165,11 @@ $$</p>
 <p>である。$\lambda_1 - \lambda_0 &gt; 0$ より尤度比は和 $T = \sum_{i=1}^n X_i$ の単調減少関数となる。ゆえに最強力検定の棄却域は $T \le c$ という下側の領域になる。指数分布では $\lambda$ が大きいほど平均寿命 $1/\lambda$ が短くなるため、合計が小さいときに $H_0$ を棄却するのは直感とも合致する。</p>
 
 <div id="fig-ch10-a"></div>
-<h2>単調尤度比と一様最強力検定の限界</h2>
+<h2 id="sec-4">単調尤度比と一様最強力検定の限界</h2>
 <p>先の正規分布の導出をよく見返すと、臨界値 $c = \mu_0 + z_\alpha \sigma / \sqrt{n}$ には対立仮説の具体的な値 $\mu_1$ が一切現れていない。$\mu_1 &gt; \mu_0$ でさえあれば、どの $\mu_1$ に対してもまったく同じ棄却域 $\bar{x} \ge c$ が最強力になる。複合対立仮説 $H_1: \theta \in \Theta_1$ のすべての $\theta \in \Theta_1$ に対して同時に検出力を最大化する検定を<strong>一様最強力検定</strong>（uniformly most powerful test, UMP検定）と呼ぶ。</p>
 <p>どのような分布族なら片側対立仮説に対してUMP検定が存在するのか。任意の $\theta_1 &gt; \theta_0$ に対して尤度比 $L(\theta_1; x) / L(\theta_0; x)$ が、ある統計量 $T(x)$ の単調増加関数（または単調減少関数）になるとき、その分布族は $T(x)$ に関して<strong>単調尤度比</strong>（monotone likelihood ratio, MLR）をもつという。カルリン・ルビンの定理により、1母数の指数型分布族（正規分布の平均、二項分布、ポアソン分布、指数分布など）は単調尤度比をもつため、片側検定 $H_0: \theta \le \theta_0$ 対 $H_1: \theta &gt; \theta_0$ には常に $T(x) \ge c$ の形のUMP検定が存在する。</p>
 <p>一方、両側対立仮説 $H_1: \mu \neq \mu_0$ に対してはUMP検定が存在しない。なぜなら、$\mu_1 &gt; \mu_0$ に対する最強力検定は右側片側検定 $\bar{X} \ge \mu_0 + z_\alpha \sigma / \sqrt{n}$ であり、$\mu_1 &lt; \mu_0$ に対する最強力検定は左側片側検定 $\bar{X} \le \mu_0 - z_\alpha \sigma / \sqrt{n}$ だからである。両側のどちらにも備えようとして両裾に $\alpha/2$ ずつ配分する両側検定は、$\mu_1 &gt; \mu_0$ では右側片側検定に検出力で劣り、$\mu_1 &lt; \mu_0$ では左側片側検定に劣る。そのため両側検定では、対立仮説のどの点でも検出力が $\alpha$ を下回らない「不偏性」などの補助条件を加えた上で最良の検定（一様最強力不偏検定など）を選ぶ。</p>
-<h2>一般化尤度比検定と3つの漸近検定</h2>
+<h2 id="sec-5">一般化尤度比検定と3つの漸近検定</h2>
 <p>両側検定や、未知の局外母数を含む複合仮説の検定にはネイマン・ピアソンの補題をそのまま適用できない。そこで、単純仮説同士の尤度比を一般化した枠組みとして<strong>一般化尤度比検定</strong>（generalized likelihood ratio test, GLRT）が用いられる。</p>
 <p>母数空間全体を $\Theta$、帰無仮説が定める部分空間を $\Theta_0 \subset \Theta$ とし、尤度比統計量 $\Lambda(x)$ を次で定義する。</p>
 <p>$$
@@ -229,7 +232,7 @@ $$</p>
 </tbody>
 </table></div>
 <p>3つの統計量はいずれも $H_0$ のもとで同じ $\chi^2(r)$ に収束する。標本サイズが大きくなれば互いに近い値をとるが、有限標本では小差が生じる。ワルド検定は母数の変換に対して値が変わり得る一方、尤度比検定は変換不変性を保ち、スコア検定は複雑な対立モデルの最尤推定を省ける利点がある。</p>
-<h2>検定を繰り返すと起きる問題と多重性の制御</h2>
+<h2 id="sec-6">検定を繰り返すと起きる問題と多重性の制御</h2>
 <p>新薬のスクリーニングや遺伝子発現解析では、数十から数万の仮説を同時に検定する場面が珍しくない。たとえば、すべて帰無仮説が真である $m = 20$ 個の独立な仮説を、それぞれ有意水準 $\alpha = 0.05$ で検定したとする。1つも誤って棄却しない確率は $(1 - 0.05)^{20} \approx 0.3585$ にすぎず、少なくとも1つ偽陽性が出る確率は</p>
 <p>$$
 1 - (1 - 0.05)^{20} \approx 0.6415
@@ -298,15 +301,15 @@ $$</p>
 <p>ボンフェローニ法では $k=1$ の1個のみを棄却する。ホルム法は $k=1$ の棄却後に $k=2$ の閾値が $0.0125$ へ緩むため $0.012$ も棄却でき、$k=3$ で $0.022 &gt; 0.0167$ となって停止し計2個となった。一方、BH法では $p_{(k)} \le (k/5) \times 0.05$ を満たす最大の $k$ が $k^* = 3$ なので、計3個が棄却される。FWER制御の厳格さとFDR制御の検出力の差が数値の上でもはっきり見てとれる。</p>
 
 <div id="fig-ch10-b"></div>
-<h2>確認問題</h2>
-<h3>問題1</h3>
+<h2 id="sec-7">確認問題</h2>
+<h3 id="sec-8">問題1</h3>
 <p>母標準偏差 $\sigma = 10$ が既知の正規母集団について、帰無仮説 $H_0: \mu = 100$、対立仮説 $H_1: \mu \neq 100$ の両側 $z$ 検定を有意水準 $\alpha = 0.05$ で行う。真の母平均が $\mu = 104$（または $96$）であるとき、検出力 $0.90$ 以上を確保するために必要な最小の標本サイズ $n$ を求めよ。ただし $z_{0.025} = 1.96$、$z_{0.10} = 1.282$ とする。</p>
-<h3>問題2</h3>
+<h3 id="sec-9">問題2</h3>
 <p>電子部品の寿命 $X_1, \dots, X_{10}$ が互いに独立に指数分布 $\text{Exp}(\lambda)$（確率密度関数 $f(x) = \lambda e^{-\lambda x},\ x &gt; 0$）に従うとする。帰無仮説 $H_0: \lambda = 1$ 対 対立仮説 $H_1: \lambda = 2$ を有意水準 $\alpha = 0.05$ で検定する最強力検定の棄却域を、統計量 $T = \sum_{i=1}^{10} X_i$ を用いて求めよ。ただし、$2\lambda T$ は自由度 $20$ のカイ二乗分布に従い、$\chi^2_{0.95}(20) = 10.85$（下側 $5\%$ 点）とする。</p>
-<h3>問題3</h3>
+<h3 id="sec-10">問題3</h3>
 <p>独立な5つの仮説を検定して得られたp値が小さい順に $0.008, 0.021, 0.028, 0.045, 0.250$ であった。水準 $\alpha = q = 0.05$ として、ボンフェローニ法、ホルム法、BH法それぞれで棄却される仮説の個数を求めよ。</p>
-<h2>確認問題の解答と解説</h2>
-<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3>問題1の解答</h3>
+<h2 id="sec-11">確認問題の解答と解説</h2>
+<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3 id="sec-12">問題1の解答</h3>
 <p>両側検定の棄却域は $|\bar{X} - 100| / (10 / \sqrt{n}) \ge 1.96$ である。真の母平均が $\mu_1 = 104$ のとき、左側の棄却域に入る確率は無視できるほど小さいため、検出力が $0.90$ 以上になる条件は</p>
 <p>$$
 100 + 1.96 \frac{10}{\sqrt{n}} \le 104 - 1.282 \frac{10}{\sqrt{n}}
@@ -316,7 +319,7 @@ $$</p>
 n \ge \left(\frac{(1.96 + 1.282) \times 10}{4}\right)^2 = \left(\frac{32.42}{4}\right)^2 = 8.105^2 \approx 65.69
 $$</p>
 <p>したがって最小の標本サイズは $n = 66$ である。</p>
-<h3>問題2の解答</h3>
+<h3 id="sec-13">問題2の解答</h3>
 <p>尤度比は</p>
 <p>$$
 \frac{L(2; x)}{L(1; x)} = \frac{2^{10} e^{-2T}}{1^{10} e^{-T}} = 2^{10} e^{-T}
@@ -326,7 +329,7 @@ $$</p>
 P(T \le c \mid \lambda = 1) = P(2T \le 2c \mid \lambda = 1) = 0.05
 $$</p>
 <p>より $2c = \chi^2_{0.95}(20) = 10.85$、すなわち $c = 5.425$ である。求める棄却域は $T \le 5.425$ となる。</p>
-<h3>問題3の解答</h3>
+<h3 id="sec-14">問題3の解答</h3>
 <p>各順位 $k$ のp値と3手法の閾値を順に比べる。</p>
 <p>まずボンフェローニ法の閾値はすべて $0.05 / 5 = 0.010$ である。$p_{(1)} = 0.008 \le 0.010$ だけが条件を満たすため、棄却されるのは1個である。</p>
 <p>次にホルム法の閾値は順に $0.0100, 0.0125, 0.0167, 0.0250, 0.0500$ となる。$k=1$ は $0.008 \le 0.0100$ で棄却されるが、$k=2$ で $0.021 &gt; 0.0125$ となって手続きが止まる。したがって棄却されるのは1個にとどまる。</p>
@@ -337,6 +340,7 @@ $$</p>
       </article>
     </main>
   </div>
+  <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/fig_core.js"></script>
   <script src="../assets/fig_part1.js"></script>
