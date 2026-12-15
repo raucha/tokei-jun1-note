@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第27章 時系列解析 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html" class="active">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第27章 時系列解析</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch27-a">AR(2)の定常三角形とパス</a> <a href="#fig-ch27">AR(1)・MA(1)とACF/PACF</a> <a href="#fig-ch27-b">見せかけの回帰シミュレーション</a></div>
+<p>ある店舗の日次売上や株価の終値を毎日記録すると、昨日の値が高い日は今日も高くなりやすく、夏に売上が伸びて冬に落ちるような周期も現れる。これまで扱ってきた回帰分析や分散分析の多くは、標本 $y_1, y_2, \dots, y_T$ が互いに独立に同一の分布から得られた（i.i.d.）と仮定していた。時間に沿って並んだ時系列データでは、隣り合う時点どうしが強く相関しているため、独立性を前提とした標準誤差や検定がそのままでは破綻する。</p>
+<p>過去から現在への依存関係を陽にモデル化し、将来の予測や周期構造の抽出を行う枠組みを段階的に組み立てていこう。</p>
+<h2>定常性と自己相関の構造</h2>
+<p>時間 $t = \dots, -1, 0, 1, 2, \dots$ に添字づけられた確率変数の列 $\{y_t\}$ を確率過程と呼ぶ。観測された系列はただ1本の実現値にすぎないため、時点ごとに平均や分散が勝手気ままに変化していては、1本のデータから母数を見積もることができない。そこで時間並進に対する不変性である定常性を仮定する。</p>
+<p>任意の有限個の時点 $(t_1, \dots, t_m)$ と任意の時間シフト $h$ に対し、$(y_{t_1}, \dots, y_{t_m})$ と $(y_{t_1+h}, \dots, y_{t_m+h})$ の同時確率分布が一致するとき、$\{y_t\}$ は強定常であるという。同時分布全体の一致を確かめるのは実務上難しいため、1次・2次モーメントのみに条件を緩めた<strong>弱定常</strong>（共分散定常）が広く使われる。弱定常の定義は次の3条件である。</p>
+<ol>
+<li>平均が時点 $t$ に依存しない定数である：$E[y_t] = \mu$</li>
+<li>分散が有限で時点 $t$ に依存しない：$\mathrm{Var}(y_t) = \gamma(0) &lt; \infty$</li>
+<li>2時点の共分散が時間差（ラグ）$h$ のみに依存する：$\mathrm{Cov}(y_t, y_{t-h}) = \gamma(h)$</li>
+</ol>
+<p>強定常であっても分散が有限でなければ弱定常とは限らない（例：独立なコーシー分布列）が、分散有限な強定常過程は弱定常である。特に多変量正規分布に従うガウス過程では、分布が平均と共分散だけで決まるため弱定常と強定常は一致する。</p>
+<p>弱定常過程の $\gamma(h)$ を自己共分散関数、分散 $\gamma(0)$ で基準化した $\rho(h) = \gamma(h)/\gamma(0)$ を<strong>自己相関関数</strong>（ACF）と呼ぶ。定義より $\gamma(-h) = \gamma(h)$、$\rho(0) = 1$、$|\rho(h)| \le 1$ を満たす。一方、$y_t$ と $y_{t-k}$ の間には途中の時点 $y_{t-1}, \dots, y_{t-k+1}$ を経由した間接的な相関が混ざる。これら中間ラグの線形な影響を取り除いた純粋な直接相関を<strong>偏自己相関関数</strong>（PACF）といい、$\phi_{kk}$ で表す。これは $y_t$ を $y_{t-1}, \dots, y_{t-k}$ に回帰したときの最長ラグ $y_{t-k}$ の回帰係数に等しい。</p>
+<p>最も単純な弱定常過程は、平均 $0$、分散 $\sigma^2$、異なる時点間の共分散がすべて $0$ である<strong>ホワイトノイズ</strong> $\varepsilon_t \sim \mathrm{WN}(0, \sigma^2)$ である。これに対し、ホワイトノイズを毎期足し上げる<strong>ランダムウォーク</strong> $y_t = y_{t-1} + \varepsilon_t$（初期値 $y_0 = 0$）はどうなるか。逐次代入すると $y_t = \sum_{s=1}^t \varepsilon_s$ となるため、平均は $E[y_t] = 0$ で一定でも、分散は</p>
+<p>$$
+\mathrm{Var}(y_t) = \sum_{s=1}^t \mathrm{Var}(\varepsilon_s) = t\sigma^2
+$$</p>
+<p>と時間 $t$ に比例して無限に発散する。ランダムウォークは弱定常ではない（<strong>単位根過程</strong>の一種である）。ところが1階差分 $\Delta y_t = y_t - y_{t-1} = \varepsilon_t$ を取ると、ホワイトノイズへ戻って弱定常になる。非定常な系列を差分によって定常化する操作は、後のARIMAモデルの出発点になる。</p>
+<h2>自己回帰モデルとユール・ウォーカー方程式</h2>
+<p>現在の値が直前の値に依存する最も基本的な定常モデルが1次自己回帰モデル AR(1) である。</p>
+<p>$$
+y_t = c + \phi y_{t-1} + \varepsilon_t, \qquad \varepsilon_t \sim \mathrm{WN}(0, \sigma^2)
+$$</p>
+<p>右辺の $y_{t-1}$ に同じ式を繰り返し代入していくと、</p>
+<p>$$
+y_t = c(1 + \phi + \phi^2 + \dots) + \varepsilon_t + \phi \varepsilon_{t-1} + \phi^2 \varepsilon_{t-2} + \dots
+$$</p>
+<p>となる。この無限和が平均・分散ともに収束するためには $|\phi| &lt; 1$ が必要十分であり、これがAR(1)の定常条件となる。$|\phi| &lt; 1$ のもとで両辺の期待値を取ると $\mu = c + \phi \mu$ より $\mu = \frac{c}{1-\phi}$ を得る。中心化した変数 $\tilde{y}_t = y_t - \mu$ は $\tilde{y}_t = \phi \tilde{y}_{t-1} + \varepsilon_t$ に従うので、両辺に $\tilde{y}_t$ を掛けて期待値を取ると（$\tilde{y}_{t-1}$ と $\varepsilon_t$ は無相関ゆえ）</p>
+<p>$$
+\gamma(0) = \phi^2 \gamma(0) + \sigma^2 \quad \Longrightarrow \quad \gamma(0) = \frac{\sigma^2}{1 - \phi^2}
+$$</p>
+<p>さらにラグ $h \ge 1$ に対して両辺に $\tilde{y}_{t-h}$ を掛けて期待値を取ると $\gamma(h) = \phi \gamma(h-1)$ となる。これを繰り返せば $\gamma(h) = \phi^h \gamma(0)$、すなわち ACF は $\rho(h) = \phi^{|h|}$ と指数的に減衰する（$\phi &lt; 0$ なら正負を交互に振動しながら減衰する）。一方、$y_t$ は $y_{t-1}$ さえ与えれば $y_{t-2}$ 以降とは直接関係しないため、PACF は $\phi_{11} = \phi$、$\phi_{kk} = 0$（$k \ge 2$）とラグ1で切断される。</p>
+<p>具体的な数値で確認しよう。$y_t = 2 + 0.6 y_{t-1} + \varepsilon_t$（$\sigma^2 = 1.6$）では $|\phi| = 0.6 &lt; 1$ なので定常であり、平均は $\mu = 2 / (1 - 0.6) = 5.0$、分散は $\gamma(0) = 1.6 / (1 - 0.36) = 1.6 / 0.64 = 2.5$、ラグ1とラグ2の自己共分散は $\gamma(1) = 0.6 \times 2.5 = 1.5$、$\gamma(2) = 0.36 \times 2.5 = 0.9$ となる。</p>
+<p>過去 $p$ 期までさかのぼる一般の AR($p$) モデルは、ラグ作用素 $L y_t = y_{t-1}$ を用いて $(1 - \phi_1 L - \dots - \phi_p L^p)y_t = c + \varepsilon_t$ と表せる。これが定常であるための必要十分条件は、<strong>特性方程式</strong></p>
+<p>$$
+1 - \phi_1 z - \phi_2 z^2 - \dots - \phi_p z^p = 0
+$$</p>
+<p>のすべての根（複素根を含む）が複素平面上の単位円の外側（$|z| &gt; 1$）にあることである。逆数 $x = 1/z$ に置き換えた $x^p - \phi_1 x^{p-1} - \dots - \phi_p = 0$ の根がすべて $|x| &lt; 1$ であると言い換えても同じである。特に AR(2) モデル $y_t = \phi_1 y_{t-1} + \phi_2 y_{t-2} + \varepsilon_t$（平均 $0$ とする）では、定常条件は3つの不等式 $\phi_1 + \phi_2 &lt; 1$、$\phi_2 - \phi_1 &lt; 1$、$|\phi_2| &lt; 1$ で表される三角形領域に一致する。</p>
+<p>AR($p$) の自己相関と係数を結びつけるのが<strong>ユール・ウォーカー方程式</strong>である。平均 $0$ の AR(2) の両辺に $y_{t-h}$（$h \ge 1$）を掛けて期待値を取り、$\gamma(0)$ で割ると、次の漸化式が得られる。</p>
+<p>$$
+\rho(h) = \phi_1 \rho(h-1) + \phi_2 \rho(h-2) \qquad (h \ge 1)
+$$</p>
+<p>$h = 1$ と $h = 2$ を書き下し、対称性 $\rho(-1) = \rho(1)$ および $\rho(0) = 1$ を使うと、2元連立一次方程式ができる。</p>
+<p>$$
+\begin{pmatrix} 1 &amp; \rho(1) \\ \rho(1) &amp; 1 \end{pmatrix} \begin{pmatrix} \phi_1 \\ \phi_2 \end{pmatrix} = \begin{pmatrix} \rho(1) \\ \rho(2) \end{pmatrix}
+$$</p>
+<p>たとえば $\phi_1 = 0.6$、$\phi_2 = -0.2$ の AR(2) 過程では、$\phi_1 + \phi_2 = 0.4 &lt; 1$、$\phi_2 - \phi_1 = -0.8 &lt; 1$、$|\phi_2| = 0.2 &lt; 1$ より定常である。第1式 $\rho(1) = \phi_1 + \phi_2 \rho(1)$ から $\rho(1) = \frac{\phi_1}{1 - \phi_2} = \frac{0.6}{1 - (-0.2)} = 0.5$ が求まる。続くラグは $\rho(2) = 0.6(0.5) - 0.2(1) = 0.1$、$\rho(3) = 0.6(0.1) - 0.2(0.5) = -0.04$ と計算でき、分散は $h=0$ の式 $\gamma(0) = \phi_1 \gamma(1) + \phi_2 \gamma(2) + \sigma^2$ から $\gamma(0) = \frac{\sigma^2}{1 - \phi_1\rho(1) - \phi_2\rho(2)} = \frac{\sigma^2}{1 - 0.3 + 0.02} = \frac{\sigma^2}{0.72}$ となる。逆に標本から $\hat{\rho}(1) = 0.6$、$\hat{\rho}(2) = 0.2$ と観測された場合は、上の連立方程式を解くことで $\hat{\phi}_1 = \frac{0.6 - 0.6 \times 0.2}{1 - 0.36} = \frac{0.48}{0.64} = 0.75$、$\hat{\phi}_2 = \frac{0.2 - 0.36}{0.64} = -0.25$ と AR(2) の係数を推定できる。なお AR($p$) の PACF はラグ $p$ まで非ゼロで、ラグ $p+1$ 以降は $0$ に切断される。</p>
+
+<div id="fig-ch27-a"></div>
+<h2>移動平均モデルと次数同定の考え方</h2>
+<p>過去の観測値ではなく、過去のショック（ホワイトノイズ）の線形結合で現在を表すのが移動平均モデル MA($q$) である。まず MA(1) モデル</p>
+<p>$$
+y_t = \mu + \varepsilon_t + \theta \varepsilon_{t-1}, \qquad \varepsilon_t \sim \mathrm{WN}(0, \sigma^2)
+$$</p>
+<p>のモーメントを計算してみよう。平均は $E[y_t] = \mu$、分散は $\varepsilon_t$ と $\varepsilon_{t-1}$ の無相関性から $\gamma(0) = (1 + \theta^2)\sigma^2$ となる。ラグ1の自己共分散は</p>
+<p>$$
+\gamma(1) = \mathrm{Cov}(\varepsilon_t + \theta\varepsilon_{t-1},\; \varepsilon_{t-1} + \theta\varepsilon_{t-2}) = \theta \mathrm{Var}(\varepsilon_{t-1}) = \theta \sigma^2
+$$</p>
+<p>であり、ラグ2以上では共通のノイズ項が一切含まれないため $\gamma(h) = 0$（$|h| \ge 2$）となる。よって MA(1) は $\theta$ の値にかかわらず常に弱定常であり、ACF は</p>
+<p>$$
+\rho(1) = \frac{\theta}{1 + \theta^2}, \qquad \rho(h) = 0 \quad (|h| \ge 2)
+$$</p>
+<p>とラグ1で鋭く切断される。なお相加相乗平均の不等式より $|\rho(1)| \le 0.5$ に限られる点も特徴的である。</p>
+<p>ここで $\theta = 0.5$ と $\theta = 2.0$ の2つの MA(1) モデルを比較すると、$\theta = 0.5$ では $\rho(1) = 0.5 / (1 + 0.25) = 0.4$、$\theta = 2.0$ でも $\rho(1) = 2.0 / (1 + 4) = 0.4$ となり、まったく同じ自己相関構造を持ってしまう。データから一意にモデルを識別するため、誤差項 $\varepsilon_t$ を現在と過去の観測値 $y_t, y_{t-1}, \dots$ の収束無限和（AR($\infty$) 表現）で書き直せるという<strong>反転可能性</strong>を課す。$\varepsilon_t = (y_t - \mu) - \theta \varepsilon_{t-1}$ を逐次展開すると</p>
+<p>$$
+\varepsilon_t = (y_t - \mu) - \theta(y_{t-1} - \mu) + \theta^2(y_{t-2} - \mu) - \dots
+$$</p>
+<p>となるため、反転可能性の条件は $|\theta| &lt; 1$ である。上の2つからは $|\theta| &lt; 1$ を満たす $\theta = 0.5$ が選ばれる。AR($\infty$) 表現を持つ裏返しとして、MA(1) の PACF は切断されず減衰し続ける（$\theta = 0.5$ なら $\phi_{11} = 0.400$、$\phi_{22} \approx -0.190$、$\phi_{33} \approx 0.094$）。一般の MA($q$) では特性方程式 $1 + \theta_1 z + \dots + \theta_q z^q = 0$ の根がすべて $|z| &gt; 1$ のとき反転可能となり、ACF はラグ $q$ で切断される。</p>
+<p>AR($p$) と MA($q$) を合わせたものが ARMA($p, q$) モデルであり、ラグ作用素で $\phi(L)y_t = c + \theta(L)\varepsilon_t$ と書ける。原系列が非定常であっても $d$ 階差分 $\Delta^d y_t = (1 - L)^d y_t$ が定常な ARMA($p, q$) に従うとき、原系列は和分過程 ARIMA($p, d, q$) に従うという。さらに月次データ（周期 $s = 12$）や四半期データ（$s = 4$）のように季節変動を持つ場合は、季節差分 $(1 - L^s)^D$ と季節ラグ $L^s$ の自己回帰・移動平均項を加えた SARIMA($p, d, q)(P, D, Q)_s$ モデル</p>
+<p>$$
+\Phi_P(L^s)\phi_p(L)(1 - L^s)^D(1 - L)^d y_t = c + \Theta_Q(L^s)\theta_q(L)\varepsilon_t
+$$</p>
+<p>を用いる。ボックス・ジェンキンス法では、差分によって定常化した系列の標本 ACF と標本 PACF の形状（コレログラム）を見比べて次数 $(p, q)$ の候補を絞り込み、AIC や BIC で最終モデルを選ぶ。各モデルの理論的な ACF と PACF の挙動は次の通りである。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">モデル</th>
+<th style="text-align:left">ACF の挙動</th>
+<th style="text-align:left">PACF の挙動</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">AR($p$)</td>
+<td style="text-align:left">指数的または減衰振動的に減衰</td>
+<td style="text-align:left">ラグ $p$ より先で $0$ に切断</td>
+</tr>
+<tr>
+<td style="text-align:left">MA($q$)</td>
+<td style="text-align:left">ラグ $q$ より先で $0$ に切断</td>
+<td style="text-align:left">指数的または減衰振動的に減衰</td>
+</tr>
+<tr>
+<td style="text-align:left">ARMA($p, q$)</td>
+<td style="text-align:left">ラグ $q$ 以降で減衰</td>
+<td style="text-align:left">ラグ $p$ 以降で減衰</td>
+</tr>
+</tbody>
+</table></div>
+
+<div id="fig-ch27"></div>
+<h2>状態空間モデルとボラティリティ変動の記述</h2>
+<p>ARIMA 系モデルは定常化のための差分変換を前提とするが、欠測が混じった系列や、トレンドの傾き・季節パターンが時間とともに緩やかに変化する系列を直接扱うには、観測できない潜在状態 $\boldsymbol{\alpha}_t$ を導入する<strong>状態空間モデル</strong>が有効である。線形ガウス状態空間モデルは次の2式から成る。</p>
+<p>$$
+y_t = Z_t \boldsymbol{\alpha}_t + \varepsilon_t \quad \text{（観測方程式）}, \qquad \boldsymbol{\alpha}_t = T_t \boldsymbol{\alpha}_{t-1} + R_t \boldsymbol{\eta}_t \quad \text{（状態方程式）}
+$$</p>
+<p>ここで $\varepsilon_t \sim N(0, H_t)$ は観測ノイズ、$\boldsymbol{\eta}_t \sim N(\mathbf{0}, Q_t)$ は状態ノイズであり互いに独立とする。最も単純な1次元のローカルレベルモデルは $y_t = \alpha_t + \varepsilon_t$、$\alpha_t = \alpha_{t-1} + \eta_t$（分散をそれぞれ $\sigma_\varepsilon^2, \sigma_\eta^2$ とする）で与えられ、真の水準 $\alpha_t$ がランダムウォークしながら観測ノイズを伴って計測される状況を表す。</p>
+<p>時点 $t$ までの観測値 $Y_{1:t} = \{y_1, \dots, y_t\}$ が与えられたときの潜在状態 $\alpha_t$ の条件付き分布（平均 $a_{t|t}$、分散 $P_{t|t}$）を逐次的に更新するアルゴリズムが<strong>カルマンフィルタ</strong>である。1次元ローカルレベルモデルでは、前期末の推定値 $(a_{t-1|t-1}, P_{t-1|t-1})$ から次の2ステップで現在を更新する。</p>
+<p>まず予測ステップでは、1期先の状態の事前平均と事前分散を $a_{t|t-1} = a_{t-1|t-1}$、$P_{t|t-1} = P_{t-1|t-1} + \sigma_\eta^2$ と計算する。次に新たな観測値 $y_t$ が届くと、予測誤差 $v_t = y_t - a_{t|t-1}$ とその分散 $F_t = P_{t|t-1} + \sigma_\varepsilon^2$ を用いてカルマンゲイン $K_t = P_{t|t-1} / F_t$ を求め、フィルタリングステップで事後分布を更新する。</p>
+<p>$$
+a_{t|t} = a_{t|t-1} + K_t v_t, \qquad P_{t|t} = (1 - K_t) P_{t|t-1}
+$$</p>
+<p>観測ノイズ $\sigma_\varepsilon^2$ が小さければ $K_t$ が $1$ に近づいて新しい観測値 $y_t$ を重視し、逆に観測ノイズが大きければ $K_t$ が小さくなって過去の推定値を保つという合理的な重み付けが自動的に実現する。</p>
+<p>一方、株価や為替レートの収益率系列では、平均はほぼ $0$ で自己相関も小さいのに、大きく変動する時期と穏やかな時期が固まって現れる（ボラティリティ・クラスタリング）現象が頻繁に見られる。このとき無条件分散は一定でも、過去の情報 $\mathcal{F}_{t-1}$ に条件付けた分散 $\sigma_t^2 = \mathrm{Var}(\varepsilon_t \mid \mathcal{F}_{t-1})$ が時間変化している。誤差項を $\varepsilon_t = \sigma_t z_t$（$z_t \sim \text{i.i.d. } (0, 1)$）とおき、条件付き分散が過去の誤差の2乗に依存するとしたのが ARCH($q$) モデルである。</p>
+<p>$$
+\sigma_t^2 = \omega + \sum_{i=1}^q \alpha_i \varepsilon_{t-i}^2 \qquad (\omega &gt; 0,\; \alpha_i \ge 0)
+$$</p>
+<p>さらに過去の条件付き分散自身のラグを加えることで、少ないパラメータで長いボラティリティの持続性を表せるように拡張したのが GARCH($p, q$) モデルである。実務で最もよく用いられる GARCH(1, 1) は次のように書ける。</p>
+<p>$$
+\sigma_t^2 = \omega + \alpha_1 \varepsilon_{t-1}^2 + \beta_1 \sigma_{t-1}^2 \qquad (\omega &gt; 0,\; \alpha_1 \ge 0,\; \beta_1 \ge 0)
+$$</p>
+<p>両辺の無条件期待値を取ると $E[\varepsilon_{t-1}^2] = E[\sigma_{t-1}^2] = \sigma^2$ なので、$\sigma^2 = \omega + (\alpha_1 + \beta_1)\sigma^2$ となる。よって弱定常であるための条件は $\alpha_1 + \beta_1 &lt; 1$ であり、そのときの無条件分散は</p>
+<p>$$
+\mathrm{Var}(\varepsilon_t) = \frac{\omega}{1 - \alpha_1 - \beta_1}
+$$</p>
+<p>と求まる。前期に大きなショック $\varepsilon_{t-1}^2$ が起きると今期のボラティリティ $\sigma_t^2$ が跳ね上がり、$\alpha_1 + \beta_1$ が $1$ に近いほどその影響が長く尾を引く。</p>
+<h2>周波数領域での見方と見せかけの回帰</h2>
+<p>時系列を「過去との相関」として捉える時間領域の見方に対し、「どのような周期（周波数）の波がどれだけ強く含まれているか」に分解するのが周波数領域の解析である。弱定常過程の自己共分散関数 $\gamma(h)$ が絶対総和可能なとき、角周波数 $\omega \in [-\pi, \pi]$ におけるスペクトル密度関数をフーリエ変換で定義する。</p>
+<p>$$
+f(\omega) = \frac{1}{2\pi} \sum_{h=-\infty}^{\infty} \gamma(h) e^{-i\omega h} = \frac{1}{2\pi}\left(\gamma(0) + 2\sum_{h=1}^{\infty} \gamma(h)\cos(\omega h)\right)
+$$</p>
+<p>逆に $\gamma(0) = \int_{-\pi}^{\pi} f(\omega)\,d\omega$ が成り立つため、スペクトル密度は時系列の全分散を周波数ごとに配分した密度と解釈できる。ホワイトノイズでは $\gamma(h) = 0$（$h \neq 0$）なので $f(\omega) = \frac{\sigma^2}{2\pi}$ とすべての周波数で平坦になる（あらゆる色の光が均等に混ざる白色光になぞらえた名称である）。AR(1) 過程 $y_t = \phi y_{t-1} + \varepsilon_t$ のスペクトル密度は $f(\omega) = \frac{\sigma^2}{2\pi(1 - 2\phi\cos\omega + \phi^2)}$ となり、$\phi &gt; 0$ のときは $\omega = 0$ 付近の低周波成分が大きく滑らかな変動を示し、$\phi &lt; 0$ のときは $\omega = \pi$ 付近の高周波成分が強く激しく上下する。長さ $T$ の標本データ $y_1, \dots, y_T$ からスペクトル密度を推定する基本統計量がペリオドグラムであり、基本周波数 $\omega_k = 2\pi k / T$ に対して次で計算する。</p>
+<p>$$
+I(\omega_k) = \frac{1}{2\pi T}\left|\sum_{t=1}^T (y_t - \bar{y}) e^{-i\omega_k t}\right|^2
+$$</p>
+<p>特定の周波数 $\omega_k$ に鋭いピークが立てば、周期 $2\pi / \omega_k = T / k$ の季節変動や循環成分が存在する手がかりとなる。なおペリオドグラムは $T \to \infty$ でも分散が $0$ に収束しない（一致推定量ではない）ため、実務では隣接する周波数を平滑化してスペクトル密度を推定する。</p>
+<p>最後に、非定常な系列どうしを回帰分析にかけたときに起きる重大な罠に触れておこう。互いにまったく独立な2つのランダムウォーク $y_t = y_{t-1} + \varepsilon_t$ と $x_t = x_{t-1} + u_t$ を用意し、通常の最小二乗法で $y_t = \alpha + \beta x_t + e_t$ を当てはめると、本来無関係であるにもかかわらず、標本サイズ $T$ を増やすほど $t$ 値が発散し、高い決定係数 $R^2$ と有意な回帰係数が頻繁に出てしまう。これを<strong>見せかけの回帰</strong>と呼ぶ。ランダムウォークは分散が時間に比例して増大するため、通常の $t$ 統計量が標準正規分布や $t$ 分布に従わなくなることが原因である。</p>
+<p>こうした罠を避けるには、通常は各系列の差分を取って定常化してから回帰する。しかし、2つの単位根過程 $y_t, x_t$（1階差分で定常になる $I(1)$ 過程）に対して、ある係数 $\beta$ が存在して線形結合 $z_t = y_t - \beta x_t$ が定常過程 $I(0)$ になる場合がある。この関係を<strong>共和分</strong>と呼ぶ。たとえば消費と所得、あるいは同一銘柄の現物価格と先物価格は、それぞれ単独ではランダムウォークのように漂うが、両者の差や比率は長期的な均衡の周りに引き戻される。共和分が成り立つときは、両者の回帰は見せかけではなく長期均衡関係を表しており、単に差分を取ってしまうと長期の均衡誤差 $z_{t-1}$ に関する情報が失われてしまうため、誤差修正モデルなどを用いて分析する。</p>
+
+<div id="fig-ch27-b"></div>
+<h2>確認問題</h2>
+<p><strong>問1</strong>
+次の AR(2) モデルを考える（$\varepsilon_t \sim \mathrm{WN}(0, 0.84)$）。</p>
+<p>$$
+y_t = 0.9 y_{t-1} - 0.2 y_{t-2} + \varepsilon_t
+$$</p>
+<p>(1) 特性方程式を解き、この過程が弱定常であることを示せ。
+(2) ユール・ウォーカー方程式を用いて、自己相関係数 $\rho(1), \rho(2)$ および分散 $\gamma(0)$ を求めよ。</p>
+<p><strong>問2</strong>
+平均 $3$ の MA(1) モデル $y_t = 3 + \varepsilon_t - 0.5\varepsilon_{t-1}$（$\varepsilon_t \sim \mathrm{WN}(0, 4)$）について、(1) 分散 $\gamma(0)$、自己共分散 $\gamma(1)$、自己相関係数 $\rho(1), \rho(2)$ を求めよ。(2) このモデルは反転可能か判定し、これとまったく同じ自己相関関数を持つ別の MA(1) モデルの係数 $\theta$ を答えよ。</p>
+<p><strong>問3</strong>
+次の GARCH(1, 1) モデルに従う収益率の誤差系列 $\varepsilon_t = \sigma_t z_t$（$z_t \sim \text{i.i.d. } N(0, 1)$）を考える。</p>
+<p>$$
+\sigma_t^2 = 0.04 + 0.12 \varepsilon_{t-1}^2 + 0.80 \sigma_{t-1}^2
+$$</p>
+<p>(1) この過程が弱定常であることを確認し、無条件分散 $\mathrm{Var}(\varepsilon_t)$ を求めよ。
+(2) 時点 $t-1$ の条件付き分散が $\sigma_{t-1}^2 = 0.50$、実現した誤差が $\varepsilon_{t-1} = 1.0$ であったとき、時点 $t$ の条件付き分散 $\sigma_t^2$ を求めよ。</p>
+<details class="answer-box"><summary>解答と解説を表示する</summary><div class="answer-body">
+<p><strong>問1の解答</strong>
+(1) ラグ作用素による特性方程式は $1 - 0.9z + 0.2z^2 = 0$ である。両辺を $5$ 倍すると $z^2 - 4.5z + 5 = (z - 2)(z - 2.5) = 0$ となり、根は $z = 2, 2.5$ である。どちらも $|z| &gt; 1$（単位円の外側）にあるため、この AR(2) 過程は弱定常である（あるいは三角形条件 $\phi_1 + \phi_2 = 0.7 &lt; 1$、$\phi_2 - \phi_1 = -1.1 &lt; 1$、$|\phi_2| = 0.2 &lt; 1$ をすべて満たすことからも確認できる）。</p>
+<p>(2) ユール・ウォーカー方程式 $\rho(1) = \phi_1 + \phi_2 \rho(1)$ より、</p>
+<p>$$
+\rho(1) = \frac{\phi_1}{1 - \phi_2} = \frac{0.9}{1 - (-0.2)} = \frac{0.9}{1.2} = 0.75
+$$</p>
+<p>次に $\rho(2) = \phi_1 \rho(1) + \phi_2 \rho(0) = 0.9 \times 0.75 + (-0.2) \times 1 = 0.675 - 0.2 = 0.475$ である。分散は $\gamma(0) = \phi_1\gamma(1) + \phi_2\gamma(2) + \sigma^2 = (\phi_1\rho(1) + \phi_2\rho(2))\gamma(0) + \sigma^2$ より、</p>
+<p>$$
+\gamma(0) = \frac{0.84}{1 - 0.9 \times 0.75 - (-0.2) \times 0.475} = \frac{0.84}{1 - 0.675 + 0.095} = \frac{0.84}{0.42} = 2.0
+$$</p>
+<p>となる。</p>
+<p><strong>問2の解答</strong>
+(1) $\theta = -0.5$、$\sigma^2 = 4$ なので、分散は $\gamma(0) = (1 + (-0.5)^2)\times 4 = 1.25 \times 4 = 5.0$、ラグ1の自己共分散は $\gamma(1) = (-0.5) \times 4 = -2.0$ である。よって $\rho(1) = \gamma(1)/\gamma(0) = -2.0 / 5.0 = -0.4$ であり、MA(1) 過程のためラグ2以上はすべて $0$ となる（$\rho(2) = 0$）。</p>
+<p>(2) $|\theta| = |-0.5| = 0.5 &lt; 1$ を満たすため、このモデルは反転可能である。また $\rho(1) = \frac{\theta}{1+\theta^2}$ は $\theta$ を $1/\theta$ に置き換えても値が不変なので、もう1つの係数は $\theta = 1 / (-0.5) = -2.0$ である（実際 $-2 / (1 + 4) = -0.4$ で一致するが、$|-2| &gt; 1$ なので反転可能ではない）。</p>
+<p><strong>問3の解答</strong>
+(1) $\alpha_1 = 0.12 \ge 0$、$\beta_1 = 0.80 \ge 0$ であり、和は $\alpha_1 + \beta_1 = 0.92 &lt; 1$ を満たすため弱定常である。無条件分散は</p>
+<p>$$
+\mathrm{Var}(\varepsilon_t) = \frac{\omega}{1 - \alpha_1 - \beta_1} = \frac{0.04}{1 - 0.92} = \frac{0.04}{0.08} = 0.50
+$$</p>
+<p>である。</p>
+<p>(2) 与えられた値を GARCH(1, 1) の定義式に代入する。</p>
+<p>$$
+\sigma_t^2 = 0.04 + 0.12 \times (1.0)^2 + 0.80 \times 0.50 = 0.04 + 0.12 + 0.40 = 0.56
+$$</p>
+<p>前期の誤差の2乗が平均水準 $0.50$ より大きかったため、今期の予測ボラティリティが $0.56$ へ引き上げられたことがわかる。</p>
+<p><a href="26_other_multivariate_methods.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="28_contingency_tables.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="26_other_multivariate_methods.html">← 第26章 その他の多変量解析手法</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="28_contingency_tables.html">第28章 分割表 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part3.js"></script>
+  <script src="../assets/fig_extra3.js"></script>
+</body>
+</html>

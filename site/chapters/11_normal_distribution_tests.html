@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第11章 正規分布に関する検定 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html" class="active">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第11章 正規分布に関する検定</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch11">1標本t検定とp値</a> <a href="#fig-ch11-a">スチューデント vs ウェルチ</a> <a href="#fig-ch11-b">フィッシャーのz変換</a></div>
+<p>新型モバイルバッテリーの連続駆動時間を検証するため、$n = 16$ 個の製品を無作為に抜き取って満充電から空になるまでの時間を測ったところ、標本平均 $\bar{x} = 21.2$ 時間、不偏標準偏差 $s = 2.0$ 時間であった。カタログ記載の公称値 $20.0$ 時間と本当に差があるのか。第10章の冒頭で扱った飲料充填の例と違い、ここでは母標準偏差 $\sigma$ がわかっていない。母集団が正規分布 $N(\mu, \sigma^2)$ に従うという仮定のもとで、母平均、母分散、そして2変数の相関係数をどう検定するかを具体的なデータに沿って組み立てていく。</p>
+<h2>母分散が未知のときの1標本t検定と信頼区間との双対性</h2>
+<p>もし母標準偏差 $\sigma$ が既知であれば、$H_0: \mu = \mu_0$ のもとで $Z = (\bar{X} - \mu_0) / (\sigma / \sqrt{n}) \sim N(0, 1)$ を用いる $z$ 検定が成り立つ。しかし実務では $\sigma$ を知らない状況が圧倒的に多い。そこで未知の $\sigma$ を不偏標準偏差 $s = \sqrt{\frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2}$ で置き換えた統計量</p>
+<p>$$
+T = \frac{\bar{X} - \mu_0}{s / \sqrt{n}}
+$$</p>
+<p>を考える。第6章で導いたように、$\bar{X}$ と $s^2$ は互いに独立であり、$(n-1)s^2/\sigma^2 \sim \chi^2(n-1)$ となるため、$H_0$ のもとで $T$ は自由度 $n - 1$ の<strong>t分布</strong> $t(n-1)$ に従う。$s$ の推定誤差が加わる分だけ、$t$ 分布は標準正規分布より裾が厚くなる。</p>
+<p>バッテリーのデータ（$n = 16, \bar{x} = 21.2, s = 2.0$）で $H_0: \mu = 20.0$ 対 $H_1: \mu \neq 20.0$ を有意水準 $\alpha = 0.05$（両側）で検定しよう。標準誤差は $s / \sqrt{n} = 2.0 / \sqrt{16} = 0.50$ 時間であり、$t$ 統計量は</p>
+<p>$$
+t = \frac{21.2 - 20.0}{0.50} = 2.400
+$$</p>
+<p>となる。自由度 $n - 1 = 15$ の $t$ 分布の上側 $2.5\%$ 点は $t_{0.025}(15) = 2.131$ である。$|t| = 2.400 &gt; 2.131$ なので、有意水準 $5\%$ で $H_0$ を棄却し、平均駆動時間は $20.0$ 時間と異なると判断する。もし「公称値より長いこと」だけを検証する片側対立仮説 $H_1: \mu &gt; 20.0$ であれば、上側 $5\%$ 点 $t_{0.05}(15) = 1.753$ と比較して同様に棄却される。</p>
+<p>ここで第9章の信頼区間を思い出してほしい。同じデータから母平均 $\mu$ の $95\%$ 信頼区間を作ると</p>
+<p>$$
+\bar{x} \pm t_{0.025}(15) \frac{s}{\sqrt{n}} = 21.2 \pm 2.131 \times 0.50 = 21.2 \pm 1.066 = [20.134,\ 22.266]
+$$</p>
+<p>となる。この区間は帰無仮説の値 $\mu_0 = 20.0$ を含んでいない。偶然ではなく、両側検定の採択条件</p>
+<p>$$
+-t_{\alpha/2}(n-1) \le \frac{\bar{x} - \mu_0}{s / \sqrt{n}} \le t_{\alpha/2}(n-1)
+$$</p>
+<p>を $\mu_0$ について解き直せば、そのまま</p>
+<p>$$
+\bar{x} - t_{\alpha/2}(n-1) \frac{s}{\sqrt{n}} \le \mu_0 \le \bar{x} + t_{\alpha/2}(n-1) \frac{s}{\sqrt{n}}
+$$</p>
+<p>という $100(1-\alpha)\%$ 信頼区間になる。有意水準 $\alpha$ の両側検定で $H_0: \mu = \mu_0$ が棄却されないことと、$100(1-\alpha)\%$ 信頼区間が $\mu_0$ を含むことは完全に同値である。この関係を検定と信頼区間の<strong>双対性</strong>と呼ぶ。信頼区間は「棄却されない帰無仮説の集合」を与えており、p値だけではわからない推定の精度と効果の大きさを同時に伝えてくれる。</p>
+
+<div id="fig-ch11"></div>
+<h2>製品のばらつきを検査する1標本母分散のカイ二乗検定</h2>
+<p>精密機械のボルト製造工程では、直径の平均だけでなくばらつきの管理が品質を左右する。設計基準では直径の母標準偏差を $\sigma_0 = 0.50\text{ mm}$（母分散 $\sigma_0^2 = 0.25$）以下に抑えたい。$n = 21$ 本のボルトを抜き取って測ったところ、不偏分散は $s^2 = 0.42$ であった。ばらつきが基準を超えているか（$H_0: \sigma^2 = 0.25$ 対 $H_1: \sigma^2 &gt; 0.25$）を有意水準 $\alpha = 0.05$ で検定する。</p>
+<p>母集団が正規分布 $N(\mu, \sigma^2)$ に従うとき、帰無仮説 $H_0: \sigma^2 = \sigma_0^2$ のもとで統計量</p>
+<p>$$
+\chi^2 = \frac{(n - 1) s^2}{\sigma_0^2}
+$$</p>
+<p>は自由度 $n - 1$ のカイ二乗分布 $\chi^2(n - 1)$ に従う。ボルトの例に数値を代入すると</p>
+<p>$$
+\chi^2 = \frac{(21 - 1) \times 0.42}{0.25} = \frac{8.40}{0.25} = 33.60
+$$</p>
+<p>が得られる。自由度 $20$ のカイ二乗分布の上側 $5\%$ 点は $\chi^2_{0.05}(20) = 31.41$ である。$33.60 &gt; 31.41$ なので $H_0$ を棄却し、ばらつきが基準を超えていると判断する。</p>
+<p>もし両側検定 $H_1: \sigma^2 \neq \sigma_0^2$ を行う場合は、カイ二乗分布が左右非対称である点に注意が要る。自由度 $20$ の両側 $5\%$ 検定では、下側臨界値が $\chi^2_{0.975}(20) = 9.59$、上側臨界値が $\chi^2_{0.025}(20) = 34.17$ となり、左右の絶対値は一致しない。先ほどの $\chi^2 = 33.60$ は片側 $5\%$ では棄却されたが、両側 $5\%$ では $9.59 \le 33.60 \le 34.17$ の範囲に収まるため棄却されない。また、母分散のカイ二乗検定は母平均の $t$ 検定に比べて母集団の正規性からの逸脱（特に尖度のずれ）に敏感である点も覚えておきたい。</p>
+<h2>同じ被験者の前後を比べる対応のある2標本t検定</h2>
+<p>降圧薬の効果を調べるため、高血圧患者 $n = 8$ 人について投与前 $X_i$ と投与後 $Y_i$ の収縮期血圧（mmHg）を測定したところ、次の結果が得られた。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">被験者 $i$</th>
+<th style="text-align:left">$1$</th>
+<th style="text-align:left">$2$</th>
+<th style="text-align:left">$3$</th>
+<th style="text-align:left">$4$</th>
+<th style="text-align:left">$5$</th>
+<th style="text-align:left">$6$</th>
+<th style="text-align:left">$7$</th>
+<th style="text-align:left">$8$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">投与前 $x_i$</td>
+<td style="text-align:left">$148$</td>
+<td style="text-align:left">$156$</td>
+<td style="text-align:left">$138$</td>
+<td style="text-align:left">$162$</td>
+<td style="text-align:left">$144$</td>
+<td style="text-align:left">$152$</td>
+<td style="text-align:left">$140$</td>
+<td style="text-align:left">$160$</td>
+</tr>
+<tr>
+<td style="text-align:left">投与後 $y_i$</td>
+<td style="text-align:left">$140$</td>
+<td style="text-align:left">$146$</td>
+<td style="text-align:left">$134$</td>
+<td style="text-align:left">$152$</td>
+<td style="text-align:left">$142$</td>
+<td style="text-align:left">$145$</td>
+<td style="text-align:left">$138$</td>
+<td style="text-align:left">$151$</td>
+</tr>
+<tr>
+<td style="text-align:left">変化量 $d_i = x_i - y_i$</td>
+<td style="text-align:left">$8$</td>
+<td style="text-align:left">$10$</td>
+<td style="text-align:left">$4$</td>
+<td style="text-align:left">$10$</td>
+<td style="text-align:left">$2$</td>
+<td style="text-align:left">$7$</td>
+<td style="text-align:left">$2$</td>
+<td style="text-align:left">$9$</td>
+</tr>
+</tbody>
+</table></div>
+<p>投与前の平均は $150.0$（不偏標準偏差 $9.01$）、投与後の平均は $143.5$（不偏標準偏差 $6.23$）である。平均の差は $6.5\text{ mmHg}$ だが、被験者ごとの元々の血圧の個人差が大きく、各群の標準偏差は $6$〜$9$ に及ぶ。もしこのデータを「別々の8人ずつを比べたデータ」と誤って対応のない2標本 $t$ 検定にかけると、統計量は $t = 1.678$（自由度 $14$ の両側 $5\%$ 臨界値 $2.145$ 未満）にしかならず、薬の効果を検出できない。</p>
+<p>しかし同じ被験者から得た2つの測定値には強い正の相関がある。被験者ごとに差 $D_i = X_i - Y_i$ をとれば、個人差が引き算で相殺される。$D_i$ が互いに独立に $N(\mu_D, \sigma_D^2)$ に従うと仮定すると、帰無仮説 $H_0: \mu_D = 0$（投与前後で平均に差がない）は、$D_1, \dots, D_n$ に対する1標本の $t$ 検定にそのまま帰着する。これが<strong>対応のあるt検定</strong>である。</p>
+<p>上の8人の差 $d_i$ から標本平均と不偏分散を手計算しよう。</p>
+<p>$$
+\bar{d} = \frac{8 + 10 + 4 + 10 + 2 + 7 + 2 + 9}{8} = \frac{52}{8} = 6.50
+$$</p>
+<p>$$
+s_d^2 = \frac{1}{7} \left\{ 1.5^2 + 3.5^2 + (-2.5)^2 + 3.5^2 + (-4.5)^2 + 0.5^2 + (-4.5)^2 + 2.5^2 \right\} = \frac{80.0}{7} \approx 11.429
+$$</p>
+<p>よって $s_d = \sqrt{11.429} \approx 3.381$ となり、個人差を含んでいた元の標準偏差（$9.01$ や $6.23$）よりはるかに小さくなる。検定統計量は</p>
+<p>$$
+t = \frac{\bar{d} - 0}{s_d / \sqrt{n}} = \frac{6.50}{3.381 / \sqrt{8}} = \frac{6.50}{1.195} \approx 5.438
+$$</p>
+<p>である。自由度 $n - 1 = 7$ の両側 $5\%$ 臨界値は $t_{0.025}(7) = 2.365$ なので、$5.438 &gt; 2.365$ より圧倒的な強さで $H_0$ を棄却できる。対応づけが可能な実験計画では、個人差を除去することで検出力が大きく向上する。</p>
+<h2>別々の2群を比べるスチューデントのt検定とウェルチのt検定</h2>
+<p>対応のない独立な2群、すなわち第1群 $X_1, \dots, X_{n_1} \stackrel{\text{i.i.d.}}{\sim} N(\mu_1, \sigma_1^2)$ と第2群 $Y_1, \dots, Y_{n_2} \stackrel{\text{i.i.d.}}{\sim} N(\mu_2, \sigma_2^2)$ の母平均の差を検定したい場面を考える（$H_0: \mu_1 = \mu_2$ 対 $H_1: \mu_1 \neq \mu_2$）。ここでは2つの母分散が等しいと仮定できるかどうかで手法が分かれる。</p>
+<p>まず等分散 $\sigma_1^2 = \sigma_2^2 = \sigma^2$ を仮定する場合を考える。$\bar{X} - \bar{Y} \sim N\left(\mu_1 - \mu_2,\ \sigma^2\left(\frac{1}{n_1} + \frac{1}{n_2}\right)\right)$ であり、共通の母分散 $\sigma^2$ は2群の不偏分散 $s_1^2, s_2^2$ を自由度で重みづけ平均した<strong>プールした分散</strong>（合併分散）</p>
+<p>$$
+s_p^2 = \frac{(n_1 - 1) s_1^2 + (n_2 - 1) s_2^2}{n_1 + n_2 - 2}
+$$</p>
+<p>によって不偏推定できる。$(n_1 + n_2 - 2) s_p^2 / \sigma^2 \sim \chi^2(n_1 + n_2 - 2)$ であり、$\bar{X} - \bar{Y}$ と独立なため、$H_0: \mu_1 = \mu_2$ のもとで</p>
+<p>$$
+T = \frac{\bar{X} - \bar{Y}}{s_p \sqrt{\frac{1}{n_1} + \frac{1}{n_2}}} \sim t(n_1 + n_2 - 2)
+$$</p>
+<p>が厳密に成り立つ。これを<strong>スチューデントのt検定</strong>という。</p>
+<p>具体例として、新しい学習法を適用したA組（$n_1 = 12, \bar{x}_1 = 78.5, s_1^2 = 36.0$）と従来法のB組（$n_2 = 10, \bar{x}_2 = 72.0, s_2^2 = 40.0$）の試験得点を比べる。プールした分散は</p>
+<p>$$
+s_p^2 = \frac{11 \times 36.0 + 9 \times 40.0}{12 + 10 - 2} = \frac{396 + 360}{20} = 37.80
+$$</p>
+<p>となる。標準誤差は $\sqrt{37.80 \times (\frac{1}{12} + \frac{1}{10})} = \sqrt{37.80 \times \frac{11}{60}} = \sqrt{6.930} \approx 2.632$ であり、</p>
+<p>$$
+t = \frac{78.5 - 72.0}{2.632} = \frac{6.5}{2.632} \approx 2.469
+$$</p>
+<p>が得られる。自由度 $20$ の両側 $5\%$ 臨界値 $t_{0.025}(20) = 2.086$ を超えるため、2群の平均には有意差がある。</p>
+<p>ところが、現実のデータでは2群の母分散が等しい保証はない。等分散が破れているのにスチューデントの $t$ 検定を使うと、特に $n_1 \neq n_2$ のときに第1種の過誤が設定した $\alpha$ から大きくずれてしまう。$\sigma_1^2 \neq \sigma_2^2$ を許すのが<strong>ウェルチのt検定</strong>である。各群の標本平均の分散をそのまま足し合わせた標準誤差を用いて</p>
+<p>$$
+T_W = \frac{\bar{X} - \bar{Y}}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}
+$$</p>
+<p>を計算する。$T_W$ の分布は厳密な $t$ 分布にはならないが、ウェルチ・サタスウェイト近似により、自由度</p>
+<p>$$
+\nu = \frac{\left(\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}\right)^2}{\frac{(s_1^2 / n_1)^2}{n_1 - 1} + \frac{(s_2^2 / n_2)^2}{n_2 - 1}}
+$$</p>
+<p>の $t$ 分布 $t(\nu)$ で高精度に近似できる（統計表を使う際は $\nu$ を切り捨て、あるいは最も近い整数に丸める）。</p>
+<p>第1群が $n_1 = 10, \bar{x}_1 = 82.0, s_1^2 = 20.0$、第2群が $n_2 = 15, \bar{x}_2 = 74.0, s_2^2 = 120.0$ のように分散が大きく異なるデータを計算してみよう。まず $v_1 = s_1^2 / n_1 = 20.0 / 10 = 2.0$、$v_2 = s_2^2 / n_2 = 120.0 / 15 = 8.0$ と置くと計算の見通しが良い。統計量は</p>
+<p>$$
+t_W = \frac{82.0 - 74.0}{\sqrt{2.0 + 8.0}} = \frac{8.0}{\sqrt{10.0}} \approx \frac{8.0}{3.162} \approx 2.530
+$$</p>
+<p>となり、近似自由度は</p>
+<p>$$
+\nu = \frac{(2.0 + 8.0)^2}{\frac{2.0^2}{9} + \frac{8.0^2}{14}} = \frac{100}{0.444 + 4.571} = \frac{100}{5.016} \approx 19.94
+$$</p>
+<p>と求まる。安全側に切り捨てた自由度 $19$ の両側 $5\%$ 臨界値は $t_{0.025}(19) = 2.093$（丸めた自由度 $20$ でも $2.086$）なので、$2.530 &gt; 2.093$ より $H_0$ を棄却する。</p>
+<p>ここで実務上の注意点に触れておく。かつては「まず2群の等分散性を $F$ 検定で調べ、有意でなければスチューデントの $t$ 検定、有意ならウェルチの $t$ 検定を選ぶ」という二段階手順が広く教えられていた。しかし事前の $F$ 検定自体が小標本では検出力が低く、不等分散を見逃しやすい上、データを見て検定法を切り替える操作自体が最終的な第1種の過誤率を歪めることが知られている。等分散が理論や過去の知見から確信できる場合を除き、最初からウェルチの $t$ 検定を使うのが現代の標準的な判断である。</p>
+
+<div id="fig-ch11-a"></div>
+<h2>2群のばらつきを比べる母分散の比のF検定</h2>
+<p>平均ではなく、2つの製造ラインのばらつきそのものに差があるかを知りたい場面では、母分散の比 $\sigma_1^2 / \sigma_2^2$ を直接検定する。互いに独立な2つの正規標本に対し、帰無仮説 $H_0: \sigma_1^2 = \sigma_2^2$ のもとで統計量</p>
+<p>$$
+F = \frac{s_1^2}{s_2^2}
+$$</p>
+<p>は分子自由度 $n_1 - 1$、分母自由度 $n_2 - 1$ の<strong>F分布</strong> $F(n_1 - 1, n_2 - 1)$ に従う。なぜなら $(n_1 - 1)s_1^2 / \sigma_1^2 \sim \chi^2(n_1 - 1)$ と $(n_2 - 1)s_2^2 / \sigma_2^2 \sim \chi^2(n_2 - 1)$ が独立であり、$\sigma_1^2 = \sigma_2^2$ のとき $s_1^2 / s_2^2$ は自由度で割った2つのカイ二乗確率変数の比そのものだからである。</p>
+<p>ライン1（$n_1 = 11, s_1^2 = 24.0$）とライン2（$n_2 = 13, s_2^2 = 8.0$）について、$H_0: \sigma_1^2 = \sigma_2^2$ 対 $H_1: \sigma_1^2 \neq \sigma_2^2$ を有意水準 $\alpha = 0.05$（両側）で検定する。$F$ 統計量は</p>
+<p>$$
+F = \frac{24.0}{8.0} = 3.000
+$$</p>
+<p>である。$F$ 分布も左右非対称であり、通常の $F$ 分布表には上側確率点しか載っていない。下側臨界値 $F_{1 - \alpha/2}(m, n)$ は、$F \sim F(m, n)$ の逆数 $1/F$ が $F(n, m)$ に従う性質から</p>
+<p>$$
+F_{1 - \alpha/2}(m, n) = \frac{1}{F_{\alpha/2}(n, m)}
+$$</p>
+<p>と計算する。自由度 $(10, 12)$ の上側 $2.5\%$ 点は $F_{0.025}(10, 12) = 3.374$、また $F_{0.025}(12, 10) = 3.621$ なので下側 $2.5\%$ 点は $1 / 3.621 \approx 0.276$ である。観測値 $F = 3.000$ は $[0.276,\ 3.374]$ に含まれるため、有意水準 $5\%$ では $H_0$ を棄却できない。実務の計算では、大きい方の不偏分散を常に分子に置き、上側 $\alpha/2$ 点 $F_{\alpha/2}(n_{\text{大}}-1, n_{\text{小}}-1)$ だけと比較する手順も同じ判定を与える。</p>
+<h2>相関係数の無相関検定とフィッシャーのz変換</h2>
+<p>2変量正規分布に従う $(X_1, Y_1), \dots, (X_n, Y_n)$ から標本相関係数 $r$ が得られたとき、母相関係数 $\rho$ が $0$ であるか（無相関かどうか）を検定したい。帰無仮説 $H_0: \rho = 0$ のもとでは、統計量</p>
+<p>$$
+T = \frac{r \sqrt{n - 2}}{\sqrt{1 - r^2}}
+$$</p>
+<p>が厳密に自由度 $n - 2$ の $t$ 分布 $t(n - 2)$ に従う。これは単回帰分析で傾きが $0$ であるかを調べる $t$ 統計量と代数的に同一である。</p>
+<p>たとえば $n = 28$ 組の測定データから標本相関係数 $r = 0.60$ が得られたとしよう。$H_0: \rho = 0$ 対 $H_1: \rho \neq 0$ に対する $t$ 統計量は</p>
+<p>$$
+t = \frac{0.60 \times \sqrt{28 - 2}}{\sqrt{1 - 0.60^2}} = \frac{0.60 \times \sqrt{26}}{\sqrt{0.64}} = \frac{0.60 \times 5.099}{0.80} \approx 3.824
+$$</p>
+<p>となる。自由度 $26$ の両側 $5\%$ 臨界値 $t_{0.025}(26) = 2.056$ を大きく上回るため、母相関係数は $0$ ではないと判断できる。</p>
+<p>では、帰無仮説が $H_0: \rho = 0.30$ のように非ゼロの値である場合や、母相関係数 $\rho$ の $95\%$ 信頼区間を求めたい場合はどうするか。$\rho \neq 0$ のとき、標本相関係数 $r$ は $-1$ と $1$ の壁に押し付けられて分布が大きく歪むため、上の $t$ 統計量も単純な正規近似も使えない。</p>
+<p>この壁を取り払うのが<strong>フィッシャーのz変換</strong>である。$r \in (-1, 1)$ を実数全体 $(-\infty, \infty)$ へ写す変換</p>
+<p>$$
+z(r) = \frac{1}{2} \ln \frac{1 + r}{1 - r} = \operatorname{artanh}(r)
+$$</p>
+<p>を施すと、標本サイズ $n$ が中程度以上であれば $z(r)$ は近似的に正規分布</p>
+<p>$$
+z(r) \sim N\left(\frac{1}{2} \ln \frac{1 + \rho}{1 - \rho},\ \frac{1}{n - 3}\right)
+$$</p>
+<p>に従う。分散が母数 $\rho$ に依存せず $1 / (n - 3)$ でほぼ一定になる（分散安定化変換になる）点が扱いやすい。</p>
+<p>先ほどの $n = 28, r = 0.60$ のデータで $H_0: \rho = 0.30$ 対 $H_1: \rho \neq 0.30$ を検定し、さらに $\rho$ の $95\%$ 信頼区間を求めてみよう。まず変換値と標準誤差を計算する。</p>
+<p>$$
+z(0.60) = \frac{1}{2} \ln \frac{1.60}{0.40} = \frac{1}{2} \ln 4 = \ln 2 \approx 0.6931
+$$</p>
+<p>$$
+z(0.30) = \frac{1}{2} \ln \frac{1.30}{0.70} = \frac{1}{2} \ln 1.8571 \approx 0.3095
+$$</p>
+<p>標準誤差は $1 / \sqrt{n - 3} = 1 / \sqrt{25} = 0.200$ とちょうど割り切れる。したがって検定統計量は</p>
+<p>$$
+Z = \frac{0.6931 - 0.3095}{0.200} = \frac{0.3836}{0.200} \approx 1.918
+$$</p>
+<p>となる。両側 $5\%$ 臨界値 $1.96$ よりわずかに小さいため、$H_0: \rho = 0.30$ は棄却されない。</p>
+<p>続いて $\rho$ の $95\%$ 信頼区間を構成する。まず $z(\rho)$ の $95\%$ 信頼区間を求めると</p>
+<p>$$
+0.6931 \pm 1.96 \times 0.200 = 0.6931 \pm 0.3920 = [0.3011,\ 1.0851]
+$$</p>
+<p>である。最後に逆変換 $\rho = \tanh(z) = \frac{e^{2z} - 1}{e^{2z} + 1}$ で元の相関係数の尺度へ戻す。下限は $(e^{0.6022} - 1) / (e^{0.6022} + 1) \approx (1.8261 - 1) / (1.8261 + 1) \approx 0.292$、上限は $(e^{2.1702} - 1) / (e^{2.1702} + 1) \approx (8.760 - 1) / (8.760 + 1) \approx 0.795$ となる。こうして $95\%$ 信頼区間 $[0.292,\ 0.795]$ が得られた。区間が $0.30$ をぎりぎり含んでいることも、先の検定結果（$|Z| = 1.918 &lt; 1.96$）と整合している。</p>
+
+<div id="fig-ch11-b"></div>
+<h2>確認問題</h2>
+<h3>問題1</h3>
+<p>2つの独立な正規母集団から標本を抽出したところ、第1群は $n_1 = 9, \bar{x}_1 = 54.0, s_1^2 = 18.0$、第2群は $n_2 = 13, \bar{x}_2 = 48.0, s_2^2 = 78.0$ であった。等分散を仮定せず、ウェルチの $t$ 検定により帰無仮説 $H_0: \mu_1 = \mu_2$ 対 対立仮説 $H_1: \mu_1 \neq \mu_2$ を有意水準 $5\%$ で検定せよ。ただし $t_{0.025}(18) = 2.101$、$t_{0.025}(19) = 2.093$ とする。</p>
+<h3>問題2</h3>
+<p>2変量正規分布に従う $n = 19$ 組のデータから標本相関係数 $r = 0.75$ を得た。フィッシャーの $z$ 変換を用いて、帰無仮説 $H_0: \rho = 0.50$ 対 対立仮説 $H_1: \rho \neq 0.50$ を有意水準 $5\%$ で検定せよ。また、母相関係数 $\rho$ の $95\%$ 信頼区間を求めよ。ただし $\ln 3 \approx 1.0986$、$\ln 7 \approx 1.9459$、$e^{0.9660} \approx 2.627$、$e^{2.9260} \approx 18.65$ とする。</p>
+<h2>確認問題の解答と解説</h2>
+<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3>問題1の解答</h3>
+<p>各群の標本平均の分散推定値は $v_1 = s_1^2 / n_1 = 18.0 / 9 = 2.0$、$v_2 = s_2^2 / n_2 = 78.0 / 13 = 6.0$ である。ウェルチの $t$ 統計量は</p>
+<p>$$
+t_W = \frac{54.0 - 48.0}{\sqrt{2.0 + 6.0}} = \frac{6.0}{\sqrt{8.0}} \approx \frac{6.0}{2.8284} \approx 2.121
+$$</p>
+<p>となる。ウェルチ・サタスウェイト近似による自由度は</p>
+<p>$$
+\nu = \frac{(2.0 + 6.0)^2}{\frac{2.0^2}{9 - 1} + \frac{6.0^2}{13 - 1}} = \frac{64}{\frac{4}{8} + \frac{36}{12}} = \frac{64}{0.5 + 3.0} = \frac{64}{3.5} \approx 18.29
+$$</p>
+<p>である。整数に切り捨てた自由度 $18$ の両側 $5\%$ 臨界値は $t_{0.025}(18) = 2.101$ であり、$|t_W| = 2.121 &gt; 2.101$ となる。したがって有意水準 $5\%$ で帰無仮説 $H_0$ を棄却し、2群の母平均には差があると判断する。</p>
+<h3>問題2の解答</h3>
+<p>標本相関係数 $r = 0.75$ と帰無仮説の値 $\rho_0 = 0.50$ のフィッシャーの $z$ 変換はそれぞれ</p>
+<p>$$
+z(0.75) = \frac{1}{2} \ln \frac{1.75}{0.25} = \frac{1}{2} \ln 7 \approx 0.9730
+$$</p>
+<p>$$
+z(0.50) = \frac{1}{2} \ln \frac{1.50}{0.50} = \frac{1}{2} \ln 3 \approx 0.5493
+$$</p>
+<p>となる。$n = 19$ より標準誤差は $1 / \sqrt{19 - 3} = 1 / 4 = 0.25$ である。検定統計量は</p>
+<p>$$
+Z = \frac{0.9730 - 0.5493}{0.25} = \frac{0.4237}{0.25} \approx 1.695
+$$</p>
+<p>であり、$|Z| = 1.695 &lt; 1.96$ のため有意水準 $5\%$ で $H_0: \rho = 0.50$ は棄却できない。</p>
+<p>次に $z(\rho)$ の $95\%$ 信頼区間を求めると</p>
+<p>$$
+0.9730 \pm 1.96 \times 0.25 = 0.9730 \pm 0.4900 = [0.4830,\ 1.4630]
+$$</p>
+<p>である。$\rho = (e^{2z} - 1) / (e^{2z} + 1)$ で逆変換する。下限は $2z = 0.9660$ より $(2.627 - 1) / (2.627 + 1) = 1.627 / 3.627 \approx 0.449$、上限は $2z = 2.9260$ より $(18.65 - 1) / (18.65 + 1) = 17.65 / 19.65 \approx 0.898$ となる。よって $\rho$ の $95\%$ 信頼区間は $[0.449,\ 0.898]$ である。</p>
+<p><a href="10_hypothesis_testing_basics.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="12_general_distribution_tests.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="10_hypothesis_testing_basics.html">← 第10章 検定の基礎と検定法の導出</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="12_general_distribution_tests.html">第12章 一般の分布に関する検定法 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part1.js"></script>
+  <script src="../assets/fig_extra1.js"></script>
+</body>
+</html>

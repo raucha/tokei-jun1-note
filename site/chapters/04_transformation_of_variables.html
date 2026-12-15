@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第4章 変数変換 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html" class="active">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第4章 変数変換</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch04-a">1次元変換とヤコビアン</a> <a href="#fig-ch04-b">非単調変換 Z²→χ²(1)</a> <a href="#fig-ch04">順序統計量の密度</a></div>
+<p>区間 $(0, 1)$ 上の一様乱数 $U \sim U(0, 1)$ を2倍して $Y = 2U$ を作ると、$Y$ は区間 $(0, 2)$ 上の一様分布に従う。このとき $U$ の確率密度は $f_U(u) = 1$ だが、$Y$ の密度にそのまま $u = y/2$ を代入して $f_Y(y) = 1$ とすると、区間 $[0, 2]$ 上の面積が $2$ になってしまい確率の公理に反する。横軸が2倍に引き伸ばされた分だけ密度の高さは $1/2$ 倍に縮み、$f_Y(y) = 1/2$ でなければならない。</p>
+<p>確率変数に何らかの変換を施したとき、新しい確率変数の密度関数を求めるには、元の密度へ逆変換を代入するだけでなく「軸の伸縮率」を必ず掛け合わせる必要がある。1次元の単調変換・非単調変換から、2次元のヤコビアン、和の畳み込み、さらに順序統計量まで、この原理が一貫して貫いている。</p>
+<h2>1次元の単調変換と逆関数法</h2>
+<p>計算機で一様乱数 $U \sim U(0, 1)$ しか作れない状況で、指数分布 $\text{Exp}(\lambda)$ に従う乱数を生成したいとする。変換 $Y = -\frac{1}{\lambda}\ln(1 - U)$（$\lambda &gt; 0$）を施したとき、$Y$ の確率密度関数はどうなるか。</p>
+<p>最も間違いが少なく汎用性の高い手順は、まず<strong>累積分布関数（CDF）経由の方法</strong>で $F_Y(y) = P(Y \le y)$ を書き下し、その後で $y$ で微分することである。$0 &lt; U &lt; 1$ なので $Y &gt; 0$ であり、任意の $y &gt; 0$ に対して不等式を $U$ について解き直す。</p>
+<p>$$
+\begin{aligned}
+F_Y(y) &amp;= P\left(-\frac{1}{\lambda}\ln(1 - U) \le y\right) \\
+&amp;= P\bigl(\ln(1 - U) \ge -\lambda y\bigr) \\
+&amp;= P\bigl(1 - U \ge e^{-\lambda y}\bigr) \\
+&amp;= P\bigl(U \le 1 - e^{-\lambda y}\bigr) = 1 - e^{-\lambda y}
+\end{aligned}
+$$</p>
+<p>両辺を $y$ で微分すれば $f_Y(y) = \lambda e^{-\lambda y}$（$y &gt; 0$）となり、確かに $\text{Exp}(\lambda)$ の密度関数に一致する。これは任意の連続分布のCDF $F$ の逆関数を用いて $Y = F^{-1}(U)$ と乱数を生成する逆関数法の具体例になっている。</p>
+<p>この操作を一般の連続型確率変数 $X$（密度 $f_X$）と、狭義単調で微分可能な関数 $y = g(x)$（逆関数 $x = g^{-1}(y)$）へ一般化しよう。</p>
+<p>$g(x)$ が狭義単調増加のとき、$g(X) \le y$ は $X \le g^{-1}(y)$ と同値なので $F_Y(y) = F_X(g^{-1}(y))$ となる。合成関数の微分則から、</p>
+<p>$$
+f_Y(y) = f_X\bigl(g^{-1}(y)\bigr)\frac{d}{dy}g^{-1}(y)
+$$</p>
+<p>を得る（単調増加なので $\frac{dx}{dy} &gt; 0$）。一方、$g(x)$ が狭義単調減少のときは不等号が反転して $g(X) \le y \iff X \ge g^{-1}(y)$ となるため、$F_Y(y) = 1 - F_X(g^{-1}(y))$ である。微分するとマイナスが付き、</p>
+<p>$$
+f_Y(y) = -f_X\bigl(g^{-1}(y)\bigr)\frac{d}{dy}g^{-1}(y)
+$$</p>
+<p>となる（単調減少なので $\frac{dx}{dy} &lt; 0$ であり、マイナスが付いて正になる）。絶対値を用いて1つの式に表すと、1次元単調変換の公式が得られる。</p>
+<p>$$
+f_Y(y) = f_X\bigl(g^{-1}(y)\bigr)\left|\frac{dx}{dy}\right|
+$$</p>
+<p>たとえば $X \sim N(\mu, \sigma^2)$ に狭義単調増加な変換 $Y = e^X$ を施すと、$Y$ の値域は $y &gt; 0$、逆関数は $x = \ln y$、微分は $\left|\frac{dx}{dy}\right| = \frac{1}{y}$ である。公式に当てはめると、対数正規分布の確率密度関数</p>
+<p>$$
+f_Y(y) = \frac{1}{\sqrt{2\pi}\sigma y}\exp\left(-\frac{(\ln y - \mu)^2}{2\sigma^2}\right) \qquad (y &gt; 0)
+$$</p>
+<p>が直ちに導かれる。変換後の変数 $y$ が取り得る範囲（台）を明記し忘れないことが、変数変換の計算では常に要になる。</p>
+
+<div id="fig-ch04-a"></div>
+<h2>非単調な変換で区間の重なりを処理する</h2>
+<p>変換 $y = g(x)$ が単調でない場合、1つの $y$ に対応する $x$ が複数個現れるため、上の単調変換の公式はそのままでは使えない。代表的な例が、標準正規分布 $Z \sim N(0, 1)$ の2乗 $Y = Z^2$ である。$y &gt; 0$ に対して $z = +\sqrt{y}$ と $z = -\sqrt{y}$ の2点が同じ $y$ へ写る。</p>
+<p>ここでもCDF経由の方法に戻れば迷わず処理できる。$Y \ge 0$ であり、$y &gt; 0$ に対して</p>
+<p>$$
+F_Y(y) = P(Z^2 \le y) = P(-\sqrt{y} \le Z \le \sqrt{y}) = F_Z(\sqrt{y}) - F_Z(-\sqrt{y})
+$$</p>
+<p>となる。両辺を $y$ で微分すると、右辺第2項は合成関数の微分により $-\frac{1}{2\sqrt{y}}$ が出て符号がプラスに転じる。</p>
+<p>$$
+f_Y(y) = f_Z(\sqrt{y})\frac{1}{2\sqrt{y}} - f_Z(-\sqrt{y})\left(-\frac{1}{2\sqrt{y}}\right) = \frac{1}{2\sqrt{y}}\bigl\{f_Z(\sqrt{y}) + f_Z(-\sqrt{y})\bigr\}
+$$</p>
+<p>標準正規密度 $f_Z(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}$ は偶関数なので $f_Z(\sqrt{y}) = f_Z(-\sqrt{y}) = \frac{1}{\sqrt{2\pi}} e^{-y/2}$ であり、</p>
+<p>$$
+f_Y(y) = \frac{1}{\sqrt{2\pi}} y^{-1/2} e^{-y/2} \qquad (y &gt; 0)
+$$</p>
+<p>を得る。ガンマ関数の性質 $\Gamma(1/2) = \sqrt{\pi}$ を使って書き直すと、</p>
+<p>$$
+f_Y(y) = \frac{1}{2^{1/2}\Gamma(1/2)} y^{1/2 - 1} e^{-y/2} \qquad (y &gt; 0)
+$$</p>
+<p>となり、これは<strong>自由度1のカイ二乗分布</strong> $\chi^2(1)$（ガンマ分布 $\text{Gamma}(1/2, 1/2)$ とも同じ）の確率密度関数と一致する。一般に非単調変換では、CDFを $X$ の区間の和として書き下してから微分する手順を徹底すれば、2対1や非対称な定義域でも符号や係数のミスを防げる。</p>
+
+<div id="fig-ch04-b"></div>
+<h2>2次元変数変換とヤコビアン</h2>
+<p>2つの連続型確率変数 $(X, Y)$（同時密度 $f_{X,Y}(x, y)$）から、1対1かつ滑らかな変換 $U = g_1(X, Y)$、$V = g_2(X, Y)$ によって $(U, V)$ を作るとき、1次元の伸縮率 $\left|\frac{dx}{dy}\right|$ に相当するのが面積の拡大率を表す<strong>ヤコビアン</strong>（ヤコビ行列式）である。逆変換 $x = h_1(u, v)$、$y = h_2(u, v)$ を用いて</p>
+<p>$$
+J = \frac{\partial(x, y)}{\partial(u, v)} = \det \begin{pmatrix} \dfrac{\partial x}{\partial u} &amp; \dfrac{\partial x}{\partial v} \\[8pt] \dfrac{\partial y}{\partial u} &amp; \dfrac{\partial y}{\partial v} \end{pmatrix} = \frac{\partial x}{\partial u}\frac{\partial y}{\partial v} - \frac{\partial x}{\partial v}\frac{\partial y}{\partial u}
+$$</p>
+<p>と定義すると、$(U, V)$ の同時確率密度関数は</p>
+<p>$$
+f_{U,V}(u, v) = f_{X,Y}\bigl(h_1(u, v), h_2(u, v)\bigr)\,|J|
+$$</p>
+<p>で与えられる。逆変換の偏微分より元の変換 $(u, v)$ の偏微分のほうが計算しやすい場合は、逆行列の行列式の性質 $J = \left\{\det\frac{\partial(u, v)}{\partial(x, y)}\right\}^{-1}$ を使うと手間が減る。</p>
+<p>統計学で繰り返し登場する2つの変換を実際に手計算してみよう。</p>
+<p>第1の例は、独立なガンマ分布の和と比である。$X \sim \text{Gamma}(\alpha, \lambda)$ と $Y \sim \text{Gamma}(\beta, \lambda)$ が互いに独立だとする（$\alpha = \beta = 1$ の特別な場合が独立な指数分布 $\text{Exp}(\lambda)$ である）。同時密度関数は $x &gt; 0, y &gt; 0$ で</p>
+<p>$$
+f_{X,Y}(x, y) = \frac{\lambda^{\alpha}}{\Gamma(\alpha)} x^{\alpha - 1} e^{-\lambda x} \cdot \frac{\lambda^{\beta}}{\Gamma(\beta)} y^{\beta - 1} e^{-\lambda y} = \frac{\lambda^{\alpha + \beta}}{\Gamma(\alpha)\Gamma(\beta)} x^{\alpha - 1} y^{\beta - 1} e^{-\lambda(x + y)}
+$$</p>
+<p>となる。ここで和と割合 $U = X + Y$、$V = \frac{X}{X + Y}$ へ変換する。$x, y &gt; 0$ より新しい変数の領域は $u &gt; 0$、$0 &lt; v &lt; 1$ であり、逆変換は $x = uv$、$y = u(1 - v)$ である。ヤコビアンを計算すると、</p>
+<p>$$
+J = \det \begin{pmatrix} v &amp; u \\ 1 - v &amp; -u \end{pmatrix} = -uv - u(1 - v) = -u
+$$</p>
+<p>なので $|J| = u$ となる。同時密度に代入して $u$ の部分と $v$ の部分をまとめ、分子・分母に $\Gamma(\alpha + \beta)$ を補うと、</p>
+<p>$$
+\begin{aligned}
+f_{U,V}(u, v) &amp;= \frac{\lambda^{\alpha + \beta}}{\Gamma(\alpha)\Gamma(\beta)} (uv)^{\alpha - 1} \{u(1 - v)\}^{\beta - 1} e^{-\lambda u} \cdot u \\
+&amp;= \left[\frac{\lambda^{\alpha + \beta}}{\Gamma(\alpha + \beta)} u^{\alpha + \beta - 1} e^{-\lambda u}\right] \cdot \left[\frac{\Gamma(\alpha + \beta)}{\Gamma(\alpha)\Gamma(\beta)} v^{\alpha - 1} (1 - v)^{\beta - 1}\right]
+\end{aligned}
+$$</p>
+<p>と2つの関数の積へきれいに分離する（$u &gt; 0, 0 &lt; v &lt; 1$ の長方形領域上）。ここから3つの事実が同時に導かれる。すなわち、和 $U = X + Y$ は $\text{Gamma}(\alpha + \beta, \lambda)$ に従い、比 $V = \frac{X}{X + Y}$ は<strong>ベータ分布</strong> $\text{Beta}(\alpha, \beta)$ に従い、しかも $U$ と $V$ は互いに独立である。特に独立な指数分布 $\text{Exp}(\lambda)$（$\alpha = \beta = 1$）では、$X + Y \sim \text{Gamma}(2, \lambda)$ かつ $\frac{X}{X + Y} \sim \text{Beta}(1, 1) = U(0, 1)$ となる。</p>
+<p>第2の例は、標準正規乱数を一様乱数から生成する<strong>Box-Muller変換</strong>の原理である。互いに独立な $X, Y \sim N(0, 1)$ の同時密度は</p>
+<p>$$
+f_{X,Y}(x, y) = \frac{1}{2\pi} \exp\left(-\frac{x^2 + y^2}{2}\right)
+$$</p>
+<p>である。これを極座標 $X = R\cos\Theta$、$Y = R\sin\Theta$（$r &gt; 0, 0 \le \theta &lt; 2\pi$）へ写す。ヤコビアンは</p>
+<p>$$
+J = \det \begin{pmatrix} \cos\theta &amp; -r\sin\theta \\ \sin\theta &amp; r\cos\theta \end{pmatrix} = r(\cos^2\theta + \sin^2\theta) = r
+$$</p>
+<p>となるため、$(R, \Theta)$ の同時密度は</p>
+<p>$$
+f_{R,\Theta}(r, \theta) = \frac{1}{2\pi} \cdot r e^{-r^2/2} \qquad (r &gt; 0,\; 0 \le \theta &lt; 2\pi)
+$$</p>
+<p>と積に分解される。よって $\Theta \sim U(0, 2\pi)$ であり、$R$ と $\Theta$ は独立である。さらに $W = R^2$（$r = \sqrt{w}$、$\frac{dr}{dw} = \frac{1}{2\sqrt{w}}$）へ1次元単調変換すると、</p>
+<p>$$
+f_W(w) = \sqrt{w}\, e^{-w/2} \cdot \frac{1}{2\sqrt{w}} = \frac{1}{2} e^{-w/2} \qquad (w &gt; 0)
+$$</p>
+<p>すなわち $R^2 \sim \text{Exp}(1/2)$（これは $\chi^2(2)$ とも一致する）がわかる。この関係を逆向きに辿ろう。互いに独立な一様乱数 $U_1, U_2 \sim U(0, 1)$ を用意すると、$1 - U_1$ も $U(0, 1)$ に従うから第1節の逆関数法により $W = -2\ln U_1 \sim \text{Exp}(1/2)$、また $\Theta = 2\pi U_2 \sim U(0, 2\pi)$ となる。したがって $R = \sqrt{W} = \sqrt{-2\ln U_1}$ とおいて</p>
+<p>$$
+X = \sqrt{-2\ln U_1}\cos(2\pi U_2), \qquad Y = \sqrt{-2\ln U_1}\sin(2\pi U_2)
+$$</p>
+<p>と計算すれば、互いに独立な2個の標準正規乱数が得られる。正規分布のCDFには初等的な逆関数が存在しないが、2次元へ広げて極座標変換を挟むことで初等関数だけの変換が実現する。</p>
+<h2>和の分布を直接求める畳み込み公式</h2>
+<p>互いに独立な連続型確率変数 $X, Y$ の和 $U = X + Y$ の確率密度関数を求めるには、補助変数として $V = X$ を添えて2次元変換を行う。逆変換は $x = v$、$y = u - v$ であり、ヤコビアンは</p>
+<p>$$
+J = \det \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; -1 \end{pmatrix} = -1
+$$</p>
+<p>で $|J| = 1$ となる。よって $(U, V)$ の同時密度は $f_{U,V}(u, v) = f_X(v) f_Y(u - v)$ であり、補助変数 $v$ について周辺化すると<strong>畳み込み公式</strong>を得る。</p>
+<p>$$
+f_{X + Y}(u) = \int_{-\infty}^{\infty} f_X(v) f_Y(u - v)\,dv
+$$</p>
+<p>積率母関数で和の分布を同定できる場合はそちらが速いが、一様分布の和のように既知の標準分布に落ちない場面では畳み込み公式が直接効く。互いに独立な $X, Y \sim U(0, 1)$ の和 $U = X + Y$ を計算してみよう。</p>
+<p>被積分関数 $f_X(v) f_Y(u - v)$ が $1$（非ゼロ）となるのは、$0 \le v \le 1$ かつ $0 \le u - v \le 1$ が同時に成り立つときである。後ろの不等式を $v$ について解くと $u - 1 \le v \le u$ となるから、積分範囲は $[0, 1] \cap [u - 1, u]$ である。$u$ の値によって重なり方が2通りに分かれる。</p>
+<ul>
+<li>$0 \le u \le 1$ のとき: $u - 1 \le 0$ かつ $u \le 1$ なので、積分範囲は $0 \le v \le u$ となり、
+$$f_{X + Y}(u) = \int_0^u 1\,dv = u$$</li>
+<li>$1 &lt; u \le 2$ のとき: $0 &lt; u - 1$ かつ $1 &lt; u$ なので、積分範囲は $u - 1 \le v \le 1$ となり、
+$$f_{X + Y}(u) = \int_{u - 1}^1 1\,dv = 1 - (u - 1) = 2 - u$$</li>
+</ul>
+<p>それ以外の $u$ では重なりが空なので $0$ である。グラフを描くと底辺 $[0, 2]$、頂点 $(1, 1)$ の二等辺三角形（三角分布）になり、面積は $\frac{1}{2} \times 2 \times 1 = 1$ と整合する。</p>
+<h2>順序統計量の分布と信頼性への応用</h2>
+<p>同じ規格の部品を $n$ 個組み込んだシステムを考える。各部品の寿命 $X_1, X_2, \dots, X_n$ が互いに独立に同一の連続分布（密度 $f$、累積分布関数 $F$）に従うとき、これらを小さい順に並べ替えた確率変数</p>
+<p>$$
+X_{(1)} \le X_{(2)} \le \dots \le X_{(n)}
+$$</p>
+<p>を<strong>順序統計量</strong>と呼ぶ。1個でも故障すると全体が止まる直列システムの寿命は最小値 $X_{(1)}$、全部品が故障するまで動き続ける並列システムの寿命は最大値 $X_{(n)}$ に一致する。</p>
+<p>最大値 $X_{(n)}$ の分布は「すべての $X_i$ が $x$ 以下である」という事象の独立性から直ちに求まる。</p>
+<p>$$
+F_{(n)}(x) = P(X_{(n)} \le x) = P(X_1 \le x, \dots, X_n \le x) = \{F(x)\}^n
+$$</p>
+<p>両辺を $x$ で微分すれば、最大値の密度関数を得る。</p>
+<p>$$
+f_{(n)}(x) = n \{F(x)\}^{n - 1} f(x)
+$$</p>
+<p>最小値 $X_{(1)}$ は余事象「すべてが $x$ より大きい」から辿るのが早い。</p>
+<p>$$
+1 - F_{(1)}(x) = P(X_{(1)} &gt; x) = P(X_1 &gt; x, \dots, X_n &gt; x) = \{1 - F(x)\}^n
+$$</p>
+<p>よって $F_{(1)}(x) = 1 - \{1 - F(x)\}^n$ であり、微分すると最小値の密度関数</p>
+<p>$$
+f_{(1)}(x) = n \{1 - F(x)\}^{n - 1} f(x)
+$$</p>
+<p>が得られる。</p>
+<p>一般に小さい方から $k$ 番目の順序統計量 $X_{(k)}$（$1 \le k \le n$）が微小幅 $[x, x + dx]$ に入るのは、$n$ 個の変数のうち $k - 1$ 個が $x$ 以下、$1$ 個が $[x, x + dx]$ 内、残り $n - k$ 個が $x$ より大きい場合である。どの変数がどの役割を担うかの組み合わせ数は多項係数 $\frac{n!}{(k - 1)! 1! (n - k)!}$ 通りあるので、$X_{(k)}$ の確率密度関数は</p>
+<p>$$
+f_{(k)}(x) = \frac{n!}{(k - 1)!(n - k)!} \{F(x)\}^{k - 1} \{1 - F(x)\}^{n - k} f(x)
+$$</p>
+<p>となる（厳密には $F_{(k)}(x) = \sum_{j=k}^n \binom{n}{j} \{F(x)\}^j \{1 - F(x)\}^{n-j}$ を $x$ で微分すると隣接項が打ち消し合って同じ式が得られる）。$k = 1$ と $k = n$ を入れれば上の2式に戻る。</p>
+<p>2つの代表的な分布で具体的に計算する。</p>
+<p>まず $X_1, \dots, X_n \stackrel{\text{i.i.d.}}{\sim} U(0, 1)$ のとき、$0 \le x \le 1$ で $F(x) = x$、$f(x) = 1$ だから、</p>
+<p>$$
+f_{(k)}(x) = \frac{n!}{(k - 1)!(n - k)!} x^{k - 1} (1 - x)^{n - k} = \frac{\Gamma(n + 1)}{\Gamma(k)\Gamma(n - k + 1)} x^{k - 1} (1 - x)^{(n - k + 1) - 1}
+$$</p>
+<p>となり、$X_{(k)} \sim \text{Beta}(k, n - k + 1)$ である。期待値をベータ積分で計算すると、</p>
+<p>$$
+E[X_{(k)}] = \frac{n!}{(k - 1)!(n - k)!} \int_0^1 x^k (1 - x)^{n - k}\,dx = \frac{n!}{(k - 1)!(n - k)!} \cdot \frac{k!(n - k)!}{(n + 1)!} = \frac{k}{n + 1}
+$$</p>
+<p>と簡潔な値になる。$n = 3$ なら平均して区間 $[0, 1]$ を4等分する点 $1/4, 2/4, 3/4$ に並ぶ。</p>
+<p>次に $X_1, \dots, X_n \stackrel{\text{i.i.d.}}{\sim} \text{Exp}(\lambda)$ のとき、$1 - F(x) = e^{-\lambda x}$（$x \ge 0$）なので、最小値の生存確率は</p>
+<p>$$
+1 - F_{(1)}(x) = (e^{-\lambda x})^n = e^{-n\lambda x}
+$$</p>
+<p>となる。すなわち $X_{(1)} \sim \text{Exp}(n\lambda)$ であり、$n$ 個の部品を直列につなぐと故障率は $n$ 倍に増え、平均寿命は $\frac{1}{n\lambda}$ へ縮む。また $n = 3, \lambda = 1$ のときの中央値 $X_{(2)}$ の密度は、</p>
+<p>$$
+f_{(2)}(x) = \frac{3!}{1!1!} (1 - e^{-x}) e^{-x} \cdot e^{-x} = 6(e^{-2x} - e^{-3x}) \qquad (x \ge 0)
+$$</p>
+<p>となり、期待値は $\int_0^{\infty} x e^{-ax}\,dx = 1/a^2$ を用いて</p>
+<p>$$
+E[X_{(2)}] = 6 \left(\frac{1}{2^2} - \frac{1}{3^2}\right) = 6 \left(\frac{1}{4} - \frac{1}{9}\right) = 6 \cdot \frac{5}{36} = \frac{5}{6}
+$$</p>
+<p>と求まる。なお最初の1個が壊れるまでの期待時間 $1/3$ と、残り2個から次の1個が壊れるまでの期待時間 $1/2$ の和 $1/3 + 1/2 = 5/6$ とも一致している。</p>
+
+<div id="fig-ch04"></div>
+<h2>確認問題</h2>
+<h3>問題1</h3>
+<p>確率変数 $X$ が区間 $[-1, 2]$ 上の一様分布 $U(-1, 2)$ に従うとき、$Y = X^2$ の確率密度関数 $f_Y(y)$ を求めよ。また得られた $f_Y(y)$ から $E[Y]$ を計算し、$E[X^2]$ の直接計算と一致することを確かめよ。</p>
+<h3>問題2</h3>
+<p>確率変数 $X, Y$ が互いに独立に標準指数分布 $\text{Exp}(1)$ に従うとする。変数変換 $U = X + Y$、$W = X / Y$ を行うとき、
+(1) $(U, W)$ の同時確率密度関数 $f_{U,W}(u, w)$ を求めよ。
+(2) $W$ の周辺確率密度関数 $f_W(w)$ を求め、さらに $U$ と $W$ が独立であることを示せ。</p>
+<h3>問題3</h3>
+<p>$X_1, X_2, X_3, X_4$ が互いに独立に区間 $[0, \theta]$（$\theta &gt; 0$）上の一様分布 $U(0, \theta)$ に従うとする。
+(1) 最大値 $X_{(4)}$ の確率密度関数、期待値、分散を求めよ。
+(2) 最小値 $X_{(1)}$ が $\theta / 5$ より大きくなる確率 $P(X_{(1)} &gt; \theta / 5)$ を求めよ。</p>
+<details class="answer-box"><summary>解答と解説を表示する</summary><div class="answer-body">
+<h3>問題1の解答</h3>
+<p>$X$ の密度は $-1 \le x \le 2$ で $f_X(x) = 1/3$（範囲外で $0$）であり、$Y = X^2$ の取り得る範囲は $0 \le y \le 4$ である。$X$ の定義域が原点について非対称なため、$y$ が $1$ 以下か $1$ より大きいかで場合分けが生じる。</p>
+<ul>
+<li>$0 \le y \le 1$ のとき: $X^2 \le y \iff -\sqrt{y} \le X \le \sqrt{y}$ はすべて $[-1, 2]$ に収まるから、
+$$F_Y(y) = P(-\sqrt{y} \le X \le \sqrt{y}) = \frac{\sqrt{y} - (-\sqrt{y})}{3} = \frac{2\sqrt{y}}{3}$$
+微分して $f_Y(y) = \frac{1}{3\sqrt{y}}$ を得る。</li>
+<li>$1 &lt; y \le 4$ のとき: $-\sqrt{y} &lt; -1$ となるため、$X$ の範囲との共通部分は $-1 \le X \le \sqrt{y}$ に限られる。よって
+$$F_Y(y) = P(-1 \le X \le \sqrt{y}) = \frac{\sqrt{y} - (-1)}{3} = \frac{\sqrt{y} + 1}{3}$$
+微分して $f_Y(y) = \frac{1}{6\sqrt{y}}$ を得る。</li>
+</ul>
+<p>以上より、$f_Y(y)$ は $0 &lt; y \le 1$ で $\frac{1}{3\sqrt{y}}$、$1 &lt; y \le 4$ で $\frac{1}{6\sqrt{y}}$、それ以外で $0$ である。</p>
+<p>$f_Y(y)$ から $E[Y]$ を計算すると、</p>
+<p>$$
+E[Y] = \int_0^1 y \cdot \frac{1}{3\sqrt{y}}\,dy + \int_1^4 y \cdot \frac{1}{6\sqrt{y}}\,dy = \frac{1}{3}\left[\frac{2}{3}y^{3/2}\right]_0^1 + \frac{1}{6}\left[\frac{2}{3}y^{3/2}\right]_1^4 = \frac{2}{9} + \frac{1}{9}(8 - 1) = \frac{9}{9} = 1
+$$</p>
+<p>となる。一方、$X$ から直接 $E[X^2]$ を計算しても $\int_{-1}^2 \frac{x^2}{3}\,dx = \left[\frac{x^3}{9}\right]_{-1}^2 = \frac{8 - (-1)}{9} = 1$ となり一致する。</p>
+<h3>問題2の解答</h3>
+<p>(1) $X, Y$ の同時密度は $x &gt; 0, y &gt; 0$ で $f_{X,Y}(x, y) = e^{-(x + y)}$ である。$u = x + y, w = x / y$ を $(x, y)$ について解くと、$x = wy$ を代入して $(1 + w)y = u$ より、</p>
+<p>$$
+x = \frac{uw}{1 + w}, \qquad y = \frac{u}{1 + w} \qquad (u &gt; 0,\; w &gt; 0)
+$$</p>
+<p>となる。ヤコビアンを計算する。</p>
+<p>$$
+\frac{\partial x}{\partial u} = \frac{w}{1 + w}, \quad \frac{\partial x}{\partial w} = \frac{u(1 + w) - uw}{(1 + w)^2} = \frac{u}{(1 + w)^2}, \quad \frac{\partial y}{\partial u} = \frac{1}{1 + w}, \quad \frac{\partial y}{\partial w} = -\frac{u}{(1 + w)^2}
+$$</p>
+<p>$$
+J = \frac{w}{1 + w}\left(-\frac{u}{(1 + w)^2}\right) - \frac{u}{(1 + w)^2}\cdot\frac{1}{1 + w} = -\frac{u(w + 1)}{(1 + w)^3} = -\frac{u}{(1 + w)^2}
+$$</p>
+<p>したがって $|J| = \frac{u}{(1 + w)^2}$ であり、$x + y = u$ を代入すると、</p>
+<p>$$
+f_{U,W}(u, w) = e^{-u} \cdot \frac{u}{(1 + w)^2} = \left(u e^{-u}\right) \cdot \frac{1}{(1 + w)^2} \qquad (u &gt; 0,\; w &gt; 0)
+$$</p>
+<p>を得る。</p>
+<p>(2) $u$ について積分して周辺密度を求める。$\int_0^{\infty} u e^{-u}\,du = \Gamma(2) = 1$ だから、</p>
+<p>$$
+f_W(w) = \int_0^{\infty} u e^{-u}\,du \cdot \frac{1}{(1 + w)^2} = \frac{1}{(1 + w)^2} \qquad (w &gt; 0)
+$$</p>
+<p>である（$\int_0^{\infty} \frac{1}{(1 + w)^2}\,dw = \left[-\frac{1}{1 + w}\right]_0^{\infty} = 1$）。また $U$ の周辺密度は $f_U(u) = u e^{-u}$（$u &gt; 0$）となり、すべての $u &gt; 0, w &gt; 0$ で $f_{U,W}(u, w) = f_U(u) f_W(w)$ が成り立つため、$U$ と $W$ は互いに独立である。</p>
+<h3>問題3の解答</h3>
+<p>(1) $0 \le x \le \theta$ で $F(x) = x / \theta$、$f(x) = 1 / \theta$ である。最大値 $X_{(4)}$ の密度関数は</p>
+<p>$$
+f_{(4)}(x) = 4 \left(\frac{x}{\theta}\right)^3 \cdot \frac{1}{\theta} = \frac{4x^3}{\theta^4} \qquad (0 \le x \le \theta)
+$$</p>
+<p>となる。期待値と2次モーメントを順に積分すると、</p>
+<p>$$
+E[X_{(4)}] = \int_0^{\theta} x \cdot \frac{4x^3}{\theta^4}\,dx = \frac{4}{\theta^4}\left[\frac{x^5}{5}\right]_0^{\theta} = \frac{4}{5}\theta
+$$</p>
+<p>$$
+E[X_{(4)}^2] = \int_0^{\theta} x^2 \cdot \frac{4x^3}{\theta^4}\,dx = \frac{4}{\theta^4}\left[\frac{x^6}{6}\right]_0^{\theta} = \frac{2}{3}\theta^2
+$$</p>
+<p>となる。よって分散は</p>
+<p>$$
+V[X_{(4)}] = \frac{2}{3}\theta^2 - \left(\frac{4}{5}\theta\right)^2 = \left(\frac{2}{3} - \frac{16}{25}\right)\theta^2 = \frac{50 - 48}{75}\theta^2 = \frac{2}{75}\theta^2
+$$</p>
+<p>を得る。</p>
+<p>(2) 最小値が $\theta / 5$ より大きいことは4個すべてが $\theta / 5$ より大きいことと同値だから、</p>
+<p>$$
+P\left(X_{(1)} &gt; \frac{\theta}{5}\right) = \left\{1 - F\left(\frac{\theta}{5}\right)\right\}^4 = \left(1 - \frac{1}{5}\right)^4 = \left(\frac{4}{5}\right)^4 = \frac{256}{625} = 0.4096
+$$</p>
+<p>と求まる。</p>
+<p><a href="03_distribution_characteristics.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="05_discrete_distributions.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="03_distribution_characteristics.html">← 第3章 分布の特性値</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="05_discrete_distributions.html">第5章 離散型分布 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part1.js"></script>
+  <script src="../assets/fig_extra1.js"></script>
+</body>
+</html>

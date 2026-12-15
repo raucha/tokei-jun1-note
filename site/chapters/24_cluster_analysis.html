@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第24章 クラスター分析 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html" class="active">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第24章 クラスター分析</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch24-a">最短距離法 vs ウォード法</a> <a href="#fig-ch24">k-means法の反復ステップ</a> <a href="#fig-ch24-b">エルボー法とシルエット係数</a></div>
+<p>前章の判別分析では、すべての過去データに「陽性」「陰性」といった正解ラベルが付けられており、そのラベルを手がかりに未知の個体を分類する境界を求めた。機械学習の言葉で言えば教師あり学習にあたる。ところが実際のデータ分析では、あらかじめ明確なグループ分けが存在しない場面も頻繁にある。ECサイトの購買履歴から顧客をいくつかの層に分けたい、あるいは全国の自治体を産業構造の似たまとまりへ整理したいといった課題では、正解ラベルはどこにも与えられていない。</p>
+<p>ラベルを持たないデータから個体同士の似通い方だけを手がかりに、自然なグループ（クラスタ）を見つけ出す教師なし学習の手法が <strong>クラスター分析</strong>（cluster analysis）である。判別分析では誤判別率やF1値によって答え合わせができるが、クラスター分析には絶対的な正解が存在しないため、「何を近いとみなすか」と「どうやって塊を作るか」の選択が結果を大きく左右する。</p>
+<h2>個体間の似ていさを測る距離と類似度</h2>
+<p>3人の顧客 $u, v, w$ が3種類の商品（コーヒー、紅茶、菓子）を今月それぞれ何個購入したかが、次のように記録されているとする。</p>
+<p>$$u = (2, 4, 0), \qquad v = (1, 2, 0), \qquad w = (2, 4, 2)$$</p>
+<p>顧客 $u$ に最も似ているのは $v$ か、それとも $w$ か。購入個数の差をそのまま空間上の距離で測れば、2点 $x = (x_1, \dots, x_p)^T$ と $y = (y_1, \dots, y_p)^T$ の <strong>ユークリッド距離</strong></p>
+<p>$$d_E(x, y) = \sqrt{\sum_{j=1}^{p} (x_j - y_j)^2}$$</p>
+<p>は $d_E(u, v) = \sqrt{(2-1)^2 + (4-2)^2 + 0^2} = \sqrt{5} \approx 2.24$ に対し、$d_E(u, w) = \sqrt{0^2 + 0^2 + (0-2)^2} = 2$ となる。ユークリッド距離では $u$ に近いのは $w$ である。</p>
+<p>ところが「コーヒーと紅茶を $1:2$ の比率で買い、菓子は買わない」という購買の方向性に着目すると、$u$ と $v$ は購入量がちょうど2倍違うだけで嗜好の割合は完全に一致している。ベクトルのなす角の余弦で測る <strong>コサイン類似度</strong></p>
+<p>$$\cos\theta(x, y) = \frac{x^T y}{\|x\| \, \|y\|} = \frac{\sum_{j=1}^{p} x_j y_j}{\sqrt{\sum_{j=1}^{p} x_j^2}\sqrt{\sum_{j=1}^{p} y_j^2}}$$</p>
+<p>を計算すると、$\cos\theta(u, v) = \frac{2 \cdot 1 + 4 \cdot 2}{\sqrt{20}\sqrt{5}} = \frac{10}{10} = 1$、$\cos\theta(u, w) = \frac{2 \cdot 2 + 4 \cdot 4}{\sqrt{20}\sqrt{24}} = \frac{20}{\sqrt{480}} \approx 0.913$ となり、今度は $v$ が $u$ に最も近いと判定される。文書の単語頻度ベクトルのように長さの違いを無視して構成比を比べたいときはコサイン類似度（あるいは非類似度 $1 - \cos\theta$）が威力を発揮する。</p>
+<p>データの尺度や性質に応じて、ほかにも複数の距離・類似度が使い分けられる。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">指標</th>
+<th style="text-align:left">定義式</th>
+<th style="text-align:left">特徴と主な用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">ユークリッド距離</td>
+<td style="text-align:left">$\sqrt{\sum_{j=1}^p (x_j - y_j)^2}$</td>
+<td style="text-align:left">直線距離。変数の単位やスケールの違いに強く影響される</td>
+</tr>
+<tr>
+<td style="text-align:left">標準化ユークリッド距離</td>
+<td style="text-align:left">$\sqrt{\sum_{j=1}^p \frac{(x_j - y_j)^2}{s_j^2}}$</td>
+<td style="text-align:left">各変数の標準偏差 $s_j$ で割ってから測る。単位の異なる変数に対応</td>
+</tr>
+<tr>
+<td style="text-align:left">マンハッタン距離（$L_1$ 距離）</td>
+<td style="text-align:left">$\sum_{j=1}^p |x_j - y_j|$</td>
+<td style="text-align:left">格子状の道に沿った距離。二乗しないため外れ値の影響を抑えやすい</td>
+</tr>
+<tr>
+<td style="text-align:left">マハラノビス距離</td>
+<td style="text-align:left">$\sqrt{(x - y)^T S^{-1} (x - y)}$</td>
+<td style="text-align:left">変数間の相関と分散の違いを共分散行列 $S$ で同時に補正する</td>
+</tr>
+<tr>
+<td style="text-align:left">コサイン類似度</td>
+<td style="text-align:left">$\frac{x^T y}{\|x\|\|y\|}$</td>
+<td style="text-align:left">ベクトルの向きのみを比較（$-1 \sim 1$）。テキストや購買比率に有効</td>
+</tr>
+<tr>
+<td style="text-align:left">ジャカード係数</td>
+<td style="text-align:left">$\frac{|A \cap B|}{|A \cup B|} = \frac{a}{a + b + c}$</td>
+<td style="text-align:left">集合や2値データの一致度（$0 \sim 1$）。共通の0（非購買）を無視する</td>
+</tr>
+</tbody>
+</table></div>
+<p>表の最後にある <strong>ジャカード係数</strong>（Jaccard coefficient）は、各項目について「あり（1）・なし（0）」の2値データを比べるときによく使われる。たとえば5商品の購買有無が顧客1で $(1, 1, 0, 1, 0)$、顧客2で $(1, 0, 1, 1, 0)$ だったとする。両方とも1の項目数 $a = 2$、顧客1のみ1が $b = 1$、顧客2のみ1が $c = 1$、両方とも0が $d = 1$ である。両方が買わなかった商品（$d$）は商品数が何万点もあるECサイトでは膨大な数になり、共通の0を含めると誰と誰を比べても「そっくり」になってしまう。ジャカード係数は $d$ を分母から除外し、$\frac{a}{a + b + c} = \frac{2}{2 + 1 + 1} = 0.5$ と計算する。なお、$1 - \text{ジャカード係数}$ をジャカード距離と呼ぶ。</p>
+<h2>階層的クラスター分析とデンドログラム</h2>
+<p>個体間の距離行列が定まったら、実際にクラスタを作っていく。手順は大きく <strong>階層的クラスター分析</strong> と <strong>非階層的クラスター分析</strong> の2系統に分かれる。</p>
+<p>凝集型の階層的クラスター分析は、まず $n$ 個の個体をそれぞれ要素数 $1$ の独立したクラスタとみなす。そこから次の操作を、全個体が1つの大きなクラスタにまとまるまで $n - 1$ 回繰り返す。</p>
+<ol>
+<li>現存するすべてのクラスタ対の中から、最も距離が小さい2つのクラスタ $C_1, C_2$ を探して1つに併合し、新しいクラスタ $C_{12} = C_1 \cup C_2$ を作る。</li>
+<li>新しいクラスタ $C_{12}$ と残りの各クラスタ $C_3$ との距離を更新する。</li>
+</ol>
+<p>この併合の履歴を樹形図として描いたものが <strong>デンドログラム</strong>（dendrogram）である。葉に個々の個体が並び、クラスタ同士が併合されたときの距離を枝の高さ（縦軸、あるいは横軸）で表す。デンドログラムの最大の利点は、クラスタ数 $K$ を事前に決めずに全過程を一覧でき、後から任意の高さで水平に切断すれば望む個数のクラスタを取り出せる点にある。縦方向に長く枝が伸びてから次の併合が起きている高さは、異なる塊同士の距離が大きく離れていることを意味するため、自然な切断位置の目安になる。</p>
+<p>凝集型の階層的クラスター分析では、ステップ2の「クラスタとクラスタの距離をどう定義するか」によって5つの代表的な手法に分かれる。個体間の距離を $d(x, y)$、クラスタ $C_1, C_2$ の要素数を $n_1, n_2$、重心を $\bar{x}_1, \bar{x}_2$ とする。</p>
+<ol>
+<li><strong>最短距離法</strong>（単連結法、single linkage）：2つのクラスタから1点ずつ選んだときの最小距離。
+$$d(C_1, C_2) = \min_{x \in C_1, \, y \in C_2} d(x, y)$$
+$C_1$ と $C_2$ を併合した $C_{12}$ と他のクラスタ $C_3$ の距離は $d(C_{12}, C_3) = \min\{d(C_1, C_3), d(C_2, C_3)\}$ で更新される。</li>
+<li><strong>最長距離法</strong>（完全連結法、complete linkage）：2つのクラスタ間の最大距離。
+$$d(C_1, C_2) = \max_{x \in C_1, \, y \in C_2} d(x, y)$$
+更新式は $d(C_{12}, C_3) = \max\{d(C_1, C_3), d(C_2, C_3)\}$ となる。</li>
+<li><strong>群平均法</strong>（average linkage）：2つのクラスタに属する全ペア $n_1 n_2$ 通りの距離の算術平均。
+$$d(C_1, C_2) = \frac{1}{n_1 n_2} \sum_{x \in C_1} \sum_{y \in C_2} d(x, y)$$
+更新式は要素数による加重平均 $d(C_{12}, C_3) = \frac{n_1 d(C_1, C_3) + n_2 d(C_2, C_3)}{n_1 + n_2}$ である。</li>
+<li><strong>重心法</strong>（centroid method）：各クラスタの重心（平均ベクトル）同士のユークリッド距離（または平方距離）。
+$$d(C_1, C_2) = \|\bar{x}_1 - \bar{x}_2\|$$
+重心法では併合によって重心が移動し、後から併合したクラスタ間の距離が前のステップより小さくなる「逆転現象」が起きることがある。</li>
+<li><strong>ウォード法</strong>（Ward's method）：クラスタ内の誤差平方和（ESS）の増加量が最小になるペアを併合する。クラスタ $C$ の誤差平方和を $E(C) = \sum_{x \in C} \|x - \bar{x}_C\|^2$ と定義するとき、$C_1$ と $C_2$ を併合したことによる誤差平方和の増分 $\Delta E(C_1, C_2) = E(C_1 \cup C_2) - E(C_1) - E(C_2)$ をクラスタ間距離とする。</li>
+</ol>
+<p>この増分 $\Delta E(C_1, C_2)$ は重心間の平方距離を使ってきれいに書き下せる。併合後の重心は $\bar{x}_{12} = \frac{n_1 \bar{x}_1 + n_2 \bar{x}_2}{n_1 + n_2}$ なので、$C_1$ 内の各点について $x - \bar{x}_{12} = (x - \bar{x}_1) + (\bar{x}_1 - \bar{x}_{12})$ と分解し、二乗和をとると交差項 $\sum_{x \in C_1}(x - \bar{x}_1)^T(\bar{x}_1 - \bar{x}_{12}) = 0$ が消える。$C_2$ 側も同様にして</p>
+<p>$$E(C_1 \cup C_2) = E(C_1) + E(C_2) + n_1 \|\bar{x}_1 - \bar{x}_{12}\|^2 + n_2 \|\bar{x}_2 - \bar{x}_{12}\|^2$$</p>
+<p>を得る。$\bar{x}_1 - \bar{x}_{12} = \frac{n_2}{n_1 + n_2}(\bar{x}_1 - \bar{x}_2)$、$\bar{x}_2 - \bar{x}_{12} = -\frac{n_1}{n_1 + n_2}(\bar{x}_1 - \bar{x}_2)$ を代入すると、</p>
+<p>$$\Delta E(C_1, C_2) = \left\{ n_1 \left(\frac{n_2}{n_1 + n_2}\right)^2 + n_2 \left(\frac{n_1}{n_1 + n_2}\right)^2 \right\} \|\bar{x}_1 - \bar{x}_2\|^2 = \frac{n_1 n_2}{n_1 + n_2} \|\bar{x}_1 - \bar{x}_2\|^2$$</p>
+<p>が導かれる（ソフトウェアによっては係数 $2$ を付けた $2\Delta E$ を距離と定義する場合もあるが、大小関係は変わらない）。さらに $C_1$ と $C_2$ を併合した $C_{12}$ と $C_3$ の間の増分は、ランス・ウィリアムズの更新式</p>
+<p>$$\Delta E(C_{12}, C_3) = \frac{(n_1 + n_3)\Delta E(C_1, C_3) + (n_2 + n_3)\Delta E(C_2, C_3) - n_3 \Delta E(C_1, C_2)}{n_1 + n_2 + n_3}$$</p>
+<p>によって元の距離表だけから逐次更新できる。</p>
+<h2>4つの点で見る鎖効果とウォード法の平方和増分</h2>
+<p>手法の違いがどれほど併合順を変えるのか、数直線上に並ぶ4つの個体 $A = 0$、$B = 4$、$C = 9$、$D = 15$ を使って手で追ってみよう。個体間の距離表は次の通りである。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:center">$A(0)$</th>
+<th style="text-align:center">$B(4)$</th>
+<th style="text-align:center">$C(9)$</th>
+<th style="text-align:center">$D(15)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">$A(0)$</td>
+<td style="text-align:center">$0$</td>
+<td style="text-align:center">$4$</td>
+<td style="text-align:center">$9$</td>
+<td style="text-align:center">$15$</td>
+</tr>
+<tr>
+<td style="text-align:left">$B(4)$</td>
+<td style="text-align:center">$4$</td>
+<td style="text-align:center">$0$</td>
+<td style="text-align:center">$5$</td>
+<td style="text-align:center">$11$</td>
+</tr>
+<tr>
+<td style="text-align:left">$C(9)$</td>
+<td style="text-align:center">$9$</td>
+<td style="text-align:center">$5$</td>
+<td style="text-align:center">$0$</td>
+<td style="text-align:center">$6$</td>
+</tr>
+<tr>
+<td style="text-align:left">$D(15)$</td>
+<td style="text-align:center">$15$</td>
+<td style="text-align:center">$11$</td>
+<td style="text-align:center">$6$</td>
+<td style="text-align:center">$0$</td>
+</tr>
+</tbody>
+</table></div>
+<p>第1段階では、どの手法でも最小距離 $4$ のペア $\{A, B\}$ が最初に併合される。重心は $\bar{x}_{AB} = (0 + 4)/2 = 2$ である。問題はこの次の第2段階であり、$\{A, B\}$ に $C$ をくっつけるか、それとも離れた側の $\{C, D\}$（距離 $6$）を先にまとめるかで手法の性格がはっきり割れる。</p>
+<ul>
+<li>最短距離法：$d(\{A,B\}, C) = \min(9, 5) = 5$、$d(\{A,B\}, D) = \min(15, 11) = 11$。$5 &lt; d(C, D) = 6$ なので、第2段階では $\{A, B, C\}$ が併合され、最後に $D$ が距離 $6$ で合流する。このように、近くに点が1つあるだけでクラスタが鎖のように細長く伸び、個体が1つずつ次々に吸い込まれてしまう現象を <strong>鎖効果</strong>（chaining effect）という。</li>
+<li>最長距離法：$d(\{A,B\}, C) = \max(9, 5) = 9 &gt; d(C, D) = 6$ なので、第2段階では $\{C, D\}$ が距離 $6$ で併合される。最後に $\{A, B\}$ と $\{C, D\}$ が距離 $\max(9, 15, 5, 11) = 15$ で合流し、均衡のとれた2クラスタ $\{A, B\}, \{C, D\}$ が現れる。</li>
+<li>群平均法：$d(\{A,B\}, C) = (9 + 5)/2 = 7 &gt; 6$ なので、やはり $\{C, D\}$ が先に併合され、最後に距離 $(9 + 15 + 5 + 11)/4 = 10$ で合流する。</li>
+<li>重心法：$|9 - 2| = 7 &gt; 6$ なので $\{C, D\}$（重心 $12$）が先に併合され、最後に距離 $|12 - 2| = 10$ で合流する。</li>
+<li>ウォード法：初期状態の誤差平方和は各点1個ずつなので $E = 0$。第1段階の増分は $\Delta E(A, B) = \frac{1 \cdot 1}{1 + 1}(4 - 0)^2 = 8$ である。第2段階で候補となる増分を比較すると、
+$$\Delta E(C, D) = \frac{1 \cdot 1}{1 + 1}(15 - 9)^2 = 18$$
+$$\Delta E(\{A, B\}, C) = \frac{2 \cdot 1}{2 + 1}(9 - 2)^2 = \frac{2}{3} \times 49 = \frac{98}{3} \approx 32.67$$
+となる（ランス・ウィリアムズの式でも $\frac{2(40.5) + 2(12.5) - 1(8)}{3} = \frac{81 + 25 - 8}{3} = \frac{98}{3}$ と一致する）。$18 &lt; 32.67$ なので $\{C, D\}$ が先に併合され、この時点の総誤差平方和は $8 + 18 = 26$ になる。第3段階で $\{A, B\}$ と $\{C, D\}$ を併合すると、増分は
+$$\Delta E(\{A, B\}, \{C, D\}) = \frac{2 \cdot 2}{2 + 2}(12 - 2)^2 = 100$$
+となり、最終的な総誤差平方和は $26 + 100 = 126$ に達する。実際、4点全体の平均は $(0 + 4 + 9 + 15)/4 = 7$ であり、全点の偏差平方和 $(0-7)^2 + (4-7)^2 + (9-7)^2 + (15-7)^2 = 49 + 9 + 4 + 64 = 126$ と厳密に一致している。</li>
+</ul>
+<p>ウォード法は重み係数 $\frac{n_1 n_2}{n_1 + n_2}$ が大きいクラスタ同士の併合にペナルティを与えるため、鎖効果が起きにくく、球状で要素数の揃ったまとまりのよいクラスタを作りやすい。一方で、もともと細長い帯状や三日月状に分布しているデータでは、無理やり円形に分割してしまう弱点があり、非球状の連結成分を拾いたいときにはあえて最短距離法が選ばれることもある。</p>
+
+<div id="fig-ch24-a"></div>
+<h2>非階層的クラスター分析と $k$-means 法</h2>
+<p>階層的クラスター分析はすべてのペアの距離を保持するため、個体数 $n$ が数万件を超えるとメモリ量 $O(n^2)$ と計算時間が壁になる。そこでクラスタ数 $K$ をあらかじめ指定し、全個体を直接 $K$ 個の互いに素なクラスタ $C_1, \dots, C_K$ へ分割する非階層的手法が用いられる。最も広く使われているのが <strong>$k$-means法</strong>（$k$ 平均法）である。</p>
+<p>$k$-means法が最小化しようとする目的関数は、各クラスタ内の重心 $\mu_k$ からの平方距離の総和（クラスタ内平方和、WCSS）である。</p>
+<p>$$L(C_1, \dots, C_K; \mu_1, \dots, \mu_K) = \sum_{k=1}^{K} \sum_{x_i \in C_k} \|x_i - \mu_k\|^2$$</p>
+<p>全通りの分割を総当たりで調べることは組合せ爆発で不可能なので、次の2ステップを交互に反復するアルゴリズム（ロイドのアルゴリズム）を使う。</p>
+<ol>
+<li>初期値として $K$ 個の重心 $\mu_1, \dots, \mu_K$ を配置する。</li>
+<li>割り当てステップ：各個体 $x_i$ を、ユークリッド距離 $\|x_i - \mu_k\|$ が最小となる重心 $\mu_k$ のクラスタ $C_k$ に割り当てる。</li>
+<li>更新ステップ：各クラスタ $C_k$ に割り当てられた点の平均ベクトルを新たな重心 $\mu_k = \frac{1}{|C_k|}\sum_{x_i \in C_k} x_i$ とする。</li>
+<li>どの個体の所属も変わらなくなるまで2と3を繰り返す。</li>
+</ol>
+<p>2次元の6点 $(1,1), (1,3), (2,2), (7,5), (8,4), (9,6)$ を $K = 2$ で分類する過程を追ってみよう。あえて偏った初期重心 $\mu_1 = (1, 1)$、$\mu_2 = (2, 2)$ から始める。</p>
+<ul>
+<li>反復1（割り当て）：$(1,1)$ だけは $\mu_1$ に距離 $0$ で近いが、$(1,3)$ は $\mu_1$ まで平方距離 $4$、$\mu_2$ まで平方距離 $2$ なので $C_2$ へ入り、残りの4点もすべて $C_2$ に入る。このときのクラスタ内平方和は $141.0$。</li>
+<li>反復1（重心更新）：$C_1 = \{(1,1)\}$ の重心は $\mu_1 = (1, 1)$ のまま、$C_2$ の5点の重心は $\mu_2 = (5.4, 4.0)$ へ大きく動く。</li>
+<li>反復2（割り当て）：新しい重心との平方距離を比べると、$(1,1), (1,3), (2,2)$ の3点が $C_1$ へ、$(7,5), (8,4), (9,6)$ の3点が $C_2$ へ振り分けられる。この時点の平方和は $33.28$ へ急減する。</li>
+<li>反復2（重心更新）：$\mu_1 = (4/3, 2)$、$\mu_2 = (8, 5)$ へ更新され、平方和は $6.67$ まで下がる。</li>
+<li>反復3（割り当て）：6点すべての所属が反復2と変わらず、ここで収束する。</li>
+</ul>
+<p>割り当てステップでは各点が必ず今より近い重心を選び、更新ステップでは二乗和を最小にする代表値が算術平均であることから、$k$-means法の目的関数 $L$ は反復ごとに必ず単調非増加になる。分割のパターンは有限通りしかないため、アルゴリズムは必ず有限回で停止する。</p>
+
+<div id="fig-ch24"></div>
+<h2>初期値依存性とクラスタ数の決め方</h2>
+<p>$k$-means法は有限回で収束するが、到達した解が大域的最適解である保証はなく、初期重心の選び方によって異なる局所最適解に陥る（初期値依存性）。これを軽減する実務的な対策が2つある。1つは異なるランダム初期値から複数回実行し、最終的なクラスタ内平方和 $L$ が最小になった結果を採用する方法である。もう1つが <strong>$k$-means++法</strong> であり、1つ目の初期重心はデータ点から一様ランダムに選び、2つ目以降の初期重心は「すでに選ばれた最も近い重心までの平方距離 $D(x_i)^2$ に比例する確率」でデータ点からサンプリングする。最初に選んだ重心同士が自然に離れて配置されるため、悪い局所解に落ちにくくなる。</p>
+<p>また、非階層的手法ではクラスタ数 $K$ を人間が与える必要がある。$K$ を大きくすればするほどクラスタ内平方和 $L$ は必ず単調に減少し、$K = n$ で $0$ になってしまうため、単純な最小化では $K$ を決められない。そこで次の2つの指標がよく使われる。</p>
+<p>1つ目は <strong>エルボー法</strong>（elbow method）である。横軸にクラスタ数 $K$、縦軸にクラスタ内平方和 $L$ をプロットし、$K$ を増やしたときの減少幅が急に緩やかになる折れ曲がり点（肘）を適切な $K$ の目安とする。</p>
+<p>2つ目はクラスタの凝集度と分離度を同時に数値化する <strong>シルエット係数</strong>（silhouette coefficient）である。クラスタ $C_k$ に属する個体 $i$ について、同じクラスタ内の他個体との平均距離を $a(i)$、他のクラスタの中で最も近いクラスタに属する個体との平均距離を $b(i)$ とする。</p>
+<p>$$a(i) = \frac{1}{|C_k| - 1} \sum_{j \in C_k, \, j \neq i} d(i, j), \qquad b(i) = \min_{l \neq k} \left( \frac{1}{|C_l|} \sum_{j \in C_l} d(i, j) \right)$$</p>
+<p>このとき個体 $i$ のシルエット係数は次式で定義される（$|C_k| = 1$ のときは $0$ とする）。</p>
+<p>$$s(i) = \frac{b(i) - a(i)}{\max\{a(i), b(i)\}}$$</p>
+<p>$-1 \le s(i) \le 1$ の範囲をとり、同じクラスタ内が密集していて他クラスタから遠いほど（$a(i) \ll b(i)$）$1$ に近づく。逆に $s(i) &lt; 0$ なら、自分のクラスタより別のクラスタの平均距離の方が近く、誤ったクラスタに割り当てられている可能性が高い。たとえば1次元上の4点が $\{0, 2\}$ と $\{7, 9\}$ に分かれているとき、点 $2$ の $a(2) = |2 - 0| = 2$、$b(2) = (|2 - 7| + |2 - 9|)/2 = (5 + 7)/2 = 6$ なので、$s(2) = (6 - 2)/6 = 2/3 \approx 0.667$ となる。全個体の平均シルエット係数が最大となる $K$ を選ぶことで、客観的にクラスタ数を比較できる。</p>
+
+<div id="fig-ch24-b"></div>
+<h2>確認問題</h2>
+<p><strong>問1</strong> 2次元平面上の4点 $A(0, 0)$、$B(0, 4)$、$C(5, 4)$、$D(5, 10)$ に対して、ユークリッド距離を用いた凝集型の階層的クラスター分析を行う。</p>
+<ol>
+<li>全ペアの平方ユークリッド距離とユークリッド距離を求めよ。</li>
+<li>最短距離法、最長距離法、ウォード法のそれぞれについて、併合の順序と各段階での併合距離（ウォード法は誤差平方和の増分 $\Delta E$）を求めよ。</li>
+</ol>
+<p><strong>問2</strong> 5種類のアイテムに対する2人の利用者の購入有無が、2値ベクトル $x = (1, 1, 0, 1, 0)$、$y = (1, 0, 1, 1, 0)$ で表されている。</p>
+<ol>
+<li>$x$ と $y$ のジャカード係数とコサイン類似度をそれぞれ求めよ。</li>
+<li>全アイテム数が 10000 種類あり、2人がどちらも購入していないアイテムが 9996 種類ある状況で、単純一致係数 $\frac{a + d}{a + b + c + d}$ の代わりにジャカード係数を使う理由を簡潔に述べよ。</li>
+</ol>
+<p><strong>問3</strong> 数直線上の4点 $1, 3, 7, 11$ を2つのクラスタへ分ける場合を考える。</p>
+<ol>
+<li>クラスタ分け $\{1, 3\}$ と $\{7, 11\}$ における点 $3$ のシルエット係数 $s(3)$ を求めよ。</li>
+<li>クラスタ分け $\{1, 3, 7\}$ と $\{11\}$ における点 $7$ のシルエット係数 $s(7)$ を求め、その符号が何を意味するか述べよ。</li>
+</ol>
+<details class="answer-box"><summary>解答と解説を表示する</summary><div class="answer-body">
+<p><strong>問1の解答</strong></p>
+<ol>
+<li>2点間の平方距離 $d^2$ とユークリッド距離 $d$ を計算する。
+<ul>
+<li>$d^2(A, B) = 0^2 + 4^2 = 16$（$d = 4$）</li>
+<li>$d^2(B, C) = 5^2 + 0^2 = 25$（$d = 5$）</li>
+<li>$d^2(C, D) = 0^2 + 6^2 = 36$（$d = 6$）</li>
+<li>$d^2(A, C) = 5^2 + 4^2 = 41$（$d = \sqrt{41} \approx 6.40$）</li>
+<li>$d^2(B, D) = 5^2 + 6^2 = 61$（$d = \sqrt{61} \approx 7.81$）</li>
+<li>$d^2(A, D) = 5^2 + 10^2 = 125$（$d = \sqrt{125} \approx 11.18$）</li>
+</ul>
+</li>
+<li>どの手法でも第1段階は最小の $\{A, B\}$ が併合される（$d = 4$、重心は $(0, 2)$、ウォード法の増分は $\Delta E(A, B) = \frac{1 \cdot 1}{2} \times 16 = 8$）。
+<ul>
+<li>最短距離法：$d(\{A, B\}, C) = \min(\sqrt{41}, 5) = 5 &lt; d(C, D) = 6$ より、第2段階で $\{A, B, C\}$ が距離 $5$ で併合され、第3段階で $D$ が距離 $\min(\sqrt{125}, \sqrt{61}, 6) = 6$ で合流する。</li>
+<li>最長距離法：$d(\{A, B\}, C) = \max(\sqrt{41}, 5) = \sqrt{41} \approx 6.40 &gt; d(C, D) = 6$ より、第2段階で $\{C, D\}$ が距離 $6$ で併合され、第3段階で $\{A, B\}$ と $\{C, D\}$ が距離 $\max(\sqrt{41}, \sqrt{125}, 5, \sqrt{61}) = \sqrt{125} \approx 11.18$ で合流する。</li>
+<li>ウォード法：第2段階の候補は $\Delta E(C, D) = \frac{1 \cdot 1}{2} \times 36 = 18$ と、$\{A, B\}$ の重心 $(0, 2)$ から $C(5, 4)$ までの平方距離 $5^2 + 2^2 = 29$ を用いた $\Delta E(\{A, B\}, C) = \frac{2 \cdot 1}{2 + 1} \times 29 = \frac{58}{3} \approx 19.33$ である。$18 &lt; 19.33$ より第2段階で $\{C, D\}$ が増分 $18$ で併合される（重心 $(5, 7)$）。第3段階では $\{A, B\}$ と $\{C, D\}$ の重心間平方距離が $(5 - 0)^2 + (7 - 2)^2 = 50$ なので、増分 $\Delta E(\{A, B\}, \{C, D\}) = \frac{2 \cdot 2}{2 + 2} \times 50 = 50$ で合流する。</li>
+</ul>
+</li>
+</ol>
+<p><strong>問2の解答</strong></p>
+<ol>
+<li>両方が1の項目数 $a = 2$（1番目と4番目）、$x$ のみ1が $b = 1$（2番目）、$y$ のみ1が $c = 1$（3番目）なので、ジャカード係数は
+$$J(x, y) = \frac{2}{2 + 1 + 1} = \frac{2}{4} = 0.5$$
+内積は $x^T y = 2$、ノルムは $\|x\| = \sqrt{3}$、$\|y\| = \sqrt{3}$ なので、コサイン類似度は
+$$\cos\theta(x, y) = \frac{2}{\sqrt{3} \cdot \sqrt{3}} = \frac{2}{3} \approx 0.667$$</li>
+<li>単純一致係数では共通の0の個数 $d = 9996$ が分子・分母の両方に支配的に加わるため、ほとんど異なる商品を買っている2人であっても類似度が $0.999$ 以上になってしまい、利用者の違いを識別できない。ジャカード係数は $d$ を除外することで、実際に購入されたアイテムの重なりだけで類似度を評価できる。</li>
+</ol>
+<p><strong>問3の解答</strong></p>
+<ol>
+<li>点 $3$ と同クラスタ内の他点 $1$ との平均距離は $a(3) = |3 - 1| = 2$。他クラスタ $\{7, 11\}$ の点との平均距離は $b(3) = \frac{|3 - 7| + |3 - 11|}{2} = \frac{4 + 8}{2} = 6$。したがって
+$$s(3) = \frac{6 - 2}{\max(2, 6)} = \frac{4}{6} = \frac{2}{3} \approx 0.667$$</li>
+<li>点 $7$ と同クラスタ $\{1, 3, 7\}$ の他点との平均距離は $a(7) = \frac{|7 - 1| + |7 - 3|}{2} = \frac{6 + 4}{2} = 5$。他クラスタ $\{11\}$ との平均距離は $b(7) = |7 - 11| = 4$。したがって
+$$s(7) = \frac{4 - 5}{\max(5, 4)} = -\frac{1}{5} = -0.2$$
+シルエット係数が負であることは、点 $7$ が現在属しているクラスタの他点よりも別のクラスタの点に平均的に近く、不適切なクラスタへ割り当てられていることを意味する。</li>
+</ol>
+<hr />
+<p><a href="23_discriminant_analysis.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="25_factor_analysis_and_graphical_models.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="23_discriminant_analysis.html">← 第23章 判別分析</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part3.js"></script>
+  <script src="../assets/fig_extra3.js"></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第28章 分割表 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html" class="active">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第28章 分割表</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch28-a">相対リスクとオッズ比の乖離</a> <a href="#fig-ch28-b">フィッシャーの正確確率検定</a> <a href="#fig-ch28">シンプソンのパラドックス</a></div>
+<p>ある工場で特定の化学物質に曝露した作業員100人と、曝露していない作業員100人を5年間追跡したところ、曝露群では20人、非曝露群では10人が呼吸器疾患を発症したとする。集計すれば4つの数字 $(20, 80, 10, 90)$ から成る $2\times 2$ 分割表ができる。ところが、もし「発症者30人と非発症者170人を病院から集め、過去の曝露歴を聞き取った」結果が偶然まったく同じ $(20, 80, 10, 90)$ だったとしても、そこから計算してよい指標と計算してはいけない指標は異なる。</p>
+<p>分割表の解析では、見た目は同じ度数表であっても「どの周辺度数を固定してデータを集めたか」「同じ対象を2回測ったのか別々の人か」「背後に交絡因子が隠れていないか」によって、用いる確率モデルも検定手法も切り替わる。</p>
+<h2>抽出スキームと関連の強さを測る指標</h2>
+<p>一般的な $2\times 2$ 分割表の観測度数を次のように記号で表す。総度数を $n = a + b + c + d$、行和を $n_{1\cdot} = a+b$、$n_{2\cdot} = c+d$、列和を $n_{\cdot 1} = a+c$、$n_{\cdot 2} = b+d$ とおく。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:center">疾患あり（$Y=1$）</th>
+<th style="text-align:center">疾患なし（$Y=0$）</th>
+<th style="text-align:center">計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">曝露あり（$X=1$）</td>
+<td style="text-align:center">$a$</td>
+<td style="text-align:center">$b$</td>
+<td style="text-align:center">$n_{1\cdot}$</td>
+</tr>
+<tr>
+<td style="text-align:left">曝露なし（$X=0$）</td>
+<td style="text-align:center">$c$</td>
+<td style="text-align:center">$d$</td>
+<td style="text-align:center">$n_{2\cdot}$</td>
+</tr>
+<tr>
+<td style="text-align:left">計</td>
+<td style="text-align:center">$n_{\cdot 1}$</td>
+<td style="text-align:center">$n_{\cdot 2}$</td>
+<td style="text-align:center">$n$</td>
+</tr>
+</tbody>
+</table></div>
+<p>この表を生成する抽出スキームには大きく3種類がある。第1に、母集団から無作為に総数 $n$ 人だけを抽出して2変数を同時に分類する横断研究では、総度数 $n$ のみが固定され、4セルの度数 $(a, b, c, d)$ は多項分布に従う。第2に、曝露群 $n_{1\cdot}$ 人と非曝露群 $n_{2\cdot}$ 人をあらかじめ決めて追跡する前向きコホート研究（行和固定）、あるいは症例 $n_{\cdot 1}$ 人と対照 $n_{\cdot 2}$ 人を集めるケースコントロール研究（列和固定）では、固定された各群の中で2つの独立な二項分布が生じる。第3に、行和と列和の両方を固定して考える場合（無作為割付実験の条件付き検定など）、$a$ が決まれば残り3セルが自動的に決まり、帰無仮説のもとで $a$ は超幾何分布に従う。</p>
+<p>曝露群の発症確率を $p_1 = P(Y=1 \mid X=1)$、非曝露群の発症確率を $p_2 = P(Y=1 \mid X=0)$ とおくと、曝露と疾患の関連の強さは次の3つの指標で測られる。</p>
+<p>$$
+RD = p_1 - p_2 \quad \text{（リスク差）}, \qquad RR = \frac{p_1}{p_2} \quad \text{（相対リスク）}, \qquad OR = \frac{p_1/(1-p_1)}{p_2/(1-p_2)} \quad \text{（オッズ比）}
+$$</p>
+<p>冒頭のコホート研究（$a=20, b=80, c=10, d=90$）では、$\hat{p}_1 = 20/100 = 0.20$、$\hat{p}_2 = 10/100 = 0.10$ と直接推定できるため、リスク差は $\widehat{RD} = 0.20 - 0.10 = 0.10$、相対リスク（リスク比）は $\widehat{RR} = 0.20 / 0.10 = 2.00$、オッズ比は $\widehat{OR} = \frac{0.20/0.80}{0.10/0.90} = \frac{a d}{b c} = \frac{20 \times 90}{80 \times 10} = 2.25$ となる。</p>
+<p>では、症例群（$Y=1$）から割合 $f_1$、対照群（$Y=0$）から割合 $f_0$ で標本を抽出した<strong>ケースコントロール研究</strong>ではどうなるか。母集団での同時確率を $\pi_{11}, \pi_{10}, \pi_{01}, \pi_{00}$ とすると、標本で観測される期待度数は症例側が $f_1$ 倍、対照側が $f_0$ 倍にスケーリングされるため、行ごとの比率を計算しても</p>
+<p>$$
+\frac{f_1 \pi_{11}}{f_1 \pi_{11} + f_0 \pi_{10}}
+$$</p>
+<p>となり、サンプリング比 $f_1, f_0$ が残ってしまって真の発症確率 $p_1$ を復元できない。したがってケースコントロール研究ではリスク差も相対リスクも直接推定できない。ところがオッズ比を計算すると、</p>
+<p>$$
+\frac{(f_1 \pi_{11})(f_0 \pi_{00})}{(f_0 \pi_{10})(f_1 \pi_{01})} = \frac{\pi_{11}\pi_{00}}{\pi_{10}\pi_{01}} = \frac{p_1/(1-p_1)}{p_2/(1-p_2)}
+$$</p>
+<p>のようにサンプリング比 $f_1, f_0$ が分子と分母できれいに約分される。さらに「症例群での曝露オッズ」を「対照群での曝露オッズ」で割った値と完全に一致する（行と列の対称性）。これがケースコントロール研究でオッズ比を用いる数理的理由である。また疾患がまれで $p_1, p_2$ が十分小さい（希少疾患の仮定）ときは $1 - p_1 \approx 1$、$1 - p_2 \approx 1$ となるため、$OR \approx \frac{p_1}{p_2} = RR$ として相対リスクを良好に近似できる。</p>
+
+<div id="fig-ch28-a"></div>
+<h2>オッズ比の区間推定とウルフの公式</h2>
+<p>標本オッズ比 $\widehat{OR} = \frac{ad}{bc}$ は正の値しか取らず分布が右に強く歪むため、正規近似による信頼区間は自然対数を取った $\log \widehat{OR} = \log a - \log b - \log c + \log d$ に対して構成する。</p>
+<p>独立二項スキーム（$a \sim \mathrm{Bin}(n_{1\cdot}, p_1)$、$c \sim \mathrm{Bin}(n_{2\cdot}, p_2)$）のもとで $\log \widehat{OR} = \log\frac{\hat{p}_1}{1-\hat{p}_1} - \log\frac{\hat{p}_2}{1-\hat{p}_2}$ の漸近分散をデルタ法で求めよう。関数 $g(p) = \log\frac{p}{1-p}$ の微分は</p>
+<p>$$
+g'(p) = \frac{1}{p} + \frac{1}{1-p} = \frac{1}{p(1-p)}
+$$</p>
+<p>である。$\mathrm{Var}(\hat{p}_1) = \frac{p_1(1-p_1)}{n_{1\cdot}}$ なので、デルタ法により</p>
+<p>$$
+\mathrm{Var}\!\left(\log\frac{\hat{p}_1}{1-\hat{p}_1}\right) \approx \{g'(p_1)\}^2 \mathrm{Var}(\hat{p}_1) = \frac{1}{n_{1\cdot} p_1 (1-p_1)} = \frac{1}{n_{1\cdot} p_1} + \frac{1}{n_{1\cdot}(1-p_1)}
+$$</p>
+<p>が得られる。$n_{1\cdot}\hat{p}_1 = a$、$n_{1\cdot}(1-\hat{p}_1) = b$ を代入し、独立な第2行の項 $\frac{1}{c} + \frac{1}{d}$ を足し合わせると、<strong>ウルフの公式</strong>（Woolf の公式）が導かれる。</p>
+<p>$$
+\widehat{\mathrm{Var}}(\log \widehat{OR}) = \frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}
+$$</p>
+<p>この式は多項スキームでも同じ形になる。冒頭の表 $(a=20, b=80, c=10, d=90)$ でオッズ比の 95% 信頼区間を手計算してみよう。すでに $\widehat{OR} = 2.25$ なので、対数オッズ比は $\log 2.25 \approx 0.8109$ である。分散の推定値は</p>
+<p>$$
+\frac{1}{20} + \frac{1}{80} + \frac{1}{10} + \frac{1}{90} = 0.05 + 0.0125 + 0.1 + 0.0111 = 0.1736
+$$</p>
+<p>であり、標準誤差はその平方根 $\mathrm{SE} = \sqrt{0.1736} \approx 0.4167$ となる。対数尺度での 95% 信頼区間は $0.8109 \pm 1.96 \times 0.4167 = 0.8109 \pm 0.8167$ より $[-0.0058,\; 1.6276]$ と求まる。最後に指数変換して元の尺度へ戻すと、</p>
+<p>$$
+[\exp(-0.0058),\; \exp(1.6276)] \approx [0.994,\; 5.092]
+$$</p>
+<p>を得る。区間が $1$ をわずかに含むため、有意水準 5% の両側検定ではギリギリ帰無仮説 $OR = 1$ を棄却できない水準であることが読み取れる。なおいずれかのセルに $0$ があると分散が発散するため、実務では全セルに $0.5$ を加える修正（ハルデーン・アンスコム補正）を施すことがある。</p>
+<h2>小標本での正確検定と対応のある表の検定</h2>
+<p>標本サイズや期待度数が小さい $2\times 2$ 表では、ピアソンのカイ二乗検定やウルフの正規近似の精度が落ちる。そこで行和 $(n_{1\cdot}, n_{2\cdot})$ と列和 $(n_{\cdot 1}, n_{\cdot 2})$ をすべて固定した条件のもとで、独立性の帰無仮説が正しいときの正確な確率を計算するのが<strong>フィッシャーの正確確率検定</strong>である。このときセル $(1, 1)$ の度数 $A$ は超幾何分布に従い、表が観測される確率は次式で与えられる。</p>
+<p>$$
+P(A = a) = \frac{\binom{n_{1\cdot}}{a}\binom{n_{2\cdot}}{c}}{\binom{n}{n_{\cdot 1}}} = \frac{n_{1\cdot}!\, n_{2\cdot}!\, n_{\cdot 1}!\, n_{\cdot 2}!}{n!\, a!\, b!\, c!\, d!}
+$$</p>
+<p>新薬群6人中5人が回復、対照群6人中1人が回復した小標本データ $(a, b, c, d) = (5, 1, 1, 5)$ を考えよう。周辺和はすべて $6$、総数は $n = 12$ である。$\binom{12}{6} = \frac{12 \times 11 \times 10 \times 9 \times 8 \times 7}{720} = 924$ を分母として、観測された表以上に新薬有利な方向へ偏る表（$a = 5$ と $a = 6$）の確率を足し上げる。</p>
+<ul>
+<li>$a = 5$ の表 $(5, 1;\, 1, 5)$：$P(A=5) = \frac{\binom{6}{5}\binom{6}{1}}{924} = \frac{6 \times 6}{924} = \frac{36}{924}$</li>
+<li>$a = 6$ の表 $(6, 0;\, 0, 6)$：$P(A=6) = \frac{\binom{6}{6}\binom{6}{0}}{924} = \frac{1 \times 1}{924} = \frac{1}{924}$</li>
+</ul>
+<p>よって片側 $p$ 値は $\frac{36 + 1}{924} = \frac{37}{924} \approx 0.0400$ となる。両側検定では観測表以下の生起確率を持つ表をすべて足し合わせる。この例は周辺和が対称なので反対側の $a = 1$（$36/924$）と $a = 0$（$1/924$）も該当し、両側 $p$ 値は $\frac{74}{924} \approx 0.0801$ である。したがって有意水準 5% では片側検定なら有意だが、両側検定では有意でないと判定される。</p>
+<p>次に、同じ100人の被験者に対して「キャンペーン前」と「キャンペーン後」に同一商品の購入意向（あり／なし）を尋ねた次のような表を考える。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">キャンペーン前 \ 後</th>
+<th style="text-align:center">あり</th>
+<th style="text-align:center">なし</th>
+<th style="text-align:center">計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">あり</td>
+<td style="text-align:center">30 ($a$)</td>
+<td style="text-align:center">18 ($b$)</td>
+<td style="text-align:center">48</td>
+</tr>
+<tr>
+<td style="text-align:left">なし</td>
+<td style="text-align:center">6 ($c$)</td>
+<td style="text-align:center">46 ($d$)</td>
+<td style="text-align:center">52</td>
+</tr>
+<tr>
+<td style="text-align:left">計</td>
+<td style="text-align:center">36</td>
+<td style="text-align:center">64</td>
+<td style="text-align:center">100</td>
+</tr>
+</tbody>
+</table></div>
+<p>行と列は同一人物の前後データであり独立ではない。ここで調べたいのは「前後で構成比（周辺確率）が変わったか」、すなわち $P(\text{前あり}) = P(\text{後あり})$ かどうかである。前後で変化しなかった $a = 30$ 人と $d = 46$ 人は周辺確率の差に寄与しない。変化した不一致ペア（$b = 18$ と $c = 6$）のみに着目すると、帰無仮説「前後で変化なし」のもとでは「あり $\to$ なし」と「なし $\to$ あり」が等確率 $1/2$ で起きるはずである。すなわち $b + c$ を固定したとき $b \sim \mathrm{Bin}(b+c, 1/2)$ に従う。</p>
+<p>この二項分布を正規近似して2乗したのが<strong>マクネマー検定</strong>の統計量であり、帰無仮説のもとで自由度1のカイ二乗分布に近似的に従う。</p>
+<p>$$
+T = \frac{(b - c)^2}{b + c} \sim \chi^2(1)
+$$</p>
+<p>上のデータでは $T = \frac{(18 - 6)^2}{18 + 6} = \frac{144}{24} = 6.00$ となる。自由度1のカイ二乗分布の上側 5% 点 $3.841$ を上回るため、前後で購入意向は有意に変化したと結論できる。連続性補正を入れた $T_{\mathrm{cc}} = \frac{(|b - c| - 1)^2}{b + c} = \frac{11^2}{24} \approx 5.042$ でも同じく棄却される。なお $b + c$ が小さいときは正規近似を使わず、二項分布 $\mathrm{Bin}(b+c, 1/2)$ の直接確率で検定する。</p>
+
+<div id="fig-ch28-b"></div>
+<h2>交絡を乗り越える層別解析とマンテル・ヘンツェル法</h2>
+<p>新治療Aと従来治療Bの治癒率を比較するため、計800人の患者データを集めたところ、全体の集計では治療Aが 200/400（50%）、治療Bが 240/400（60%）となり、オッズ比は $\frac{200 \times 160}{200 \times 240} = 0.667$ と治療Aの方が劣っているように見えた。ところが患者を「軽症」と「重症」の2層に分けて見直すと、次の表のように景色が一変する。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">層</th>
+<th style="text-align:center">治療</th>
+<th style="text-align:center">治癒</th>
+<th style="text-align:center">非治癒</th>
+<th style="text-align:center">計（治癒率）</th>
+<th style="text-align:center">層別オッズ比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">軽症層（$k=1$）</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">80</td>
+<td style="text-align:center">20</td>
+<td style="text-align:center">100（80%）</td>
+<td style="text-align:center">$1.714$</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:center">B</td>
+<td style="text-align:center">210</td>
+<td style="text-align:center">90</td>
+<td style="text-align:center">300（70%）</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td style="text-align:left">重症層（$k=2$）</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">120</td>
+<td style="text-align:center">180</td>
+<td style="text-align:center">300（40%）</td>
+<td style="text-align:center">$1.556$</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:center">B</td>
+<td style="text-align:center">30</td>
+<td style="text-align:center">70</td>
+<td style="text-align:center">100（30%）</td>
+<td style="text-align:center"></td>
+</tr>
+</tbody>
+</table></div>
+<p>軽症層でも重症層でも、治療Aの治癒率は治療Bより10ポイント高く、オッズ比もそれぞれ $\frac{80 \times 90}{20 \times 210} = \frac{12}{7} \approx 1.714$、$\frac{120 \times 70}{180 \times 30} = \frac{14}{9} \approx 1.556$ とどちらも $1$ を大きく上回っている。全体合算で結論が逆転したのは、治りにくい重症患者の多くに新治療Aが割り当てられ、治りやすい軽症患者の多くに治療Bが割り当てられたためである。層別したときの関連の向きと合算したときの関連の向きが逆転するこの現象を<strong>シンプソンのパラドックス</strong>といい、重症度のように治療と結果の両方に関連する第3の変数を交絡因子と呼ぶ。</p>
+<p>交絡因子の影響を取り除き、$K$ 個の層にわたって共通のオッズ比が存在すると仮定して統合推定する手法が<strong>マンテル・ヘンツェル法</strong>である。第 $k$ 層の度数を $(a_k, b_k, c_k, d_k)$、層内総数を $n_k$ とすると、共通オッズ比のマンテル・ヘンツェル推定量は各層の $a_k d_k / n_k$ と $b_k c_k / n_k$ の和の比で与えられる。</p>
+<p>$$
+\widehat{OR}_{MH} = \frac{\sum_{k=1}^K a_k d_k / n_k}{\sum_{k=1}^K b_k c_k / n_k}
+$$</p>
+<p>上のデータ（両層とも $n_k = 400$）で計算すると、軽症層は $a_1 d_1 / n_1 = 7200 / 400 = 18.0$、$b_1 c_1 / n_1 = 4200 / 400 = 10.5$ であり、重症層は $a_2 d_2 / n_2 = 8400 / 400 = 21.0$、$b_2 c_2 / n_2 = 5400 / 400 = 13.5$ となる。よって</p>
+<p>$$
+\widehat{OR}_{MH} = \frac{18.0 + 21.0}{10.5 + 13.5} = \frac{39.0}{24.0} = 1.625
+$$</p>
+<p>と求められ、交絡を調整したうえで治療Aの優位性を適切に捉えている。</p>
+<p>さらに帰無仮説「すべての層で条件付き独立（共通オッズ比 $= 1$）」を検定するのが<strong>マンテル・ヘンツェル検定</strong>である。各層で周辺和を固定した超幾何分布の期待値 $E_k = \frac{(a_k+b_k)(a_k+c_k)}{n_k}$ と分散 $V_k = \frac{(a_k+b_k)(c_k+d_k)(a_k+c_k)(b_k+d_k)}{n_k^2(n_k - 1)}$ を計算し、全層にわたって合算する。</p>
+<p>$$
+Q_{MH} = \frac{\left\{\sum_{k=1}^K (a_k - E_k)\right\}^2}{\sum_{k=1}^K V_k} \sim \chi^2(1)
+$$</p>
+<p>上の例では、軽症層が $E_1 = \frac{100 \times 290}{400} = 72.5$、$V_1 = \frac{100 \times 300 \times 290 \times 110}{400^2 \times 399} \approx 14.991$、重症層が $E_2 = \frac{300 \times 150}{400} = 112.5$、$V_2 = \frac{300 \times 100 \times 150 \times 250}{400^2 \times 399} \approx 17.622$ となる。$a_1 - E_1 = 7.5$、$a_2 - E_2 = 7.5$ より、$Q_{MH} = \frac{(7.5 + 7.5)^2}{14.991 + 17.622} = \frac{225}{32.613} \approx 6.899$ となり、$p &lt; 0.01$ で治療Aの有効性が有意に示される。なお層ごとにオッズ比が大きく異なる（交互作用がある）場合は共通オッズ比の前提が崩れるため、ブレスロー・デイ検定などで均一性を確認する。</p>
+
+<div id="fig-ch28"></div>
+<h2>多次元分割表の対数線形モデル</h2>
+<p>治療 $X$、治癒 $Y$、重症度 $Z$ のように3つ以上の質的変数が交差する多次元分割表では、変数間の独立性や交互作用の構造を統一的に記述するために<strong>対数線形モデル</strong>を用いる。セル $(i, j, k)$ の観測度数 $n_{ijk}$ が期待度数 $\mu_{ijk}$ のポアソン分布に従うと仮定し、$\log \mu_{ijk}$ を主効果と交互作用の線形和で表す（一般化線形モデルのポアソン回帰にほかならない）。</p>
+<p>$$
+\log \mu_{ijk} = \lambda + \lambda_i^X + \lambda_j^Y + \lambda_k^Z + \lambda_{ij}^{XY} + \lambda_{ik}^{XZ} + \lambda_{jk}^{YZ} + \lambda_{ijk}^{XYZ}
+$$</p>
+<p>パラメータの識別のため、各効果の総和を $0$ にする制約（あるいは基準カテゴリを $0$ とする制約）を置く。高次の交互作用項をモデルに含めるならば、それに含まれる低次の交互作用項や主効果もすべて残すモデルを<strong>階層モデル</strong>と呼び、最高次の項だけを列挙して略記する。3次元分割表における代表的な5つの階層モデルと確率的意味の対応は次の通りである。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">略記</th>
+<th style="text-align:left">対数期待度数のモデル式</th>
+<th style="text-align:left">確率的意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">$[X, Y, Z]$</td>
+<td style="text-align:left">$\lambda + \lambda_i^X + \lambda_j^Y + \lambda_k^Z$</td>
+<td style="text-align:left">完全独立（3変数が互いに独立）</td>
+</tr>
+<tr>
+<td style="text-align:left">$[XY, Z]$</td>
+<td style="text-align:left">$\lambda + \lambda_i^X + \lambda_j^Y + \lambda_k^Z + \lambda_{ij}^{XY}$</td>
+<td style="text-align:left">同時独立（$Z$ は $(X, Y)$ の組と独立）</td>
+</tr>
+<tr>
+<td style="text-align:left">$[XZ, YZ]$</td>
+<td style="text-align:left">$\lambda + \lambda_i^X + \lambda_j^Y + \lambda_k^Z + \lambda_{ik}^{XZ} + \lambda_{jk}^{YZ}$</td>
+<td style="text-align:left">条件付き独立（$Z$ を与えると $X \perp Y$）</td>
+</tr>
+<tr>
+<td style="text-align:left">$[XY, XZ, YZ]$</td>
+<td style="text-align:left">3因子交互作用 $\lambda_{ijk}^{XYZ}$ のみ除外</td>
+<td style="text-align:left">一様連関（$Z$ のどの層でも $X, Y$ のオッズ比が一定）</td>
+</tr>
+<tr>
+<td style="text-align:left">$[XYZ]$</td>
+<td style="text-align:left">全項を含む</td>
+<td style="text-align:left">飽和モデル（観測度数に完全一致）</td>
+</tr>
+</tbody>
+</table></div>
+<p>条件付き独立モデル $[XZ, YZ]$ と一様連関モデル $[XY, XZ, YZ]$ の意味を、層 $k$ における $X$ と $Y$ の対数オッズ比で直接確かめておこう。</p>
+<p>$$
+\log OR_{XY \mid Z=k} = \log\frac{\mu_{11k}\mu_{22k}}{\mu_{12k}\mu_{21k}} = (\log\mu_{11k} - \log\mu_{12k}) - (\log\mu_{21k} - \log\mu_{22k})
+$$</p>
+<p>モデル式を代入して整理すると、主効果や $\lambda_{ik}^{XZ}$、$\lambda_{jk}^{YZ}$ はすべて打ち消し合い、残るのは $XY$ の2因子交互作用と3因子交互作用だけである。</p>
+<p>$$
+\log OR_{XY \mid Z=k} = (\lambda_{11}^{XY} - \lambda_{12}^{XY} - \lambda_{21}^{XY} + \lambda_{22}^{XY}) + (\lambda_{11k}^{XYZ} - \lambda_{12k}^{XYZ} - \lambda_{21k}^{XYZ} + \lambda_{22k}^{XYZ})
+$$</p>
+<p>したがって $\lambda_{ij}^{XY} = 0$ かつ $\lambda_{ijk}^{XYZ} = 0$ であるモデル $[XZ, YZ]$ ではすべての層 $k$ で $\log OR_{XY \mid Z=k} = 0$（オッズ比 $= 1$）、すなわち $Z$ を条件付けた $X$ と $Y$ の条件付き独立になる。一方、$\lambda_{ijk}^{XYZ} = 0$ のみを課す一様連関モデル $[XY, XZ, YZ]$ では、右辺に $k$ に依存する項が残らないため、$Z$ のどの層でも $X$ と $Y$ のオッズ比が一定値を保つ。これはマンテル・ヘンツェル法が想定している「共通オッズ比」の構造そのものである。</p>
+<p>候補となる階層モデルの当てはまりは、飽和モデルとの対数尤度の差から定義される逸脱度（尤度比統計量）</p>
+<p>$$
+G^2 = 2 \sum_{i, j, k} n_{ijk} \log\frac{n_{ijk}}{\hat{\mu}_{ijk}}
+$$</p>
+<p>によって評価し、自由度（飽和モデルのセル数から推定パラメータ数を引いた値）のカイ二乗分布や AIC を用いて、データを簡潔に説明するモデルを選択する。</p>
+<h2>確認問題</h2>
+<p><strong>問1</strong>
+ある希少疾患のケースコントロール研究において、症例群50人と対照群50人の過去の喫煙歴を調査したところ、次の $2\times 2$ 分割表が得られた。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:center">症例（疾患あり）</th>
+<th style="text-align:center">対照（疾患なし）</th>
+<th style="text-align:center">計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">喫煙あり</td>
+<td style="text-align:center">40</td>
+<td style="text-align:center">20</td>
+<td style="text-align:center">60</td>
+</tr>
+<tr>
+<td style="text-align:left">喫煙なし</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">30</td>
+<td style="text-align:center">40</td>
+</tr>
+<tr>
+<td style="text-align:left">計</td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">100</td>
+</tr>
+</tbody>
+</table></div>
+<p>(1) この研究デザインで相対リスクを直接推定できない理由を簡潔に述べ、標本オッズ比 $\widehat{OR}$ を求めよ。
+(2) ウルフの公式を用いて対数オッズ比の標準誤差を求め、オッズ比の 95% 信頼区間を計算せよ（必要に応じて $\log 6 \approx 1.7918$、$e^{0.8972} \approx 2.453$、$e^{2.6864} \approx 14.678$ を用いてよい）。</p>
+<p><strong>問2</strong>
+10人を処理群5人と対照群5人に分け、効果の有無を判定したところ、処理群で4人、対照群で0人に効果が認められた（表は $(4, 1;\, 0, 5)$）。独立性の帰無仮説のもとで、フィッシャーの正確確率検定の片側 $p$ 値と両側 $p$ 値を求めよ。</p>
+<p><strong>問3</strong>
+(1) 100人の被験者に対し、ある講習会の受講前後で安全意識テストの合否を記録したところ、「前後とも合格」42人、「前のみ合格」20人、「後のみ合格」5人、「前後とも不合格」33人であった。マクネマー検定（連続性補正なし）の統計量を計算し、有意水準 5%（$\chi^2_{0.05}(1) = 3.841$）で検定せよ。
+(2) 3つの質的変数 $X, Y, Z$ に対する対数線形モデルにおいて、「$Z$ を固定したとき $X$ と $Y$ は独立である」という仮説を表す階層モデルの略記を答えよ。</p>
+<details class="answer-box"><summary>解答と解説を表示する</summary><div class="answer-body">
+<p><strong>問1の解答</strong>
+(1) ケースコントロール研究では疾患の有無ごとに定めた人数（列和）を後から抽出するため、母集団における発症率そのものを復元できず、相対リスクを直接推定できない。一方、オッズ比はサンプリング比が相殺されるため推定可能であり、</p>
+<p>$$
+\widehat{OR} = \frac{40 \times 30}{20 \times 10} = \frac{1200}{200} = 6.0
+$$</p>
+<p>となる。</p>
+<p>(2) 対数オッズ比は $\log 6.0 \approx 1.7918$ である。ウルフの公式より対数オッズ比の分散推定値は</p>
+<p>$$
+\widehat{\mathrm{Var}}(\log \widehat{OR}) = \frac{1}{40} + \frac{1}{20} + \frac{1}{10} + \frac{1}{30} = 0.025 + 0.05 + 0.1 + 0.0333 = 0.2083
+$$</p>
+<p>であり、標準誤差は $\mathrm{SE} = \sqrt{0.2083} \approx 0.4564$ となる。対数尺度での 95% 信頼区間は $1.7918 \pm 1.96 \times 0.4564 = 1.7918 \pm 0.8946$ より $[0.8972,\; 2.6864]$ となる。指数変換して戻すと、オッズ比の 95% 信頼区間は $[2.453,\; 14.678]$ である。</p>
+<p><strong>問2の解答</strong>
+行和は $(5, 5)$、列和は $(4, 6)$、総数は $n = 10$ である。分母の組み合わせ数は $\binom{10}{4} = \frac{10 \times 9 \times 8 \times 7}{24} = 210$ となる。$a$ が取り得る値は $0, 1, 2, 3, 4$ であり、観測された $a = 4$ が取り得る最大値なので、これ以上処理群に有利な表は存在しない。よって片側 $p$ 値は $a = 4$ の確率そのものである。</p>
+<p>$$
+P(A = 4) = \frac{\binom{5}{4}\binom{5}{0}}{\binom{10}{4}} = \frac{5 \times 1}{210} = \frac{5}{210} = \frac{1}{42} \approx 0.0238
+$$</p>
+<p>両側 $p$ 値を求めるため他の表の確率を確認すると、$P(A = 0) = \frac{\binom{5}{0}\binom{5}{4}}{210} = \frac{5}{210}$、$P(A = 1) = P(A = 3) = \frac{5 \times 10}{210} = \frac{50}{210}$、$P(A = 2) = \frac{10 \times 10}{210} = \frac{100}{210}$ となる。観測表以下の確率を持つのは $a = 4$ と $a = 0$ の2つなので、両側 $p$ 値は $\frac{5 + 5}{210} = \frac{10}{210} = \frac{1}{21} \approx 0.0476$ である。</p>
+<p><strong>問3の解答</strong>
+(1) 不一致ペアは $b = 20$、$c = 5$ である。マクネマー検定統計量は</p>
+<p>$$
+T = \frac{(20 - 5)^2}{20 + 5} = \frac{225}{25} = 9.0
+$$</p>
+<p>となる。$9.0 &gt; 3.841$ なので有意水準 5% で帰無仮説を棄却でき、受講前後で合格率は有意に変化したといえる（連続性補正を入れた $T_{\mathrm{cc}} = \frac{14^2}{25} = 7.84$ でも同様に棄却される）。</p>
+<p>(2) $Z$ を与えたときの $X$ と $Y$ の条件付き独立を表す階層モデルは、$\lambda_{ij}^{XY}$ と $\lambda_{ijk}^{XYZ}$ を除外した $[XZ, YZ]$ である。</p>
+<p><a href="27_time_series_analysis.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="29_incomplete_data.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="27_time_series_analysis.html">← 第27章 時系列解析</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="29_incomplete_data.html">第29章 不完全データの統計処理 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part3.js"></script>
+  <script src="../assets/fig_extra3.js"></script>
+</body>
+</html>

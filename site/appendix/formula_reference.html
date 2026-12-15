@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>公式と分布の早見表 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html" class="active">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>公式と分布の早見表</h1>
+<div class="filter-bar"><input id="formula-filter" type="search" placeholder="分布名・検定名・キーワードで絞り込む（例：ポアソン、デルタ法、AIC）"><span id="formula-filter-status" style="font-size:0.85rem;color:#565d66;"></span></div>
+<p>本文では導出の流れを重視しているため、後から式だけを引き直せるように主要な確率分布・推測公式・検定統計量・多変量および時系列の基本式をまとめた。各式の背景や適用条件の細部は、対応する本文の章を参照されたい。</p>
+<h2>1. 離散型確率分布（第5章）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">分布</th>
+<th style="text-align:left">記法</th>
+<th style="text-align:left">確率質量関数 $p(x)$</th>
+<th style="text-align:left">期待値 $E[X]$</th>
+<th style="text-align:left">分散 $V[X]$</th>
+<th style="text-align:left">積率母関数 $M_X(t)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">ベルヌーイ</td>
+<td style="text-align:left">$\text{Bern}(p)$</td>
+<td style="text-align:left">$p^x(1-p)^{1-x}\ (x\in\{0,1\})$</td>
+<td style="text-align:left">$p$</td>
+<td style="text-align:left">$p(1-p)$</td>
+<td style="text-align:left">$1-p+pe^t$</td>
+</tr>
+<tr>
+<td style="text-align:left">二項</td>
+<td style="text-align:left">$\text{Bin}(n,p)$</td>
+<td style="text-align:left">$\binom{n}{x}p^x(1-p)^{n-x}$</td>
+<td style="text-align:left">$np$</td>
+<td style="text-align:left">$np(1-p)$</td>
+<td style="text-align:left">$(1-p+pe^t)^n$</td>
+</tr>
+<tr>
+<td style="text-align:left">超幾何</td>
+<td style="text-align:left">$\text{HG}(N,M,n)$</td>
+<td style="text-align:left">$\dfrac{\binom{M}{x}\binom{N-M}{n-x}}{\binom{N}{n}}$</td>
+<td style="text-align:left">$n\dfrac{M}{N}$</td>
+<td style="text-align:left">$n\dfrac{M}{N}\left(1-\dfrac{M}{N}\right)\dfrac{N-n}{N-1}$</td>
+<td style="text-align:left">閉形式なし</td>
+</tr>
+<tr>
+<td style="text-align:left">ポアソン</td>
+<td style="text-align:left">$\text{Po}(\lambda)$</td>
+<td style="text-align:left">$\dfrac{\lambda^x e^{-\lambda}}{x!}$</td>
+<td style="text-align:left">$\lambda$</td>
+<td style="text-align:left">$\lambda$</td>
+<td style="text-align:left">$\exp\{\lambda(e^t-1)\}$</td>
+</tr>
+<tr>
+<td style="text-align:left">幾何（失敗回数）</td>
+<td style="text-align:left">$\text{Geo}(p)$</td>
+<td style="text-align:left">$(1-p)^x p\ (x=0,1,\dots)$</td>
+<td style="text-align:left">$\dfrac{1-p}{p}$</td>
+<td style="text-align:left">$\dfrac{1-p}{p^2}$</td>
+<td style="text-align:left">$\dfrac{p}{1-(1-p)e^t}$</td>
+</tr>
+<tr>
+<td style="text-align:left">幾何（試行回数）</td>
+<td style="text-align:left">$\text{Geo}_1(p)$</td>
+<td style="text-align:left">$(1-p)^{x-1} p\ (x=1,2,\dots)$</td>
+<td style="text-align:left">$\dfrac{1}{p}$</td>
+<td style="text-align:left">$\dfrac{1-p}{p^2}$</td>
+<td style="text-align:left">$\dfrac{pe^t}{1-(1-p)e^t}$</td>
+</tr>
+<tr>
+<td style="text-align:left">負の二項（失敗回数）</td>
+<td style="text-align:left">$\text{NB}(r,p)$</td>
+<td style="text-align:left">$\binom{x+r-1}{x}p^r(1-p)^x$</td>
+<td style="text-align:left">$\dfrac{r(1-p)}{p}$</td>
+<td style="text-align:left">$\dfrac{r(1-p)}{p^2}$</td>
+<td style="text-align:left">$\left(\dfrac{p}{1-(1-p)e^t}\right)^r$</td>
+</tr>
+</tbody>
+</table></div>
+<p>幾何分布と負の二項分布は「失敗回数 $x\ge 0$」と「総試行回数 $y\ge r$」の2流儀があるため、問題文の定義域を必ず確認する。</p>
+<h2>2. 連続型確率分布と標本分布（第6章）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">分布</th>
+<th style="text-align:left">記法</th>
+<th style="text-align:left">確率密度関数 $f(x)$</th>
+<th style="text-align:left">期待値 $E[X]$</th>
+<th style="text-align:left">分散 $V[X]$</th>
+<th style="text-align:left">積率母関数 $M_X(t)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">連続一様</td>
+<td style="text-align:left">$U(a,b)$</td>
+<td style="text-align:left">$\dfrac{1}{b-a}\ (a\le x\le b)$</td>
+<td style="text-align:left">$\dfrac{a+b}{2}$</td>
+<td style="text-align:left">$\dfrac{(b-a)^2}{12}$</td>
+<td style="text-align:left">$\dfrac{e^{tb}-e^{ta}}{t(b-a)}$</td>
+</tr>
+<tr>
+<td style="text-align:left">正規</td>
+<td style="text-align:left">$N(\mu,\sigma^2)$</td>
+<td style="text-align:left">$\dfrac{1}{\sqrt{2\pi}\sigma}\exp\!\left(-\dfrac{(x-\mu)^2}{2\sigma^2}\right)$</td>
+<td style="text-align:left">$\mu$</td>
+<td style="text-align:left">$\sigma^2$</td>
+<td style="text-align:left">$\exp\!\left(\mu t+\dfrac{1}{2}\sigma^2 t^2\right)$</td>
+</tr>
+<tr>
+<td style="text-align:left">指数</td>
+<td style="text-align:left">$\text{Exp}(\lambda)$</td>
+<td style="text-align:left">$\lambda e^{-\lambda x}\ (x\ge 0)$</td>
+<td style="text-align:left">$\dfrac{1}{\lambda}$</td>
+<td style="text-align:left">$\dfrac{1}{\lambda^2}$</td>
+<td style="text-align:left">$\dfrac{\lambda}{\lambda-t}\ (t&lt;\lambda)$</td>
+</tr>
+<tr>
+<td style="text-align:left">ガンマ</td>
+<td style="text-align:left">$\text{Ga}(\alpha,\beta)$</td>
+<td style="text-align:left">$\dfrac{\beta^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\beta x}\ (x&gt;0)$</td>
+<td style="text-align:left">$\dfrac{\alpha}{\beta}$</td>
+<td style="text-align:left">$\dfrac{\alpha}{\beta^2}$</td>
+<td style="text-align:left">$\left(\dfrac{\beta}{\beta-t}\right)^\alpha\ (t&lt;\beta)$</td>
+</tr>
+<tr>
+<td style="text-align:left">ベータ</td>
+<td style="text-align:left">$\text{Beta}(\alpha,\beta)$</td>
+<td style="text-align:left">$\dfrac{1}{B(\alpha,\beta)}x^{\alpha-1}(1-x)^{\beta-1}$</td>
+<td style="text-align:left">$\dfrac{\alpha}{\alpha+\beta}$</td>
+<td style="text-align:left">$\dfrac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}$</td>
+<td style="text-align:left">級数表現</td>
+</tr>
+<tr>
+<td style="text-align:left">対数正規</td>
+<td style="text-align:left">$\text{LN}(\mu,\sigma^2)$</td>
+<td style="text-align:left">$\dfrac{1}{\sqrt{2\pi}\sigma x}\exp\!\left(-\dfrac{(\log x-\mu)^2}{2\sigma^2}\right)$</td>
+<td style="text-align:left">$e^{\mu+\sigma^2/2}$</td>
+<td style="text-align:left">$(e^{\sigma^2}-1)e^{2\mu+\sigma^2}$</td>
+<td style="text-align:left">存在しない</td>
+</tr>
+<tr>
+<td style="text-align:left">カイ二乗</td>
+<td style="text-align:left">$\chi^2(m)$</td>
+<td style="text-align:left">$\text{Ga}(m/2, 1/2)$</td>
+<td style="text-align:left">$m$</td>
+<td style="text-align:left">$2m$</td>
+<td style="text-align:left">$(1-2t)^{-m/2}\ (t&lt;1/2)$</td>
+</tr>
+<tr>
+<td style="text-align:left">$t$ 分布</td>
+<td style="text-align:left">$t(m)$</td>
+<td style="text-align:left">$Z/\sqrt{W/m}$ の分布</td>
+<td style="text-align:left">$0\ (m&gt;1)$</td>
+<td style="text-align:left">$\dfrac{m}{m-2}\ (m&gt;2)$</td>
+<td style="text-align:left">存在しない</td>
+</tr>
+<tr>
+<td style="text-align:left">$F$ 分布</td>
+<td style="text-align:left">$F(m_1,m_2)$</td>
+<td style="text-align:left">$\dfrac{W_1/m_1}{W_2/m_2}$ の分布</td>
+<td style="text-align:left">$\dfrac{m_2}{m_2-2}\ (m_2&gt;2)$</td>
+<td style="text-align:left">$\dfrac{2m_2^2(m_1+m_2-2)}{m_1(m_2-2)^2(m_2-4)}\ (m_2&gt;4)$</td>
+<td style="text-align:left">存在しない</td>
+</tr>
+</tbody>
+</table></div>
+<p>ガンマ分布の尺度母数は率 $\beta$ と尺度 $\theta = 1/\beta$ の両流儀がある。ここでは率母数 $\beta$ を用いた。$\theta=1/\beta$ 流儀では期待値が $\alpha\theta$、分散が $\alpha\theta^2$ となる。</p>
+<h2>3. 確率・特性値・変数変換・漸近理論の基本式（第1〜4, 7章）</h2>
+<ul>
+<li>ベイズの定理：$P(A_i\mid B) = \dfrac{P(B\mid A_i)P(A_i)}{\sum_j P(B\mid A_j)P(A_j)}$</li>
+<li>繰り返し期待値の法則：$E[Y] = E[E[Y\mid X]]$</li>
+<li>全分散の公式：$V[Y] = E[V[Y\mid X]] + V[E[Y\mid X]]$</li>
+<li>2次元変数変換：$f_{U,V}(u,v) = f_{X,Y}(x(u,v), y(u,v))\left|\det\dfrac{\partial(x,y)}{\partial(u,v)}\right|$</li>
+<li>$k$ 番目順序統計量の密度（標本サイズ $n$）：
+$$f_{(k)}(x) = \frac{n!}{(k-1)!(n-k)!}\{F(x)\}^{k-1}\{1-F(x)\}^{n-k}f(x)$$</li>
+<li>チェビシェフの不等式：$P(|X-\mu|\ge k\sigma) \le \dfrac{1}{k^2}$</li>
+<li>1変数デルタ法：$\sqrt{n}(T_n-\theta)\xrightarrow{d} N(0,\sigma^2)$ のとき $\sqrt{n}\{g(T_n)-g(\theta)\}\xrightarrow{d} N(0, \{g'(\theta)\}^2\sigma^2)$</li>
+</ul>
+<h2>4. 推定と検定の基本式（第8〜13章）</h2>
+<ul>
+<li>平均二乗誤差の分解：$\text{MSE}(\hat{\theta}) = V[\hat{\theta}] + (E[\hat{\theta}]-\theta)^2$</li>
+<li>フィッシャー情報量（1観測あたり）：
+$$I_1(\theta) = E\!\left[\left(\frac{\partial}{\partial\theta}\log f(X;\theta)\right)^2\right] = -E\!\left[\frac{\partial^2}{\partial\theta^2}\log f(X;\theta)\right]$$</li>
+<li>クラメール・ラオの下限（不偏推定量）：$V[\hat{\theta}] \ge \dfrac{1}{n I_1(\theta)}$</li>
+<li>最尤推定量の漸近分布：$\sqrt{n}(\hat{\theta}_{\text{MLE}}-\theta) \xrightarrow{d} N(0, I_1(\theta)^{-1})$</li>
+<li>一般化尤度比検定（ウィルクスの定理）：$-2\log\Lambda = 2\{\ell(\hat{\theta}) - \ell(\hat{\theta}_0)\} \xrightarrow{d} \chi^2(r)$（$r$ は帰無仮説の制約数）</li>
+<li>2標本ウェルチ $t$ 検定の近似自由度：
+$$\nu = \frac{(s_1^2/n_1 + s_2^2/n_2)^2}{\dfrac{(s_1^2/n_1)^2}{n_1-1} + \dfrac{(s_2^2/n_2)^2}{n_2-1}}$$</li>
+<li>相関係数のフィッシャー $z$ 変換：$Z = \dfrac{1}{2}\log\dfrac{1+r}{1-r} \approx N\!\left(\dfrac{1}{2}\log\dfrac{1+\rho}{1-\rho},\ \dfrac{1}{n-3}\right)$</li>
+<li>ウィルコクソン順位和統計量 $W$ とマン・ホイットニー $U$（2群サイズ $n_1, n_2$）：
+$$U = W - \frac{n_1(n_1+1)}{2},\quad E[W] = \frac{n_1(n_1+n_2+1)}{2},\quad V[W] = \frac{n_1 n_2(n_1+n_2+1)}{12}$$</li>
+</ul>
+<h2>5. 確率過程・回帰・実験計画・標本調査（第14〜21章）</h2>
+<ul>
+<li>離散マルコフ連鎖の定常分布：$\pi P = \pi,\ \sum_i \pi_i = 1$、詳細釣り合い条件 $\pi_i p_{ij} = \pi_j p_{ji}$</li>
+<li>$M/M/1$ 待ち行列（$\rho = \lambda/\mu &lt; 1$）：
+$$\pi_n = (1-\rho)\rho^n,\quad L = \frac{\rho}{1-\rho},\quad L_q = \frac{\rho^2}{1-\rho},\quad W = \frac{L}{\lambda} = \frac{1}{\mu-\lambda},\quad W_q = \frac{\rho}{\mu-\lambda}$$</li>
+<li>重回帰の最小二乗推定量と分散分析：
+$$\hat{\beta} = (X^TX)^{-1}X^Ty,\quad H = X(X^TX)^{-1}X^T,\quad s^2 = \frac{\text{RSS}}{n-p-1},\quad R^{*2} = 1 - \frac{\text{RSS}/(n-p-1)}{\text{TSS}/(n-1)}$$</li>
+<li>回帰診断：$\text{VIF}_j = \dfrac{1}{1-R_j^2}$、クックの距離 $D_i = \dfrac{e_i^2}{(p+1)s^2}\dfrac{h_{ii}}{(1-h_{ii})^2}$、ダービン・ワトソン比 $DW \approx 2(1-\hat{\rho})$</li>
+<li>ロジスティック回帰：$\log\dfrac{p(x)}{1-p(x)} = \beta_0 + \beta^T x$（$x_j$ が1増えるとオッズは $e^{\beta_j}$ 倍）</li>
+<li>リッジ回帰の解：$\hat{\beta}_{\text{ridge}} = (X^TX + \lambda I)^{-1}X^Ty$</li>
+<li>単純無作為非復元抽出の標本平均分散：$V[\bar{y}] = \dfrac{N-n}{N-1}\dfrac{\sigma^2}{n} = \left(1-\dfrac{n}{N}\right)\dfrac{S^2}{n}$（$S^2$ は $N-1$ で割る母集団分散）</li>
+<li>層化抽出のネイマン配分：$n_h = n\dfrac{N_h S_h}{\sum_k N_k S_k}$</li>
+</ul>
+<h2>6. 多変量・時系列・分割表・モデル選択・ベイズ・因果推論（第22〜33章）</h2>
+<ul>
+<li>主成分分析：$Sw_k = \lambda_k w_k$、第 $k$ 主成分の寄与率 $\dfrac{\lambda_k}{\sum_{j=1}^p \lambda_j}$、相関行列での負荷量 $r(z_k, x_j) = \sqrt{\lambda_k}w_{kj}$</li>
+<li>2群線形判別（等共分散 $\Sigma$）：判別係数 $a = \Sigma^{-1}(\mu_1 - \mu_2)$、マハラノビス平方距離 $D^2 = (\mu_1-\mu_2)^T\Sigma^{-1}(\mu_1-\mu_2)$</li>
+<li>因子分析モデル：$\Sigma = \Lambda\Lambda^T + \Psi$（共通性 $h_j^2 = \sum_k \lambda_{jk}^2$、独自性 $\psi_j$）</li>
+<li>AR(1) モデル $y_t = c + \phi y_{t-1} + \varepsilon_t\ (|\phi|&lt;1)$：
+$$E[y_t] = \frac{c}{1-\phi},\quad V[y_t] = \frac{\sigma_\varepsilon^2}{1-\phi^2},\quad \rho_k = \phi^k$$</li>
+<li>MA(1) モデル $y_t = \mu + \varepsilon_t + \theta\varepsilon_{t-1}$：
+$$V[y_t] = (1+\theta^2)\sigma_\varepsilon^2,\quad \rho_1 = \frac{\theta}{1+\theta^2},\quad \rho_k = 0\ (k\ge 2)$$</li>
+<li>$2\times 2$ 分割表のオッズ比と対数オッズ比の漸近標準誤差：
+$$\widehat{\text{OR}} = \frac{ad}{bc},\quad \text{SE}(\log\widehat{\text{OR}}) = \sqrt{\frac{1}{a}+\frac{1}{b}+\frac{1}{c}+\frac{1}{d}}$$</li>
+<li>生存関数とハザード関数：$S(t) = \exp\!\left(-\int_0^t h(u)\,du\right)$、カプラン・マイヤー推定量 $\hat{S}(t) = \prod_{t_j\le t}\left(1-\dfrac{d_j}{n_j}\right)$</li>
+<li>情報量規準：$\text{AIC} = -2\ell(\hat{\theta}) + 2k$、$\text{BIC} = -2\ell(\hat{\theta}) + k\log n$</li>
+<li>ベイズの共役更新（正規母平均、母分散 $\sigma^2$ 既知、事前 $N(\mu_0,\tau_0^2)$）：
+$$\mu_n = \frac{\mu_0/\tau_0^2 + n\bar{x}/\sigma^2}{1/\tau_0^2 + n/\sigma^2},\quad \tau_n^2 = \left(\frac{1}{\tau_0^2} + \frac{n}{\sigma^2}\right)^{-1}$$</li>
+<li>因果推論の単純比較の分解とIPW推定量：
+$$E[Y\mid Z=1] - E[Y\mid Z=0] = \text{ATT} + \{E[Y(0)\mid Z=1] - E[Y(0)\mid Z=0]\}$$
+$$\widehat{\text{ATE}}_{\text{IPW}} = \frac{1}{n}\sum_{i=1}^n \left(\frac{Z_i Y_i}{e(X_i)} - \frac{(1-Z_i)Y_i}{1-e(X_i)}\right)$$</li>
+</ul>
+<hr />
+<p><a href="../index.html">目次へ</a> | <a href="overview_map.html">全体系統図と学習ルートへ</a></p>
+
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

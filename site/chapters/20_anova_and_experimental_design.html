@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第20章 分散分析と実験計画法 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html" class="active">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第20章 分散分析と実験計画法</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch20">群間/群内変動とF検定</a> <a href="#fig-ch20-b">多重比較の信頼区間幅</a> <a href="#fig-ch20-a">交互作用プロット</a></div>
+<p>4種類の肥料について収穫量の平均に差があるかを調べたいとする。最も素朴な発想は、2群ずつ選んで計 $\binom{4}{2} = 6$ 回の $t$ 検定をそれぞれ有意水準 $5\%$ で行うことだ。しかしすべての肥料の効果が実際にはまったく同じ（帰無仮説が真）であっても、検定を6回繰り返すと「少なくとも1組で誤って有意差ありと判定する確率（ファミリーワイズ過誤率）」が膨らむ。仮に6回の検定が互いに独立だと近似すれば、1回も誤らない確率は $0.95^6 \approx 0.7351$ なので、少なくとも1回誤る確率は $1 - 0.7351 = 0.2649$ と $26\%$ を超えてしまう。これが検定の多重性の問題である。</p>
+<p>複数の母平均がすべて等しいか（$H_0: \mu_1 = \mu_2 = \dots = \mu_a$）を1回の検定で判定するのが<strong>分散分析</strong>（ANOVA）である。</p>
+<h2>平方和の分解と一元配置分散分析</h2>
+<p>1つの因子 $A$（水準数 $a$）が応答 $y$ に与える影響を調べる<strong>一元配置分散分析</strong>を考える。第 $i$ 水準（$i = 1, \dots, a$）の $j$ 番目の観測値（$j = 1, \dots, n_i$、総観測数 $N = \sum n_i$）を次の構造モデルで表す。</p>
+<p>$$y_{ij} = \mu + \alpha_i + \varepsilon_{ij}, \qquad \sum_{i=1}^a n_i \alpha_i = 0, \qquad \varepsilon_{ij} \stackrel{\text{i.i.d.}}{\sim} N(0, \sigma^2)$$</p>
+<p>ここで $\mu$ は全体平均、$\alpha_i = \mu_i - \mu$ は第 $i$ 水準の主効果、$\varepsilon_{ij}$ は互いに独立な正規誤差である。全体平均を $\bar{y}_{..}$、水準 $i$ の平均を $\bar{y}_{i.}$ と書き、各観測値の全体平均からの偏差を次のように2つに分ける。</p>
+<p>$$y_{ij} - \bar{y}_{..} = (\bar{y}_{i.} - \bar{y}_{..}) + (y_{ij} - \bar{y}_{i.})$$</p>
+<p>両辺を2乗して全データにわたって足し合わせる。交差項は $2\sum_{i=1}^a (\bar{y}_{i.} - \bar{y}_{..}) \sum_{j=1}^{n_i} (y_{ij} - \bar{y}_{i.})$ となるが、各水準内で $\sum_{j=1}^{n_i}(y_{ij} - \bar{y}_{i.}) = 0$ なので交差項は完全に消える。こうして平方和の分解が得られる。</p>
+<p>$$\underbrace{\sum_{i=1}^a \sum_{j=1}^{n_i} (y_{ij} - \bar{y}_{..})^2}_{S_T\text{（総平方和）}} = \underbrace{\sum_{i=1}^a n_i (\bar{y}_{i.} - \bar{y}_{..})^2}_{S_A\text{（水準間平方和）}} + \underbrace{\sum_{i=1}^a \sum_{j=1}^{n_i} (y_{ij} - \bar{y}_{i.})^2}_{S_E\text{（残差平方和）}}$$</p>
+<p>3種類の肥料（$A_1, A_2, A_3$）を各 $3$ 区画ずつ試した計 $9$ 区画の収穫量データで、実際に分散分析表を作ってみよう。</p>
+<ul>
+<li>$A_1$: $10, 12, 14$（水準平均 $\bar{y}_{1.} = 12$）</li>
+<li>$A_2$: $15, 16, 17$（水準平均 $\bar{y}_{2.} = 16$）</li>
+<li>$A_3$: $18, 20, 22$（水準平均 $\bar{y}_{3.} = 20$）</li>
+</ul>
+<p>全体平均は $\bar{y}_{..} = (12 + 16 + 20) / 3 = 16$ である。水準間平方和と残差平方和を計算すると、
+$$S_A = 3(12 - 16)^2 + 3(16 - 16)^2 + 3(20 - 16)^2 = 48 + 0 + 48 = 96$$
+$$S_E = \{(-2)^2 + 0^2 + 2^2\} + \{(-1)^2 + 0^2 + 1^2\} + \{(-2)^2 + 0^2 + 2^2\} = 8 + 2 + 8 = 18$$
+となり、総平方和は $S_T = 96 + 18 = 114$ である（直接 $(y_{ij} - 16)^2$ を足しても $36+16+4+1+0+1+4+16+36 = 114$ と一致する）。それぞれの自由度は $\phi_A = a - 1 = 2$、$\phi_E = N - a = 6$、$\phi_T = N - 1 = 8$ であり、平方和を自由度で割ったものが平均平方（$MS$）である。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">要因</th>
+<th style="text-align:center">平方和 $S$</th>
+<th style="text-align:center">自由度 $\phi$</th>
+<th style="text-align:center">平均平方 $MS$</th>
+<th style="text-align:center">$F$ 値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">水準間（$A$）</td>
+<td style="text-align:center">96</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">48</td>
+<td style="text-align:center">16.0</td>
+</tr>
+<tr>
+<td style="text-align:left">誤差（$E$）</td>
+<td style="text-align:center">18</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td style="text-align:left">全体（$T$）</td>
+<td style="text-align:center">114</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+</tr>
+</tbody>
+</table></div>
+<p>帰無仮説 $H_0: \alpha_1 = \alpha_2 = \alpha_3 = 0$ のもとでは、$MS_A$ も $MS_E$ も母分散 $\sigma^2$ の不偏推定量になり、その比 $F = MS_A / MS_E$ は自由度 $(a-1, N-a)$ の $F$ 分布に従う。もし水準間に差があれば $E[MS_A] = \sigma^2 + \frac{1}{a-1}\sum n_i \alpha_i^2 &gt; \sigma^2$ となって $F$ 値が大きくなるため、片側（上側）検定を行う。今回の例では $F = 48 / 3 = 16.0$ であり、$F_{2, 6}(0.05) = 5.143$ を大きく上回るから、有意水準 $5\%$ で「3種類の肥料の母平均はすべて等しいとは言えない」と結論づけられる。</p>
+
+<div id="fig-ch20"></div>
+<h2>どの群の間に差があるかを探る多重比較</h2>
+<p>分散分析で帰無仮説が棄却されても、「どの水準とどの水準の間に差があるか」までは分からない。ファミリーワイズ過誤率を有意水準 $\alpha$ 以下に保ちながら群間比較を行う手法が<strong>多重比較法</strong>である。</p>
+<p>最も単純な方法がボンフェローニ法である。比較するペアの総数を $m$ としたとき、個々の $t$ 検定の有意水準を $\alpha / m$ に厳しくする。ブールの不等式より全体の誤り確率は確実に $\alpha$ 以下に抑えられるが、$m$ が増えると検出力が下がりやすい。先の3水準データ（$m = 3$、$MS_E = 3$、各水準 $r = 3$）で $\alpha = 0.05$ とすると、片側確率 $0.05 / 6 \approx 0.00833$ に対する自由度 $6$ の $t$ 分布の点は $t_6(0.00833) = 3.287$ となる。2水準の平均の差が有意になる臨界値は $3.287 \times \sqrt{MS_E(1/3 + 1/3)} = 3.287 \times \sqrt{2} \approx 4.649$ である。</p>
+<p>すべての水準ペアを比較する用途に特化した方法が<strong>テューキーのHSD法</strong>（Honestly Significant Difference）である。各水準の標本サイズが等しい $r$ のとき、最大水準平均と最小水準平均の差を標準誤差 $\sqrt{MS_E / r}$ で割った統計量が従うスチューデント化された範囲分布の上側 $\alpha$ 点 $q(a, \phi_E; \alpha)$ を用い、次を棄却限界値とする。</p>
+<p>$$\text{HSD} = q(a, \phi_E; \alpha) \sqrt{\frac{MS_E}{r}}$$</p>
+<p>上の例では $q(3, 6; 0.05) = 4.339$、$\sqrt{MS_E / r} = \sqrt{3 / 3} = 1$ なので、$\text{HSD} = 4.339$ となる。ボンフェローニ法の $4.649$ より小さい基準で差を検出できることが分かる。実際の平均差は $|\bar{y}_{1.} - \bar{y}_{2.}| = 4$、$|\bar{y}_{2.} - \bar{y}_{3.}| = 4$、$|\bar{y}_{1.} - \bar{y}_{3.}| = 8$ なので、有意水準 $5\%$ で差が認められるのは $A_1$ と $A_3$ の間だけである。</p>
+<p>一方、新薬候補をすべて「標準薬（対照群）」だけと比較したいように、対照群と他の $a - 1$ 群の比較だけに関心があるときはダネット法を用いる。不要な処理群同士の比較を省いて専用の分布点を使うため、全ペアを調べるテューキー法より高い検出力が得られる。</p>
+
+<div id="fig-ch20-b"></div>
+<h2>二元配置分散分析と交互作用</h2>
+<p>2つの因子 $A$（$a$ 水準）と $B$（$b$ 水準）を同時に組み合わせる<strong>二元配置分散分析</strong>では、各組み合わせに1個しかデータがない「繰り返しなし」か、複数個ある「繰り返しあり」かで分析できる構造が変わる。</p>
+<p>各セル $(i, j)$ に $r$ 回の繰り返し観測 $y_{ijk}$ がある場合、モデルは次のように書ける。</p>
+<p>$$y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}$$</p>
+<p>ここで $\alpha_i, \beta_j$ はそれぞれの主効果、$(\alpha\beta)_{ij}$ は「因子 $A$ の水準によって因子 $B$ の効き方が変わる」という<strong>交互作用</strong>を表す（和が $0$ になる制約 $\sum_i \alpha_i = \sum_j \beta_j = \sum_i (\alpha\beta)_{ij} = \sum_j (\alpha\beta)_{ij} = 0$ を置く）。総平方和は4つの独立な成分に分解される。</p>
+<p>$$S_T = S_A + S_B + S_{A \times B} + S_E$$</p>
+<p>それぞれの自由度は $\phi_A = a - 1$、$\phi_B = b - 1$、$\phi_{A \times B} = (a - 1)(b - 1)$、$\phi_E = ab(r - 1)$ である。もし繰り返しがない（$r = 1$）と、$\phi_E = 0$ となってセル内の誤差平方和 $S_E$ を計算できない。そのため繰り返しなしの二元配置では交互作用がない（$(\alpha\beta)_{ij} = 0$）と仮定し、見かけ上の交互作用平方和 $S_{A \times B}$ を誤差平方和 $S_E$ の代用として主効果を検定する。</p>
+<p>繰り返しありの $2 \times 2$ 実験（$a = 2, b = 2, r = 2$、計 $8$ データ）で交互作用の働きを確かめてみよう。温度（$A_1$: 低温、$A_2$: 高温）と触媒（$B_1, B_2$）の収率データが次の通りだったとする。</p>
+<ul>
+<li>$(A_1, B_1)$: $10, 12$（セル平均 $11$）</li>
+<li>$(A_1, B_2)$: $14, 16$（セル平均 $15$）</li>
+<li>$(A_2, B_1)$: $18, 20$（セル平均 $19$）</li>
+<li>$(A_2, B_2)$: $10, 12$（セル平均 $11$）</li>
+</ul>
+<p>全体平均は $\bar{y}_{...} = (11 + 15 + 19 + 11)/4 = 14$ である。$A$ の水準平均は $\bar{y}_{1..} = 13$、$\bar{y}_{2..} = 15$ であり、$B$ の水準平均は $\bar{y}_{.1.} = 15$、$\bar{y}_{.2.} = 13$ となる。各平方和を計算する。</p>
+<p>$$S_A = 4(13 - 14)^2 + 4(15 - 14)^2 = 8, \qquad S_B = 4(15 - 14)^2 + 4(13 - 14)^2 = 8$$</p>
+<p>セル平均の交互作用成分は $\bar{y}_{ij.} - \bar{y}_{i..} - \bar{y}_{.j.} + \bar{y}_{...}$ で求まる。たとえば $(A_1, B_1)$ では $11 - 13 - 15 + 14 = -3$ であり、他3セルも同様に $+3, +3, -3$ となる。したがって、
+$$S_{A \times B} = 2\{(-3)^2 + 3^2 + 3^2 + (-3)^2\} = 72$$
+各セル内のばらつきはすべて $(-1)^2 + 1^2 = 2$ なので $S_E = 2 \times 4 = 8$ である（総平方和 $S_T = 8 + 8 + 72 + 8 = 96$）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">要因</th>
+<th style="text-align:center">平方和 $S$</th>
+<th style="text-align:center">自由度 $\phi$</th>
+<th style="text-align:center">平均平方 $MS$</th>
+<th style="text-align:center">$F$ 値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">因子 $A$</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">4.0</td>
+</tr>
+<tr>
+<td style="text-align:left">因子 $B$</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">4.0</td>
+</tr>
+<tr>
+<td style="text-align:left">交互作用 $A \times B$</td>
+<td style="text-align:center">72</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">72</td>
+<td style="text-align:center">36.0</td>
+</tr>
+<tr>
+<td style="text-align:left">誤差 $E$</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td style="text-align:left">全体 $T$</td>
+<td style="text-align:center">96</td>
+<td style="text-align:center">7</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+</tr>
+</tbody>
+</table></div>
+<p>$F_{1, 4}(0.05) = 7.709$ と比べると、主効果 $A, B$ はいずれも有意でない（$F = 4.0$）のに対し、交互作用 $A \times B$ は $F = 36.0$ と圧倒的に有意である。横軸に $B_1, B_2$ を取り、$A_1$ と $A_2$ のセル平均を折れ線で結んだ交互作用プロットを思い浮かべてみよう。$A_1$ は $11 \to 15$ と右上がり、$A_2$ は $19 \to 11$ と急な右下がりになり、2本の線が鮮やかに交差する。交互作用がないときは折れ線がほぼ平行になるが、この例のように線が交差する強い交互作用があると、水準平均を取った段階で正負の効果が相殺され、主効果が見かけ上消えてしまう。それゆえ二元配置では、まず交互作用の検定と交互作用プロットの確認を先に行い、交互作用が有意なら主効果だけで語らず組み合わせごとの水準で解釈する。</p>
+
+<div id="fig-ch20-a"></div>
+<h2>水準が固定か確率的かで変わる期待平均平方</h2>
+<p>これまでの例では、比較対象となる3種類の肥料や2種類の触媒そのものに関心があった。このように水準が特定の固定された対象であるモデルを<strong>母数模型</strong>（固定効果モデル）と呼ぶ。一方、工場に多数ある機械の中から無作為に $a$ 台を選んで機械間のばらつき $\sigma_A^2$ を推定したいように、水準自体を母集団からの無作為標本とみなすモデルを<strong>変量模型</strong>（変量効果モデル）と呼ぶ。また二元配置で因子 $A$ が母数、因子 $B$ が変量である場合を<strong>混合模型</strong>と呼ぶ。</p>
+<p>一元配置では母数模型でも変量模型でも検定統計量は $F = MS_A / MS_E$ で同じだが、二元配置の変量模型や混合模型では平均平方の期待値 $E[MS]$ の構造が変わり、$F$ 検定の分母に何を取るべきかが変化する。繰り返しありの二元配置（各セル $r$ 反復）における $E[MS]$ を比較すると次のようになる（母数因子の効果の2乗和を $\phi_A^2 = \frac{1}{a-1}\sum \alpha_i^2$、$\phi_B^2 = \frac{1}{b-1}\sum \beta_j^2$、$\phi_{AB}^2 = \frac{1}{(a-1)(b-1)}\sum (\alpha\beta)_{ij}^2$ と書く）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">要因</th>
+<th style="text-align:left">母数模型（$A, B$ とも母数）</th>
+<th style="text-align:left">変量模型（$A, B$ とも変量）</th>
+<th style="text-align:left">混合模型（$A$ 母数、$B$ 変量）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">$E[MS_A]$</td>
+<td style="text-align:left">$\sigma_E^2 + br\phi_A^2$</td>
+<td style="text-align:left">$\sigma_E^2 + r\sigma_{AB}^2 + br\sigma_A^2$</td>
+<td style="text-align:left">$\sigma_E^2 + r\sigma_{AB}^2 + br\phi_A^2$</td>
+</tr>
+<tr>
+<td style="text-align:left">$E[MS_B]$</td>
+<td style="text-align:left">$\sigma_E^2 + ar\phi_B^2$</td>
+<td style="text-align:left">$\sigma_E^2 + r\sigma_{AB}^2 + ar\sigma_B^2$</td>
+<td style="text-align:left">$\sigma_E^2 + ar\sigma_B^2$</td>
+</tr>
+<tr>
+<td style="text-align:left">$E[MS_{A \times B}]$</td>
+<td style="text-align:left">$\sigma_E^2 + r\phi_{AB}^2$</td>
+<td style="text-align:left">$\sigma_E^2 + r\sigma_{AB}^2$</td>
+<td style="text-align:left">$\sigma_E^2 + r\sigma_{AB}^2$</td>
+</tr>
+<tr>
+<td style="text-align:left">$E[MS_E]$</td>
+<td style="text-align:left">$\sigma_E^2$</td>
+<td style="text-align:left">$\sigma_E^2$</td>
+<td style="text-align:left">$\sigma_E^2$</td>
+</tr>
+</tbody>
+</table></div>
+<p>ここで注目すべきは混合模型の $E[MS_A]$ である。$A$ が母数で $B$ が変量の場合、母数因子 $A$ の主効果 $H_0: \phi_A^2 = 0$ が成り立っていても、$E[MS_A] = \sigma_E^2 + r\sigma_{AB}^2$ となり、誤差分散 $\sigma_E^2$ だけでなく交互作用分散 $r\sigma_{AB}^2$ が残る（制約付きモデルでは $\sum_i (\alpha\beta)_{ij} = 0$ により $E[MS_B]$ からは交互作用項が消えるが、無制約の定義では $E[MS_B]$ にも $r\sigma_{AB}^2$ が残る）。したがって混合模型で $A$ の主効果を検定するときは、$MS_A / MS_E$ ではなく、帰無仮説のもとで期待値が一致する $MS_{A \times B}$ を分母に用いた $F = MS_A / MS_{A \times B}$ を使う必要がある。変量模型でも $A, B$ 両方の主効果の分母は $MS_{A \times B}$ となる。</p>
+<h2>誤差を制御する実験計画の設計</h2>
+<p>実験から因子の効果を正しく引き出すには、データ解析だけでなく実験の割り付け段階から誤差を管理しなければならない。R. A. フィッシャーが提唱した<strong>実験計画の3原則</strong>は次の3つである。</p>
+<p>1つ目は反復であり、同じ条件で複数回実験を繰り返すことで、誤差分散 $\sigma^2$ の推定が可能になるとともに平均の推定精度が高まる。2つ目は無作為化であり、実験の順序や供試材料への処理の割り当てを乱数で決めることで、時間経過や作業者の慣れといった未知の系統誤差を偶然誤差へ転化し、バイアスを防ぐ。3つ目は局所管理であり、圃場の地力の違いや実験日の違いなど、あらかじめ分かっている大きな環境差を均質なブロック（層）に分け、ブロック内で各処理を比較して誤差分散を小さく抑える工夫である。</p>
+<p>局所管理を1方向に適用した計画が<strong>乱塊法</strong>である。たとえば4種類の肥料を4つの異なる畑（ブロック $R_1 \sim R_4$）で試すとき、各畑を4区画に分割し、4種類の肥料を無作為な順で1つずつ配置する。分析は「繰り返しなしの二元配置（処理因子＋ブロック因子）」と同じになり、畑同士の差をブロック平方和 $S_R$ として取り除くことで誤差平方和 $S_E$ を大幅に減らせる。</p>
+<p>環境差が縦方向と横方向の2方向（たとえば畑の南北の傾きと東西の日当たり、あるいは運転手と車種）にある場合は<strong>ラテン方格法</strong>を使う。水準数 $k$ のとき、$k \times k$ のマス目の各行・各列に $k$ 種類の処理 $A, B, C, D$ がちょうど1回ずつ現れるように配置する。たとえば $4 \times 4$ のラテン方格は次のようになる。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">行＼列</th>
+<th style="text-align:center">列1</th>
+<th style="text-align:center">列2</th>
+<th style="text-align:center">列3</th>
+<th style="text-align:center">列4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">行1</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">B</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">D</td>
+</tr>
+<tr>
+<td style="text-align:center">行2</td>
+<td style="text-align:center">B</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td style="text-align:center">行3</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">B</td>
+</tr>
+<tr>
+<td style="text-align:center">行4</td>
+<td style="text-align:center">D</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">B</td>
+<td style="text-align:center">C</td>
+</tr>
+</tbody>
+</table></div>
+<p>$k^2$ 回の実験だけで行効果（自由度 $k-1$）、列効果（$k-1$）、処理効果（$k-1$）の3要因を同時に分離できる（交互作用はないと仮定する）。誤差の自由度は総自由度 $k^2 - 1$ から $3(k - 1)$ を引いた $(k - 1)(k - 2)$ である。$4 \times 4$ なら誤差自由度は $3 \times 2 = 6$ になる。</p>
+<p>一方、現実の工場実験では「炉の温度（因子 $A$）」を変えるのには何時間もかかるが、「材料の種類（因子 $B$）」は炉の中に同時に並べて簡単に変えられる、といった状況がよくある。このように水準変更が難しい因子 $A$ を大きな実験単位（一次単位）に割り付け、その内部を分割した小さな単位（二次単位）に水準変更しやすい因子 $B$ を無作為に割り付ける計画を<strong>分割法</strong>と呼ぶ。分割法では一次単位間の誤差（一次誤差 $E_1$）と二次単位間の誤差（二次誤差 $E_2$）の2種類の誤差が存在し、一般に $E_1$ のほうが大きい。そのため因子 $A$ の検定には一次誤差 $MS_{E1}$ を、因子 $B$ と交互作用 $A \times B$ の検定には二次誤差 $MS_{E2}$ を分母として使い分ける。</p>
+<h2>直交表を用いた一部実施要因計画</h2>
+<p>2水準の因子が $7$ 個あるとき、すべての組み合わせを試す全要因実験には $2^7 = 128$ 回の実験が必要になり、コストや時間の面で実行不可能なことが多い。しかし現実の系では3因子以上の高次交互作用は無視できるほど小さい場合が多いため、主効果や重要な2因子交互作用だけを効率よく推定できるように実験回数を間引くのが<strong>一部実施要因計画</strong>であり、その割り付け表が<strong>直交表</strong>である。</p>
+<p>最も小さい直交表 $L_4(2^3)$ は、$4$ 回の実験で最大 $3$ 個の2水準因子を調べられる。また $L_8(2^7)$ は $8$ 回の実験で最大 $7$ 個の2水準因子を扱える。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">実験番号</th>
+<th style="text-align:center">列1</th>
+<th style="text-align:center">列2</th>
+<th style="text-align:center">列3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">2</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">2</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>$L_4(2^3)$ のどの2列を選んでも、$(1,1), (1,2), (2,1), (2,2)$ の4通りの組み合わせがちょうど1回ずつ均等に現れる。この性質を直交性と呼び、ある列の水準1と水準2の平均差を計算したとき、他の列の主効果の影響が完全に相殺されることを保証する。</p>
+<p>具体例として、$L_4$ の列1に $A$、列2に $B$、列3に $C$ を割り付け、実験結果が順に $y = (12, 16, 20, 24)$ と得られたとする（合計 $72$、平均 $18$）。各列の水準1の合計と水準2の合計を比べると、</p>
+<ul>
+<li>列1（$A$）: $A_1 = 12 + 16 = 28$、$A_2 = 20 + 24 = 44$ より $S_A = \frac{(28 - 44)^2}{4} = \frac{256}{4} = 64$</li>
+<li>列2（$B$）: $B_1 = 12 + 20 = 32$、$B_2 = 16 + 24 = 40$ より $S_B = \frac{(32 - 40)^2}{4} = \frac{64}{4} = 16$</li>
+<li>列3（$C$）: $C_1 = 12 + 24 = 36$、$C_2 = 16 + 20 = 36$ より $S_C = \frac{(36 - 36)^2}{4} = 0$</li>
+</ul>
+<p>総平方和 $S_T = (-6)^2 + (-2)^2 + 2^2 + 6^2 = 80$ が、直交性のおかげで $64 + 16 + 0 = 80$ とぴったり各列の平方和に分解された。</p>
+<p>ここで注意すべき現象が<strong>交絡</strong>である。$L_4$ の列1と列2の積の符号（水準1を $-1$、水準2を $+1$ と対応づけた積）を取ると、4行それぞれ $(+1, -1, -1, +1)$ となり、列3のパターン $(1, 2, 2, 1)$ と完全に一致する。つまり列3には交互作用 $A \times B$ が現れる。もし列3に第3の因子 $C$ を割り付けると、列3から計算した効果は「$C$ の主効果」と「$A \times B$ の交互作用」の和になり、両者を切り分けられない（交絡する）。交互作用 $A \times B$ を分離して推定したいなら、列3は別の因子を置かずに空けておく必要がある。</p>
+<p>$L_8(2^7)$ では列1から列7までの7列があり、たとえば列1（$a$）、列2（$b$）、列4（$c$）を基本列とすると、残りの列には次の交互作用が割り当てられる。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">列番号</th>
+<th style="text-align:center">1</th>
+<th style="text-align:center">2</th>
+<th style="text-align:center">3</th>
+<th style="text-align:center">4</th>
+<th style="text-align:center">5</th>
+<th style="text-align:center">6</th>
+<th style="text-align:center">7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">成分表示</td>
+<td style="text-align:center">$a$</td>
+<td style="text-align:center">$b$</td>
+<td style="text-align:center">$ab$</td>
+<td style="text-align:center">$c$</td>
+<td style="text-align:center">$ac$</td>
+<td style="text-align:center">$bc$</td>
+<td style="text-align:center">$abc$</td>
+</tr>
+</tbody>
+</table></div>
+<p>たとえば $L_8$ で4因子 $A, B, C, D$ を割り付け、$A \times B$ と $A \times C$ の交互作用も推定したいときは、$A$ を列1、$B$ を列2、$C$ を列4に置けば、$A \times B$ は列3、$A \times C$ は列5に現れる。残る列6と列7のうち、たとえば列7に $D$ を置けば（$D$ は3因子交互作用 $A \times B \times C$ とのみ交絡）、重要な主効果と2因子交互作用を交絡させずに推定し、空いた列6を誤差の推定に充てることができる。こうした列同士の交互作用関係を図式化したものが線点図であり、割り付け設計の指針として用いられる。</p>
+<h2>確認問題</h2>
+<h3>問題1</h3>
+<p>4種類の処理（$A_1 \sim A_4$）を各 $5$ 回ずつ反復した計 $20$ 個のデータに対して一元配置分散分析を行ったところ、水準間平方和 $S_A = 120$、総平方和 $S_T = 200$ を得た。</p>
+<ol>
+<li>残差平方和 $S_E$、水準間および誤差の自由度と平均平方、$F$ 値を求め、有意水準 $5\%$ で検定せよ（$F_{3, 16}(0.05) = 3.239$）。</li>
+<li>このデータに対してテューキーのHSD法（有意水準 $5\%$）で全ペアを比較するとき、2水準の平均の差が有意と判定される臨界値 $\text{HSD}$ を求めよ（$q(4, 16; 0.05) = 4.046$）。</li>
+</ol>
+<h3>問題2</h3>
+<p>繰り返しありの二元配置分散分析において、因子 $A$（$a$ 水準）を母数因子、因子 $B$（$b$ 水準）を変量因子とする混合模型を考える。各セルの繰り返し数は $r$（$r \ge 2$）である。</p>
+<ol>
+<li>因子 $A$ の主効果 $H_0: \alpha_1 = \dots = \alpha_a = 0$ を検定するとき、分母に $MS_E$ ではなく $MS_{A \times B}$ を用いる理由を、期待平均平方 $E[MS]$ の式から説明せよ。</li>
+<li>この検定統計量 $F = MS_A / MS_{A \times B}$ が帰無仮説のもとで従う $F$ 分布の自由度を答えよ。</li>
+</ol>
+<h3>問題3</h3>
+<p>実験計画法の配置と自由度について、以下の問いに答えよ。</p>
+<ol>
+<li>$4 \times 4$ のラテン方格法で実験を行ったときの、行・列・処理・誤差の自由度をそれぞれ求めよ。</li>
+<li>直交表 $L_8(2^7)$ の列1に因子 $A$、列2に因子 $B$、列4に因子 $C$ を割り付けたとする。交互作用 $A \times B$ と $B \times C$ はそれぞれ第何列に現れるか。また、第3列に別の因子 $D$ を割り付けた場合に起きる問題を簡潔に述べよ。</li>
+</ol>
+<details class="answer-box"><summary>解答と解説を表示する</summary><div class="answer-body">
+<p><strong>問題1</strong></p>
+<ol>
+<li>平方和の分解 $S_T = S_A + S_E$ より、$S_E = 200 - 120 = 80$ である。水準数 $a = 4$、総観測数 $N = 20$ なので、自由度は $\phi_A = 4 - 1 = 3$、$\phi_E = 20 - 4 = 16$ となる。よって平均平方は $MS_A = 120 / 3 = 40$、$MS_E = 80 / 16 = 5$ であり、$F$ 値は
+$$F = \frac{MS_A}{MS_E} = \frac{40}{5} = 8.0$$
+と求まる。$8.0 &gt; 3.239$ なので、有意水準 $5\%$ で帰無仮説を棄却し、処理間に平均の差があると判断する。</li>
+<li>各水準の繰り返し数は $r = 5$ なので、
+$$\text{HSD} = q(4, 16; 0.05)\sqrt{\frac{MS_E}{r}} = 4.046 \times \sqrt{\frac{5}{5}} = 4.046$$
+となる。2水準の標本平均の差の絶対値が $4.046$ を超えれば有意差ありと判定する。</li>
+</ol>
+<p><strong>問題2</strong></p>
+<ol>
+<li>混合模型では $E[MS_A] = \sigma_E^2 + r\sigma_{AB}^2 + br\phi_A^2$、$E[MS_{A \times B}] = \sigma_E^2 + r\sigma_{AB}^2$、$E[MS_E] = \sigma_E^2$ となる。帰無仮説 $\phi_A^2 = 0$ のもとで $E[MS_A] = \sigma_E^2 + r\sigma_{AB}^2$ となるため、分母に $MS_E$ を使うと交互作用分散 $\sigma_{AB}^2 &gt; 0$ の影響で $F$ 値が不当に大きくなり、主効果がなくても棄却されやすくなる。分母に $MS_{A \times B}$ を採ることで、帰無仮説のもとで分子と分母の期待値が等しくなり、正しく主効果を検定できる。</li>
+<li>分子 $MS_A$ の自由度は $a - 1$、分母 $MS_{A \times B}$ の自由度は $(a - 1)(b - 1)$ なので、自由度 $(a - 1,\; (a - 1)(b - 1))$ の $F$ 分布に従う。</li>
+</ol>
+<p><strong>問題3</strong></p>
+<ol>
+<li>$k = 4$ のラテン方格法では総観測数が $k^2 = 16$（総自由度 $15$）である。行、列、処理の自由度はいずれも $k - 1 = 3$ であり、誤差の自由度は $15 - 3 - 3 - 3 = 6$（公式 $(k-1)(k-2) = 3 \times 2 = 6$）となる。</li>
+<li>$L_8(2^7)$ の成分表示では列1が $a$、列2が $b$、列4が $c$ なので、$A \times B$（$ab$）は第3列、$B \times C$（$bc$）は第6列に現れる。第3列に因子 $D$ を割り付けると、因子 $D$ の主効果と交互作用 $A \times B$ が交絡し、第3列の平方和が大きくなってもそれが $D$ の効果によるものか $A \times B$ の交互作用によるものかを区別できなくなる。</li>
+</ol>
+<p><a href="19_other_regression_methods.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="21_sampling_methods.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="19_other_regression_methods.html">← 第19章 回帰分析その他</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="21_sampling_methods.html">第21章 標本調査法 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part2.js"></script>
+  <script src="../assets/fig_extra2.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第19章 回帰分析その他 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html" class="active">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第19章 回帰分析その他</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch19-a">OLS vs 重み付き最小二乗法</a> <a href="#fig-ch19">リッジ(L2) vs ラッソ(L1)幾何</a> <a href="#fig-ch19-b">平滑化スプラインのλ調整</a></div>
+<p>最小二乗法（OLS）が最良線形不偏推定量（BLUE）になるのは、誤差項が互いに無相関で分散が一定であるというガウス・マルコフの仮定が満たされ、かつ説明変数同士に強い線形従属がないときに限られる。実データではこの前提が崩れる場面がいくつもある。</p>
+<p>たとえば、店舗の売場面積 $x_i$（単位：百平方メートル）から売上高 $y_i$（単位：百万円）を予測する原点通過モデル $y_i = \beta x_i + \varepsilon_i$ を考える。大規模店ほど売上のばらつきが大きいため、誤差分散が面積の2乗に比例する $\operatorname{Var}(\varepsilon_i) = \sigma^2 x_i^2$ という不均一分散があるとしよう。次の4店舗のデータが得られたとする。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">店舗 $i$</th>
+<th style="text-align:center">1</th>
+<th style="text-align:center">2</th>
+<th style="text-align:center">3</th>
+<th style="text-align:center">4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">面積 $x_i$</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">8</td>
+</tr>
+<tr>
+<td style="text-align:center">売上 $y_i$</td>
+<td style="text-align:center">2.2</td>
+<td style="text-align:center">4.0</td>
+<td style="text-align:center">9.6</td>
+<td style="text-align:center">12.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>通常の最小二乗法を適用すると、$\sum x_i y_i = 2.2 + 8.0 + 38.4 + 102.4 = 151.0$、$\sum x_i^2 = 1 + 4 + 16 + 64 = 85$ より、$\hat{\beta}_{\text{OLS}} = 151.0 / 85 \approx 1.7765$ を得る。店舗4の観測値だけが $x_4 = 8$ と大きいため、残差平方和の中で店舗4の誤差が過大な影響力を持ってしまう。実際、$\hat{\beta}_{\text{OLS}}$ は不偏推定量ではあるものの、その分散は
+$$\operatorname{Var}(\hat{\beta}_{\text{OLS}}) = \frac{\sum x_i^2 \operatorname{Var}(\varepsilon_i)}{(\sum x_i^2)^2} = \frac{\sum x_i^4}{(\sum x_i^2)^2}\sigma^2 = \frac{1 + 16 + 256 + 4096}{85^2}\sigma^2 = \frac{4369}{7225}\sigma^2 \approx 0.6047\sigma^2$$
+と大きく膨らむ。誤差のばらつきが大きい店舗4に引きずられないよう、精度の高い観測に大きな重みを置く推定法が求められる。</p>
+<h2>誤差の分散や相関が一様でない場合の推定</h2>
+<p>線形モデル $y = X\beta + \varepsilon$ において、誤差ベクトルの平均は $E[\varepsilon] = 0$ だが、分散共分散行列が $\operatorname{Var}(\varepsilon) = \sigma^2 V$（$V$ は既知の正定値対称行列）である状況を考える。$V$ が単位行列でないためガウス・マルコフの仮定はそのままでは使えないが、正定値行列 $V$ には $V = P P^T$ を満たす正則行列 $P$（たとえば対称平方根 $V^{1/2}$）が存在する。モデルの両辺に左から $P^{-1}$ を掛けると、変換後のモデルは次の形になる。</p>
+<p>$$P^{-1} y = P^{-1} X \beta + P^{-1} \varepsilon$$</p>
+<p>変換後の誤差 $u = P^{-1}\varepsilon$ の分散共分散行列を計算すると、
+$$\operatorname{Var}(u) = P^{-1} (\sigma^2 V) (P^{-1})^T = \sigma^2 P^{-1} P P^T (P^T)^{-1} = \sigma^2 I$$
+となり、等分散かつ無相関の条件を回復する。したがって、変換後のモデルに通常の最小二乗法を適用すれば BLUE が得られる。$(P^{-1})^T P^{-1} = (P P^T)^{-1} = V^{-1}$ を用いて整理すると、<strong>一般化最小二乗法</strong>（GLS）の推定量が導かれる。</p>
+<p>$$\hat{\beta}_{\text{GLS}} = \left\{ (P^{-1}X)^T (P^{-1}X) \right\}^{-1} (P^{-1}X)^T (P^{-1}y) = (X^T V^{-1} X)^{-1} X^T V^{-1} y$$</p>
+<p>その分散共分散行列は $\operatorname{Var}(\hat{\beta}_{\text{GLS}}) = \sigma^2 (X^T V^{-1} X)^{-1}$ である。時系列データで誤差に自己相関がある場合（$V$ の非対角成分が $0$ でない場合）にも、この式がそのまま機能する。</p>
+<p>特に誤差同士は無相関で、分散だけが観測ごとに異なる $\operatorname{Var}(\varepsilon_i) = \sigma^2 / w_i$ の場合、$V^{-1} = W = \operatorname{diag}(w_1, \dots, w_n)$ は対角行列になる。この特別な場合を<strong>重み付き最小二乗法</strong>（WLS）と呼び、$\sum_{i=1}^n w_i (y_i - x_i^T\beta)^2$ を最小化する解 $\hat{\beta}_{\text{WLS}} = (X^T W X)^{-1} X^T W y$ を求める。</p>
+<p>冒頭の4店舗のデータに WLS を適用してみよう。$\operatorname{Var}(\varepsilon_i) = \sigma^2 x_i^2$ なので、最適な重みは分散の逆数に比例する $w_i = 1 / x_i^2$ である。すると WLS 推定量は
+$$\hat{\beta}_{\text{WLS}} = \frac{\sum_{i=1}^4 (1/x_i^2) x_i y_i}{\sum_{i=1}^4 (1/x_i^2) x_i^2} = \frac{1}{4}\sum_{i=1}^4 \frac{y_i}{x_i} = \frac{2.2 + 2.0 + 2.4 + 1.6}{4} = 2.05$$
+と求まる。分散は $\operatorname{Var}(\hat{\beta}_{\text{WLS}}) = \sigma^2 / \sum w_i x_i^2 = \sigma^2 / 4 = 0.25\sigma^2$ となり、OLS の $0.6047\sigma^2$ に比べて半分以下にまで縮小した。実務で $V$ が未知のときは、まず OLS の残差から $V$ を推定して $\hat{V}$ を作り、$(X^T \hat{V}^{-1} X)^{-1} X^T \hat{V}^{-1} y$ を計算する実行可能一般化最小二乗法（FGLS）を用いる。</p>
+
+<div id="fig-ch19-a"></div>
+<h2>多重共線性と正則化による係数の縮小</h2>
+<p>ガウス・マルコフの仮定が成り立っていても、説明変数同士の相関が極端に高い（多重共線性がある）場合や、説明変数の数 $p$ が標本サイズ $n$ に比べて多い場合、OLS 推定量は非常に不安定になる。簡単な数値例でこの現象を見る。中心化・標準化済みの2変数に対して、グラム行列が
+$$X^T X = \begin{pmatrix} 100 &amp; 99 \\ 99 &amp; 100 \end{pmatrix}$$
+であったとする。真の係数を $\beta = (1, 1)^T$ とすれば誤差がないときの $X^T y$ は $(199, 199)^T$ だが、わずかな観測誤差が乗って $X^T y = (200, 198)^T$ になったとする。行列式は $\det(X^T X) = 100^2 - 99^2 = 199$ と小さく、逆行列は
+$$(X^T X)^{-1} = \frac{1}{199}\begin{pmatrix} 100 &amp; -99 \\ -99 &amp; 100 \end{pmatrix}$$
+となる。これに $X^T y = (200, 198)^T$ を掛けると、OLS 推定値は
+$$\hat{\beta}_{\text{OLS}} = \frac{1}{199}\begin{pmatrix} 20000 - 19602 \\ -19800 + 19800 \end{pmatrix} = \begin{pmatrix} 398/199 \\ 0 \end{pmatrix} = \begin{pmatrix} 2.0 \\ 0.0 \end{pmatrix}$$
+と計算される。右辺がたった $\pm 1$ ずれただけで、真の $(1, 1)$ から $(2, 0)$ へ大きく乖離した。原因は $X^T X$ の固有値にある。この行列の固有値は $199$ と $1$ であり、最小固有値 $1$ の逆数が分散を跳ね上げている。</p>
+<p>この不安定さを抑えるため、残差平方和に回帰係数の大きさに対する罰則（ペナルティ）を加える手法が<strong>正則化回帰</strong>である。係数の2乗和（$L_2$ ノルムの2乗）を罰則とする<strong>リッジ回帰</strong>では、次の目的関数を最小化する（切片 $\beta_0$ は罰則の対象から外すため、あらかじめ説明変数と目的変数を中心化・標準化しておく）。</p>
+<p>$$L_{\text{ridge}}(\beta) = \sum_{i=1}^n (y_i - x_i^T \beta)^2 + \lambda \sum_{j=1}^p \beta_j^2 = \|y - X\beta\|_2^2 + \lambda \|\beta\|_2^2$$</p>
+<p>ここで $\lambda \ge 0$ は罰則の強さを決める正則化パラメータである。$\beta$ で微分して $0$ と置くと $2 X^T X \beta - 2 X^T y + 2\lambda \beta = 0$ となり、解析解が求まる。</p>
+<p>$$\hat{\beta}_{\text{ridge}} = (X^T X + \lambda I_p)^{-1} X^T y$$</p>
+<p>$X^T X$ の対角成分に $\lambda$ を足すことで、すべての固有値が $d_k$ から $d_k + \lambda$ へ底上げされ、$X^T X$ が特異（ランク落ち）であっても必ず逆行列が存在する。先ほどの数値例に $\lambda = 1$ を入れてみると、
+$$X^T X + I_2 = \begin{pmatrix} 101 &amp; 99 \\ 99 &amp; 101 \end{pmatrix}, \qquad \det(X^T X + I_2) = (101 - 99)(101 + 99) = 400$$
+となり、リッジ推定値は
+$$\hat{\beta}_{\text{ridge}} = \frac{1}{400}\begin{pmatrix} 101 &amp; -99 \\ -99 &amp; 101 \end{pmatrix}\begin{pmatrix} 200 \\ 198 \end{pmatrix} = \frac{1}{400}\begin{pmatrix} 598 \\ 198 \end{pmatrix} = \begin{pmatrix} 1.495 \\ 0.495 \end{pmatrix}$$
+と、真値 $(1, 1)$ に向かって大幅に安定した。</p>
+<p>リッジ回帰では $\lambda &gt; 0$ のとき $E[\hat{\beta}_{\text{ridge}}] = (X^T X + \lambda I)^{-1} X^T X \beta \neq \beta$ となるため、不偏性は失われバイアスが生じる。しかし同時に推定量の分散は単調に減少する。推定精度を測る平均二乗誤差（MSE）は「$\text{バイアス}^2 + \text{分散}$」に分解できるから、適度な $\lambda$ を交差検証で選ぶことで、わずかなバイアスを受け入れる代わりに分散を大きく減らし、OLS より低い予測誤差を達成できる。これが<strong>バイアス・分散トレードオフ</strong>である。</p>
+<h2>ラッソ回帰が変数を削る仕組みとElastic Net</h2>
+<p>リッジ回帰は係数を $0$ に近づける（縮小する）だけで、$\lambda$ が有限である限り係数が厳密に $0$ になることはない。不要な説明変数を自動的にモデルから除外する変数選択を同時に行いたいときは、罰則項を係数の絶対値の和（$L_1$ ノルム）に替えた<strong>ラッソ回帰</strong>（LASSO）を用いる。</p>
+<p>$$L_{\text{lasso}}(\beta) = \sum_{i=1}^n (y_i - x_i^T \beta)^2 + \lambda \sum_{j=1}^p |\beta_j| = \|y - X\beta\|_2^2 + \lambda \|\beta\|_1$$</p>
+<p>なぜ $L_1$ 罰則だと係数が厳密に $0$ になるのか、まず計算で確かめよう。説明変数が正規直交化されており $X^T X = I_p$ を満たす場合を考える。$z = X^T y$ と置くと、残差平方和は $\|y\|_2^2 + \sum_{j=1}^p (\beta_j^2 - 2 z_j \beta_j)$ と各成分ごとに分離できる。第 $j$ 成分の目的関数 $f(\beta_j) = \beta_j^2 - 2 z_j \beta_j + \lambda |\beta_j|$ を最小化する。$\beta_j &gt; 0$ のとき微分は $2\beta_j - 2z_j + \lambda = 0$ より $\beta_j = z_j - \lambda / 2$ であり、これが正になるのは $z_j &gt; \lambda / 2$ のときに限られる。同様に $\beta_j &lt; 0$ で解が存在するのは $z_j &lt; -\lambda / 2$ のときだけである。$|z_j| \le \lambda / 2$ の範囲では、$0$ より右で導関数が正、左で負になるため、最小値は厳密に $\beta_j = 0$ で達成される。したがって直交計画のもとでのラッソ解は、次の軟閾値関数で表せる。</p>
+<p>$$\hat{\beta}_j^{\text{lasso}} = \operatorname{sign}(z_j) \max\!\left(|z_j| - \frac{\lambda}{2},\, 0\right)$$</p>
+<p>同じ直交計画でのリッジ解が $\hat{\beta}_j^{\text{ridge}} = z_j / (1 + \lambda)$ と一律の比率で縮小するのと対照的に、ラッソは一定の閾値 $\lambda/2$ 以下の係数を切り捨てて $0$ にする。</p>
+<p>一般の非直交な $X$ に対しては、ラグランジュの未定乗数法と等価な制約付き最適化の視点が幾何学的な理解を助ける。リッジ回帰は「$\beta_1^2 + \beta_2^2 \le t$（円盤）」の制約下で残差平方和を最小化し、ラッソ回帰は「$|\beta_1| + |\beta_2| \le t$（菱形）」の制約下で最小化する。残差平方和の等高線は OLS 解 $\hat{\beta}_{\text{OLS}}$ を中心とする楕円群を描く。楕円を広げていって制約領域に初めて接する点が最適解となるが、円盤の境界は滑らかなので軸以外の場所で接することがほとんどなのに対し、菱形は座標軸上に鋭い頂点を持つため、楕円が頂点（すなわち $\beta_1 = 0$ または $\beta_2 = 0$ の点）にぶつかりやすい。このように、多数の係数が厳密に $0$ になる性質を<strong>スパース性</strong>と呼ぶ。</p>
+<p>ラッソ回帰には、互いに強く相関した説明変数のグループがあるとき、そのうちの1つだけを恣意的に選んで残りを $0$ にしてしまう性質や、$p &gt; n$ のときに最大でも $n$ 個の変数しか選べないという制約がある。これらを補うため、$L_1$ 罰則と $L_2$ 罰則を線形結合したものが <strong>Elastic Net</strong> である。</p>
+<p>$$L_{\text{EN}}(\beta) = \|y - X\beta\|_2^2 + \lambda \left\{ \alpha \|\beta\|_1 + (1 - \alpha)\|\beta\|_2^2 \right\} \qquad (0 \le \alpha \le 1)$$</p>
+<p>$\alpha = 1$ ならラッソ、$\alpha = 0$ ならリッジに一致する。$0 &lt; \alpha &lt; 1$ とすることで、スパースな変数選択を保ちつつ、相関の高い変数群をまとめて取り込むグループ化効果が得られる。</p>
+
+<div id="fig-ch19"></div>
+<h2>次元削減を伴う回帰手法</h2>
+<p>多重共線性や高次元データに対処するもう1つの道筋は、$p$ 個の説明変数を少数の新しい合成変数（成分）へ圧縮してから回帰を行う方法である。</p>
+<p><strong>主成分回帰</strong>（PCR）では、まず説明変数行列 $X$（標準化済み）に主成分分析を施し、分散が大きい順に $m$ 個（$m &lt; p$）の主成分得点 $Z_1, \dots, Z_m$ を取り出す。主成分同士は互いに直交（無相関）なので、$Z_1, \dots, Z_m$ を説明変数として $y$ に最小二乗回帰を行えば多重共線性は完全に解消する。ただし PCR は主成分を作る段階で目的変数 $y$ を一切参照しないため、説明変数側の分散は小さくても $y$ の予測に強く効く方向を誤って捨ててしまう弱点がある。</p>
+<p>この弱点を補うのが<strong>部分的最小二乗法</strong>（PLS）である。PLS は説明変数 $X$ の線形結合 $t_1 = X w_1$ を作る際、$X$ 自身の分散だけでなく目的変数 $y$ との共分散 $\operatorname{Cov}(X w_1, y)$ が最大になるように重みベクトル $w_1$ を決める。第1成分 $t_1$ を取り出した後、$X$ と $y$ から $t_1$ で説明できる成分を差し引いた残差に対して同じ操作を繰り返し、直交する $m$ 個の潜在成分 $t_1, \dots, t_m$ を順に構成する。成分数 $m$ は PCR でも PLS でも交差検証で選ぶのが一般的であり、同じ成分数で比べると $y$ の情報を利用する PLS のほうが少ない成分で高い予測精度に達しやすい。</p>
+<h2>曲線を柔軟に当てはめる平滑化と加法モデル</h2>
+<p>説明変数 $x$ と応答 $y$ の関係が直線では捉えられないとき、まず思い浮かぶのは $d$ 次多項式回帰 $\beta_0 + \beta_1 x + \dots + \beta_d x^d$ である。しかし次数 $d$ を大きくすると、データの端の領域で曲線が激しく上下に振動するルンゲ現象が起きやすく、一部の外れ値が全体の曲線形状を歪めてしまう。</p>
+<p>そこで $x$ の定義域をいくつかの<strong>節点</strong>（ノット） $\xi_1 &lt; \xi_2 &lt; \dots &lt; \xi_K$ で区切り、各区間ごとに低次（通常は3次）の多項式を当てはめて節点で滑らかにつないだ関数が<strong>スプライン回帰</strong>である。3次スプラインでは、節点において関数値・1階微分・2階微分が連続になるよう制約を課す。切断べき基底 $(x - \xi_k)_+^3 = \max(x - \xi_k, 0)^3$ を使えば、</p>
+<p>$$f(x) = \beta_0 + \beta_1 x + \beta_2 x^2 + \beta_3 x^3 + \sum_{k=1}^K \gamma_k (x - \xi_k)_+^3$$</p>
+<p>と線形モデルの形で表現でき、パラメータは通常の最小二乗法で推定できる。さらに両端の節点の外側（$x &lt; \xi_1$ と $x &gt; \xi_K$）で曲線が直線になるよう2階微分を $0$ に固定したものを自然3次スプラインと呼び、外挿領域での不安定な暴れを抑えられる。</p>
+<p>節点の位置や個数を人手で決める煩わしさをなくした手法が<strong>平滑化スプライン</strong>である。データへの当てはまりの良さと曲線の滑らかさのバランスを取るため、次の罰則付き残差平方和を関数 $f$ について最小化する。</p>
+<p>$$\sum_{i=1}^n \{y_i - f(x_i)\}^2 + \lambda \int \{f''(x)\}^2 dx$$</p>
+<p>第2項の $\int \{f''(x)\}^2 dx$ は曲線の曲がり具合（曲率の2乗積分）を測る量である。$\lambda \to 0$ では全データ点を厳密に通る補間曲線に近づき、$\lambda \to \infty$ では $f''(x) = 0$ が強制されて通常の単回帰直線に収束する。興味深いことに、すべての滑らかな関数の中からこの目的関数を最小にする解は、各観測点 $x_1, \dots, x_n$ を節点に持つ自然3次スプラインになることが知られている。</p>
+<p>別の非パラメトリックな曲線推定法に<strong>局所回帰</strong>（LOESS など）やカーネル平滑化がある。予測したい点 $x_0$ を固定し、$x_0$ に近い観測点には大きな重み、遠い観測点には小さな重み（カーネル関数による重み）を与えて、$x_0$ の近傍だけで定数や1次式・2次式を重み付き最小二乗法で当てはめる。これを各 $x_0$ について繰り返すことで滑らかな曲線を描く。局所的な窓幅（バンド幅）を広げれば滑らかになるがバイアスが増え、狭めれば柔軟になるが分散が増える。</p>
+<p>説明変数が複数あるとき、完全な非パラメトリック多変数関数 $f(x_1, \dots, x_p)$ を推定しようとすると、次元の呪いによりデータが急激に疎になる。そこで、各説明変数の滑らかな1変数関数 $f_j(x_j)$ を足し合わせる形に制限したモデルが<strong>一般化加法モデル</strong>（GAM）である。GLM の線形予測子を非線形関数の和に置き換えた形で表す。</p>
+<p>$$g(\mu_i) = \beta_0 + f_1(x_{i1}) + f_2(x_{i2}) + \dots + f_p(x_{ip})$$</p>
+<p>各 $f_j$ は平滑化スプラインや局所回帰を用いてバックフィッティング法（1つの変数以外の残差に平滑化を当てはめる反復法）などで推定する。変数間の交互作用がない限り、非線形な関係を捉えつつ、各変数の効果を個別のグラフとして解釈できる強みがある。</p>
+
+<div id="fig-ch19-b"></div>
+<h2>階層構造を扱う線形混合モデル</h2>
+<p>複数の学校から生徒を抽出して学力を測ったり、同じ患者に対して複数回の検査を行ったりすると、同じ学校や同じ患者に属する観測値同士は正の相関を持つ。このような階層構造や反復測定があるデータに通常の独立誤差モデルを当てはめると、標準誤差が過小評価され誤った推論につながる。</p>
+<p>全母集団に共通する説明変数の効果である<strong>固定効果</strong> $\beta$ に加え、グループ（学校や患者など）ごとの個体差を確率変数として組み込む<strong>変量効果</strong> $u$ を導入したモデルが<strong>線形混合モデル</strong>である。行列表記では次のように書ける。</p>
+<p>$$y = X\beta + Z u + \varepsilon, \qquad u \sim N(0, G), \quad \varepsilon \sim N(0, R)$$</p>
+<p>ここで $u$ と $\varepsilon$ は互いに独立とする。最も基本的な例として、グループ $i$ に属する $j$ 番目の観測値に対するランダム切片モデルを考える。</p>
+<p>$$y_{ij} = \beta_0 + \beta_1 x_{ij} + u_i + \varepsilon_{ij}, \qquad u_i \stackrel{\text{i.i.d.}}{\sim} N(0, \sigma_u^2), \quad \varepsilon_{ij} \stackrel{\text{i.i.d.}}{\sim} N(0, \sigma_\varepsilon^2)$$</p>
+<p>1つの観測値の周辺分散は $\operatorname{Var}(y_{ij}) = \sigma_u^2 + \sigma_\varepsilon^2$ である。一方、同じグループ $i$ に属する異なる2観測 $y_{ij}$ と $y_{ik}$（$j \neq k$）は共通の変量効果 $u_i$ を共有するため、その共分散は $\operatorname{Cov}(y_{ij}, y_{ik}) = \operatorname{Var}(u_i) = \sigma_u^2$ となる。この結果、同一グループ内の2観測間の相関係数は次の式で与えられる。</p>
+<p>$$\text{ICC} = \frac{\operatorname{Cov}(y_{ij}, y_{ik})}{\sqrt{\operatorname{Var}(y_{ij})\operatorname{Var}(y_{ik})}} = \frac{\sigma_u^2}{\sigma_u^2 + \sigma_\varepsilon^2}$$</p>
+<p>この比率を<strong>級内相関係数</strong>（ICC）と呼び、全変動のうちグループ間の違いで説明される割合を表す。たとえばある学力調査で学校間分散が $\sigma_u^2 = 16$、学校内の個人差による分散が $\sigma_\varepsilon^2 = 48$ と推定されたなら、$\text{ICC} = 16 / (16 + 48) = 0.25$ となり、全体のばらつきの $25\%$ が学校差に起因することが分かる。なお線形混合モデルの分散成分（$\sigma_u^2, \sigma_\varepsilon^2$）の推定では、通常の最尤推定（ML）が自由度の損失を考慮せず分散を過小推定する傾向があるため、固定効果の影響を取り除いた尤度を最大化する<strong>制限付き最尤法</strong>（REML）が広く用いられる。</p>
+<h2>確認問題</h2>
+<h3>問題1</h3>
+<p>原点通過モデル $y_i = \beta x_i + \varepsilon_i$（$i = 1, 2, 3$）において、誤差は互いに独立で平均 $0$、分散が $\operatorname{Var}(\varepsilon_i) = \sigma^2 x_i$ であるとする。観測値が $(x_1, y_1) = (1, 3)$、$(x_2, y_2) = (4, 10)$、$(x_3, y_3) = (5, 17)$ のとき、以下の問いに答えよ。</p>
+<ol>
+<li>重み付き最小二乗推定量 $\hat{\beta}_{\text{WLS}}$ の一般式を導出し、データからその値を求めよ。</li>
+<li>通常の最小二乗推定量 $\hat{\beta}_{\text{OLS}}$ の値と、$\hat{\beta}_{\text{WLS}}$ および $\hat{\beta}_{\text{OLS}}$ の分散（$\sigma^2$ の係数）を比較せよ。</li>
+</ol>
+<h3>問題2</h3>
+<p>中心化・標準化された2つの説明変数を持つ線形回帰において、$X^T X = I_2$（正規直交）であり、$X^T y = (3.0, 0.4)^T$ であったとする。目的関数をリッジ回帰では $\|y - X\beta\|_2^2 + \lambda \|\beta\|_2^2$、ラッソ回帰では $\|y - X\beta\|_2^2 + \lambda \|\beta\|_1$ と定義するとき、$\lambda = 1.0$ におけるリッジ推定値とラッソ推定値をそれぞれ求めよ。</p>
+<h3>問題3</h3>
+<p>複数校の生徒の数学テスト得点 $y_{ij}$（学校 $i$ の生徒 $j$）に対して、ランダム切片モデル $y_{ij} = \mu + u_i + \varepsilon_{ij}$ を当てはめたところ、$\hat{\sigma}_u^2 = 25$、$\hat{\sigma}_\varepsilon^2 = 75$ を得た（$u_i$ と $\varepsilon_{ij}$ は互いに独立で平均 $0$）。</p>
+<ol>
+<li>級内相関係数（ICC）を求めよ。</li>
+<li>ある1校から無作為に選んだ生徒 $5$ 人の平均点 $\bar{y}_i = \frac{1}{5}\sum_{j=1}^5 y_{ij}$ の分散を求めよ。</li>
+</ol>
+<details class="answer-box"><summary>解答と解説を表示する</summary><div class="answer-body">
+<p><strong>問題1</strong></p>
+<ol>
+<li>誤差分散 $\sigma^2 x_i$ の逆数に比例する重み $w_i = 1 / x_i$ を用いて、$\sum_{i=1}^n (1/x_i)(y_i - \beta x_i)^2$ を $\beta$ で微分して $0$ と置く。
+$$-2\sum_{i=1}^n \frac{1}{x_i} x_i (y_i - \beta x_i) = 0 \implies \hat{\beta}_{\text{WLS}} = \frac{\sum_{i=1}^n y_i}{\sum_{i=1}^n x_i}$$
+データを代入すると $\hat{\beta}_{\text{WLS}} = (3 + 10 + 17) / (1 + 4 + 5) = 30 / 10 = 3.0$ となる。</li>
+<li>OLS 推定値は $\hat{\beta}_{\text{OLS}} = \frac{\sum x_i y_i}{\sum x_i^2} = \frac{1\cdot 3 + 4\cdot 10 + 5\cdot 17}{1^2 + 4^2 + 5^2} = \frac{128}{42} \approx 3.0476$ である。分散はそれぞれ、
+$$\operatorname{Var}(\hat{\beta}_{\text{WLS}}) = \frac{\sum \operatorname{Var}(\varepsilon_i)}{(\sum x_i)^2} = \frac{\sigma^2 \sum x_i}{(\sum x_i)^2} = \frac{\sigma^2}{\sum x_i} = \frac{\sigma^2}{10} = 0.1000\sigma^2$$
+$$\operatorname{Var}(\hat{\beta}_{\text{OLS}}) = \frac{\sum x_i^2 \operatorname{Var}(\varepsilon_i)}{(\sum x_i^2)^2} = \frac{\sigma^2 \sum x_i^3}{(\sum x_i^2)^2} = \frac{1 + 64 + 125}{42^2}\sigma^2 = \frac{190}{1764}\sigma^2 \approx 0.1077\sigma^2$$
+となり、WLS の分散が小さいことが確かめられる。</li>
+</ol>
+<p><strong>問題2</strong>
+$X^T X = I_2$ より $z = (z_1, z_2)^T = (3.0, 0.4)^T$ と置ける。
+リッジ回帰では $\hat{\beta}_{\text{ridge}} = (I_2 + \lambda I_2)^{-1} z = \frac{1}{1 + \lambda} z$ なので、$\lambda = 1.0$ を代入して
+$$\hat{\beta}_1^{\text{ridge}} = \frac{3.0}{2} = 1.5, \qquad \hat{\beta}_2^{\text{ridge}} = \frac{0.4}{2} = 0.2$$
+となる。ラッソ回帰では各成分が $\hat{\beta}_j^{\text{lasso}} = \operatorname{sign}(z_j)\max(|z_j| - \lambda/2, 0)$ に従い、$\lambda / 2 = 0.5$ であるため、
+$$\hat{\beta}_1^{\text{lasso}} = 3.0 - 0.5 = 2.5, \qquad \hat{\beta}_2^{\text{lasso}} = \max(0.4 - 0.5, 0) = 0$$
+と求まる。$|z_2| = 0.4 \le 0.5$ なので、第2係数は厳密に $0$ に削られる。</p>
+<p><strong>問題3</strong></p>
+<ol>
+<li>級内相関係数は
+$$\text{ICC} = \frac{\hat{\sigma}_u^2}{\hat{\sigma}_u^2 + \hat{\sigma}_\varepsilon^2} = \frac{25}{25 + 75} = 0.25$$
+である。</li>
+<li>学校 $i$ の平均点は $\bar{y}_i = \mu + u_i + \bar{\varepsilon}_i$ と書ける。$u_i$ は全生徒に共通であり平均を取っても分散が減らないのに対し、$\bar{\varepsilon}_i$ の分散は $\sigma_\varepsilon^2 / 5$ になる。$u_i$ と $\varepsilon_{ij}$ は独立だから、
+$$\operatorname{Var}(\bar{y}_i) = \sigma_u^2 + \frac{\sigma_\varepsilon^2}{5} = 25 + \frac{75}{5} = 25 + 15 = 40$$
+となる。</li>
+</ol>
+<p><a href="18_qualitative_regression.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="20_anova_and_experimental_design.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="18_qualitative_regression.html">← 第18章 質的回帰</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="20_anova_and_experimental_design.html">第20章 分散分析と実験計画法 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part2.js"></script>
+  <script src="../assets/fig_extra2.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第17章 回帰診断法 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html" class="active">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第17章 回帰診断法</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch17">てこ比とクックの距離ドラッグ</a> <a href="#fig-ch17-a">残差プロット4類型診断</a> <a href="#fig-ch17-b">多重共線性とVIF膨張</a></div>
+<p>第16章の重回帰分析では、最小二乗推定量 $\hat{\beta}$ が最良線形不偏推定量になり、$t$ 検定や $F$ 検定が厳密に成り立つために、線形性・誤差の等分散性・無相関性・正規性・説明変数の線形独立性という仮定を置いた。ところが決定係数 $R^2$ や回帰係数の $p$ 値だけを見ていても、これらの仮定が破綻していることには気づけない。有名なアンスコムの4組のデータのように、平均・分散・相関係数・回帰直線が小数第2位まで一致していても、散布図を描くと1点の外れ値や明確な曲線関係が潜んでいる場合がある。回帰モデルを当てはめた後に、仮定からの逸脱や異常な観測値の影響を点検する一連の手続きが回帰診断である。</p>
+<h2>17.1 ハット行列とてこ比</h2>
+<p>回帰診断の出発点は、個々の観測値が予測値 $\hat{y}$ にどれだけ強い引っ張り力を持つかを測ることである。第16章で導入した射影行列（<strong>ハット行列</strong>）</p>
+<p>$$H = X(X^TX)^{-1}X^T$$</p>
+<p>を使うと、予測値は $\hat{y} = Hy$ と書ける。第 $i$ 観測の予測値を成分で書き下せば、</p>
+<p>$$\hat{y}_i = h_{ii} y_i + \sum_{j \neq i} h_{ij} y_j$$</p>
+<p>となる。対角成分 $h_{ii}$ は自分自身の応答値 $y_i$ が予測値 $\hat{y}_i$ に与える重みであり、<strong>てこ比</strong>（レバレッジ）と呼ばれる。</p>
+<p>ハット行列は対称（$H^T = H$）かつ冪等（$H^2 = H$）なので、$h_{ii} = (H^2)_{ii} = \sum_{j=1}^n h_{ij}^2 = h_{ii}^2 + \sum_{j\neq i} h_{ij}^2$ が成り立つ。したがって $h_{ii} \ge h_{ii}^2$、すなわち $0 \le h_{ii} \le 1$ となる。切片を含むモデルではさらに $1/n \le h_{ii} \le 1$ となる。また対角和は計画行列の列数に一致し、説明変数が $p$ 個（切片込みで $p+1$ 個の母数）のとき</p>
+<p>$$\sum_{i=1}^n h_{ii} = \mathrm{tr}(H) = \mathrm{tr}((X^TX)^{-1}X^TX) = p + 1$$</p>
+<p>が成り立つ。てこ比の平均は $(p+1)/n$ なので、その2倍または3倍を超える観測値は説明変数空間の中心から遠く離れた点とみなされる。</p>
+<p>単回帰モデル（$p=1$）では、てこ比は具体的に</p>
+<p>$$h_{ii} = \frac{1}{n} + \frac{(x_i - \bar{x})^2}{\sum_{j=1}^n (x_j - \bar{x})^2}$$</p>
+<p>と書ける。5点のデータ $x = (1, 2, 3, 4, 10)$ で計算してみよう。平均は $\bar{x} = 4$、偏差平方和は $S_{xx} = (-3)^2 + (-2)^2 + (-1)^2 + 0^2 + 6^2 = 9 + 4 + 1 + 0 + 36 = 50$ である。各点のてこ比は次のようになる。</p>
+<ul>
+<li>$h_{11} = 0.20 + 9/50 = 0.38$</li>
+<li>$h_{22} = 0.20 + 4/50 = 0.28$</li>
+<li>$h_{33} = 0.20 + 1/50 = 0.22$</li>
+<li>$h_{44} = 0.20 + 0/50 = 0.20$</li>
+<li>$h_{55} = 0.20 + 36/50 = 0.92$</li>
+</ul>
+<p>合計は $0.38 + 0.28 + 0.22 + 0.20 + 0.92 = 2.00 = p+1$ に一致する。$x_5 = 10$ は他から大きく離れているため $h_{55} = 0.92$ と1に非常に近い値を取り、回帰直線がほぼ点5を通るように引き寄せられる。</p>
+<h2>17.2 3種類の残差と影響力の測定</h2>
+<p>真の誤差 $\varepsilon_i$ はすべて等しい分散 $\sigma^2$ を持つと仮定したが、観測値から計算する通常残差 $e = y - \hat{y} = (I - H)y = (I - H)\varepsilon$ の共分散行列は</p>
+<p>$$V[e] = (I - H)\sigma^2 I (I - H)^T = \sigma^2 (I - H)$$</p>
+<p>となる。したがって第 $i$ 観測の残差分散は $V[e_i] = \sigma^2(1 - h_{ii})$ であり、てこ比 $h_{ii}$ が大きい点ほど残差の分散は小さくなる。直感的には、回帰直線が自分自身に強く引っ張られるせいで見かけの残差が押し潰されるのである。</p>
+<p>この不均一さを補正し、残差の大きさを共通の尺度で比べるために<strong>標準化残差</strong>（内的スチューデント化残差）を定義する。</p>
+<p>$$r_i = \frac{e_i}{s\sqrt{1 - h_{ii}}}$$</p>
+<p>ここで $s = \sqrt{\mathrm{RSS}/(n-p-1)}$ は残差標準誤差である。さらに厳密な外れ値判定では、異常値自身が $s$ を引き上げて自分の残差を目立たなくする効果を避けるため、第 $i$ 観測を除いて推定した残差標準誤差 $s_{(i)}$ を使う。これを<strong>外的スチューデント化残差</strong>（削除残差）と呼び、誤差が正規分布に従うとき自由度 $n-p-2$ の $t$ 分布に従う。</p>
+<p>$$t_i = \frac{e_i}{s_{(i)}\sqrt{1 - h_{ii}}} \sim t(n - p - 2)$$</p>
+<p>もっとも、てこ比が高いだけでは必ずしも回帰係数を歪めない。$x_5 = 10$ の点が他の4点が描く直線上に素直に乗っていれば、その点を抜いても回帰直線はほとんど動かない。モデルを大きく歪める<strong>影響力のある観測値</strong>とは、「てこ比が大きい」ことと「残差が大きい」ことが重なった点である。</p>
+<p>第 $i$ 観測を除いたときの全予測値の変化をまとめた指標が<strong>クックの距離</strong> $D_i$ である。</p>
+<p>$$D_i = \frac{(\hat{y} - \hat{y}_{(i)})^T(\hat{y} - \hat{y}_{(i)})}{(p+1)s^2} = \frac{r_i^2}{p+1}\cdot\frac{h_{ii}}{1 - h_{ii}}$$</p>
+<p>右辺の形を見れば、$D_i$ が「残差の大きさ（$r_i^2$）」と「てこ比の効き方（$h_{ii}/(1-h_{ii})$）」の積になっていることがはっきり分かる。先の5点データ（$p=1,\ h_{55}=0.92$）で、もし点5の標準化残差が $r_5 = 2.0$ なら</p>
+<p>$$D_5 = \frac{2.0^2}{2}\cdot\frac{0.92}{1 - 0.92} = 2 \times 11.5 = 23.0$$</p>
+<p>と巨大な値になる。一般に $D_i &gt; 1$ や $D_i &gt; 4/n$ が要注意の目安とされるので、点5は回帰直線を支配している。逆に同じ $h_{55} = 0.92$ でも $r_5 = 0.2$ なら $D_5 = (0.04/2)\times 11.5 = 0.23$ に留まる。類似の影響力指標として、予測値自身の変化を測る $\mathrm{DFFITS}_i = t_i\sqrt{h_{ii}/(1-h_{ii})}$ や、個々の係数 $\hat{\beta}_j$ の変化を標準誤差単位で表す $\mathrm{DFBETAS}_{ij}$ も併用される。</p>
+
+<div id="fig-ch17"></div>
+<h2>17.3 残差プロットによる仮定の点検</h2>
+<p>数値指標と並行して、残差の視覚的な確認が欠かせない。横軸に予測値 $\hat{y}_i$（または各説明変数 $x_{ij}$）、縦軸に標準化残差 $r_i$ を取った残差プロットを描く。すべての仮定が満たされていれば、点は $0$ を中心に一定の幅でランダムに散らばる。</p>
+<p>点がU字型や逆U字型の弧を描いているなら、説明変数と応答変数の関係が非線形であり、二乗項 $x^2$ の追加や変数変換を検討する必要がある。右へ行くほど点の縦幅が広がるラッパ型（扇型）が見られれば、予測値が大きいほど誤差分散が増える不均一分散の兆候である。不均一分散があると最小二乗推定量 $\hat{\beta}$ は不偏性を保つものの有効性を失い、通常の標準誤差や $t$ 検定が信頼できなくなる。対処としては応答変数の対数変換などの変数変換か、第19章で扱う重み付き最小二乗法（WLS）や頑健標準誤差を用いる。</p>
+<p>誤差の正規性の確認には<strong>正規Q-Qプロット</strong>を用いる。標準化残差を昇順に並べた標本分位点を縦軸、標準正規分布の理論分位点を横軸にプロットし、点が直線上に乗れば正規性の仮定と整合する。両端が直線からS字状に外れるときは分布の裾が正規分布より重い（または軽い）こと、片側だけ大きく跳ね上がるときは歪みや外れ値の存在を示唆する。</p>
+
+<div id="fig-ch17-a"></div>
+<h2>17.4 多重共線性とVIF</h2>
+<p>説明変数のあいだに強い線形関係があると、計画行列 $X^TX$ が特異行列に近づき、回帰係数の推定が不安定になる。これが<strong>多重共線性</strong>である。決定係数 $R^2$ が高くモデル全体の $F$ 検定は有意なのに、個々の説明変数の $t$ 値がことごとく小さく、しかも係数の符号が直感と逆転する現象が典型的な症状である。</p>
+<p>このメカニズムは推定量の分散公式から直接読み取れる。第 $j$ 説明変数 $x_j$ を他のすべての説明変数に回帰させたときの決定係数を $R_j^2$ とすると、$\hat{\beta}_j$ の分散は</p>
+<p>$$V[\hat{\beta}_j] = \frac{\sigma^2}{\sum_{i=1}^n (x_{ij} - \bar{x}_j)^2}\cdot\frac{1}{1 - R_j^2}$$</p>
+<p>と書ける。右辺の第2因子</p>
+<p>$$\mathrm{VIF}_j = \frac{1}{1 - R_j^2}$$</p>
+<p>を<strong>分散拡大係数</strong>（VIF）と呼ぶ。$x_j$ が他の説明変数と完全に無相関なら $R_j^2 = 0,\ \mathrm{VIF}_j = 1$ だが、他の変数から高精度に予測できるほど $R_j^2$ が $1$ に近づき、$\mathrm{VIF}_j$ が急膨張する。</p>
+<p>2つの説明変数 $x_1, x_2$ の相関係数が $r_{12} = 0.95$ である例を計算しよう。説明変数が2個だけなら $R_1^2 = R_2^2 = r_{12}^2 = 0.9025$ なので、</p>
+<p>$$\mathrm{VIF}_1 = \mathrm{VIF}_2 = \frac{1}{1 - 0.9025} = \frac{1}{0.0975} \approx 10.26$$</p>
+<p>となる。推定量の分散が約 $10.3$ 倍、標準誤差が $\sqrt{10.26} \approx 3.20$ 倍に膨らむため、$t$ 値は約 $1/3$ に縮んでしまう。実務では $\mathrm{VIF}_j &gt; 10$（厳しく見る場合は $5$ 超）が多重共線性の警戒ラインとされる。対処法としては、冗長な説明変数の削除、交互作用項や多項式項で生じる共線性に対する説明変数の中心化、あるいは第19章のリッジ回帰や第22章の主成分回帰への移行が選ばれる。</p>
+
+<div id="fig-ch17-b"></div>
+<h2>17.5 誤差の自己相関とダービン・ワトソン比</h2>
+<p>時系列データに回帰モデルを当てはめると、隣り合う時点の誤差項 $\varepsilon_t$ と $\varepsilon_{t-1}$ が相関を持つことが多い。たとえば誤差が1次の自己回帰構造 $\varepsilon_t = \rho \varepsilon_{t-1} + u_t$ に従う状況を考える。正の自己相関（$\rho &gt; 0$）が残ったまま通常の最小二乗法を使うと、残差分散 $s^2$ が真の誤差分散を過小評価し、実際には有意でない説明変数を有意と誤判定しやすくなる。</p>
+<p>1次の自己相関を検出する統計量が<strong>ダービン・ワトソン比</strong>（DW比）である。</p>
+<p>$$DW = \frac{\sum_{t=2}^n (e_t - e_{t-1})^2}{\sum_{t=1}^n e_t^2}$$</p>
+<p>分子を展開すると、</p>
+<p>$$DW = \frac{\sum_{t=2}^n e_t^2 - 2\sum_{t=2}^n e_t e_{t-1} + \sum_{t=2}^n e_{t-1}^2}{\sum_{t=1}^n e_t^2}$$</p>
+<p>となる。標本サイズ $n$ が大きければ端点の $e_1^2, e_n^2$ の寄与は小さいため、第1項と第3項はともにほぼ $1$、第2項は残差の1次自己相関係数 $\hat{\rho} = \frac{\sum_{t=2}^n e_t e_{t-1}}{\sum_{t=1}^n e_t^2}$ の $-2$ 倍になる。結果として</p>
+<p>$$DW \approx 2(1 - \hat{\rho})$$</p>
+<p>という近似関係が成り立つ。$DW$ の範囲は $0$ から $4$ までで、無相関（$\hat{\rho} \approx 0$）なら $DW \approx 2$、強い正の自己相関（$\hat{\rho} \approx 1$）なら $DW \approx 0$、強い負の自己相関（$\hat{\rho} \approx -1$）なら $DW \approx 4$ を取る。</p>
+<p>検定では説明変数の配置に依存して臨界値が動くため、数表から下限値 $d_L$ と上限値 $d_U$ を読み取る。正の自己相関を検定する場合、$DW &lt; d_L$ なら帰無仮説 $\rho = 0$ を棄却し、$DW &gt; d_U$ なら棄却しない。$d_L \le DW \le d_U$ の領域は判定不能となる。また、説明変数に応答変数のラグ値 $y_{t-1}$ を含むモデルでは $DW$ が $2$ に偏る性質があり、そのまま適用できない点に留意したい。</p>
+<h2>17.6 変数変換とボックス・コックス変換</h2>
+<p>残差プロットで非線形性や不均一分散、正規性からの歪みが見つかった場合、応答変数 $y &gt; 0$ をべき乗変換して仮定に近づける方法がある。分散が平均に比例する計数データなら平方根変換 $\sqrt{y}$、標準偏差が平均に比例する所得や売上データなら対数変換 $\log y$ がよく効く。</p>
+<p>これらを1つの連続パラメータ $\lambda$ で統一したものが<strong>ボックス・コックス変換</strong>である。</p>
+<p>$$y^{(\lambda)} = \begin{cases} \dfrac{y^\lambda - 1}{\lambda} &amp; (\lambda \neq 0) \\ \log y &amp; (\lambda = 0) \end{cases}$$</p>
+<p>$\lambda \to 0$ の極限でロピタルの定理により $(y^\lambda - 1)/\lambda \to \log y$ と連続につながる点がうまい設計である。$\lambda = 1$ は無変換（定数差のみ）、$\lambda = 0.5$ は平方根、$\lambda = 0$ は対数、$\lambda = -1$ は逆数変換に対応する。データから最適な $\lambda$ を選ぶ際は、変換後のヤコビアン $\prod_{i=1}^n y_i^{\lambda - 1}$ を忘れない対数尤度（プロファイル対数尤度）を最大化する。ヤコビアンを省いて単純に異なる $\lambda$ の残差平方和を比べると、$y$ のスケール自体が変わってしまうため誤った選択になる。</p>
+<hr />
+<h2>確認問題</h2>
+<ol>
+<li>説明変数が $p=2$ 個（切片を含め母数 $3$ 個）、標本サイズ $n=30$ の重回帰モデルで、ある観測点 $i$ のてこ比が $h_{ii} = 0.25$、通常残差が $e_i = 3.0$、モデルの残差標準誤差が $s = 2.0$ であった。標準化残差 $r_i$ とクックの距離 $D_i$ を求めよ。</li>
+<li>説明変数 $x_1, x_2, x_3$ を用いた重回帰で、$x_1$ を $x_2, x_3$ に回帰させたときの決定係数が $R_1^2 = 0.84$ であった。$x_1$ の VIF を求め、$x_1$ が他変数と無相関だった場合と比べて $\hat{\beta}_1$ の標準誤差が何倍に膨らんでいるかを答えよ。</li>
+<li>時点 $t=1,\dots,5$ の回帰残差が順に $e = (2,\ 1,\ -1,\ -2,\ 0)$ であった。この残差系列のダービン・ワトソン比 $DW$ を定義式から直接計算し、自己相関の向きを判断せよ。</li>
+</ol>
+<details class="answer-box"><summary>解答と解説を表示する</summary><div class="answer-body">
+<ol>
+<li>
+<p>標準化残差は
+$$r_i = \frac{e_i}{s\sqrt{1 - h_{ii}}} = \frac{3.0}{2.0\sqrt{1 - 0.25}} = \frac{1.5}{\sqrt{0.75}} = \frac{1.5}{\sqrt{3}/2} = \sqrt{3} \approx 1.732$$
+となる。$r_i^2 = 3$、$p+1 = 3$、$h_{ii}/(1-h_{ii}) = 0.25/0.75 = 1/3$ をクックの距離の式に代入すると、
+$$D_i = \frac{r_i^2}{p+1}\cdot\frac{h_{ii}}{1 - h_{ii}} = \frac{3}{3}\cdot\frac{1}{3} = \frac{1}{3} \approx 0.333$$
+である。$4/n = 4/30 \approx 0.133$ を上回っており、念のため点 $i$ の影響を確認する価値がある。</p>
+</li>
+<li>
+<p>分散拡大係数は
+$$\mathrm{VIF}_1 = \frac{1}{1 - R_1^2} = \frac{1}{1 - 0.84} = \frac{1}{0.16} = 6.25$$
+である。分散が $6.25$ 倍になるため、標準誤差はその正の平方根である $\sqrt{6.25} = 2.5$ 倍に膨らんでいる。</p>
+</li>
+<li>
+<p>分母は残差平方和 $\sum_{t=1}^5 e_t^2 = 2^2 + 1^2 + (-1)^2 + (-2)^2 + 0^2 = 4 + 1 + 1 + 4 + 0 = 10$ である。分子の階差平方和は
+$$\sum_{t=2}^5 (e_t - e_{t-1})^2 = (1 - 2)^2 + (-1 - 1)^2 + (-2 - (-1))^2 + (0 - (-2))^2 = 1 + 4 + 1 + 4 = 10$$
+となる。よって $DW = 10 / 10 = 1.00$ である。無相関の基準値 $2$ より小さく、残差に正の自己相関（符号が連続しやすい傾向）があることを示している。</p>
+</li>
+</ol>
+<hr />
+<p><a href="16_multiple_regression.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="18_qualitative_regression.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="16_multiple_regression.html">← 第16章 重回帰分析</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="18_qualitative_regression.html">第18章 質的回帰 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part2.js"></script>
+  <script src="../assets/fig_extra2.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第13章 ノンパラメトリック法 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html" class="active">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第13章 ノンパラメトリック法</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch13-a">符号検定 vs 符号付順位検定</a> <a href="#fig-ch13">外れ値でのt検定 vs 順位和</a> <a href="#fig-ch13-b">ピアソン・スピアマン・ケンドール</a></div>
+<p>ある鎮痛薬の服用前後で痛みの継続時間（時間）の短縮量 $d_i$ を $n = 8$ 人の患者で調べたところ、$2, 4, 5, 6, 8, 9, 11, -35$ というデータが得られた。$8$ 人中 $7$ 人で時間が短くなっているのに、1人だけ合併症により大幅に悪化した極端な外れ値（$-35$）が混ざっている。このデータに対応のある $t$ 検定を当てはめると、標本平均は $\bar{d} = 1.25$ まで引き下げられ、不偏標準偏差は $s_d = 14.93$ に膨れ上がる。結果として $t = 1.25 / (14.93 / \sqrt{8}) = 0.237$ となり、効果の兆候をまったく検出できない。</p>
+<p>このように、小標本で外れ値が混入していたり分布が大きく歪んでいたりすると、正規分布を前提とするパラメトリック検定は検出力を失い、第1種の過誤も不安定になる。さらに「大変良い・良い・普通・悪い・大変悪い」のような順序尺度データでは、数値の間隔に意味がないため平均や分散の計算自体が根拠を欠く。母集団に特定の確率分布（正規分布など）を仮定せず、データの符号や順位、あるいは再標本化によって推測を行う枠組みが<strong>ノンパラメトリック法</strong>である。</p>
+<h2>符号検定からウィルコクソンの符号付順位検定へ</h2>
+<p>冒頭の $8$ 人のデータ（$2, 4, 5, 6, 8, 9, 11, -35$）に対し、具体的な数値を捨てて「正か負か」という符号だけを見てみよう。もし薬に効果がなく短縮量の中央値が $0$ であれば、各データが正になる確率も負になる確率も $1/2$ である（$0$ に一致するデータは除外し、残りの個数を $n$ とする）。したがって正の個数 $S_+$ は帰無仮説のもとで二項分布 $\text{Bin}(n, 1/2)$ に従う。これが<strong>符号検定</strong>である。</p>
+<p>上のデータでは $n = 8$ のうち $S_+ = 7$ 個が正であった。$S_+ \ge 7$ となる片側の正確確率は</p>
+<p>$$
+P(S_+ \ge 7) = \frac{\binom{8}{7} + \binom{8}{8}}{2^8} = \frac{8 + 1}{256} = \frac{9}{256} \approx 0.0352
+$$</p>
+<p>となり、極端な外れ値 $-35$ にまったく影響されずに片側 $5\%$ で有意となる（両側p値は $0.0703$）。</p>
+<p>符号検定は分布の対称性すら仮定しない頑健な手法だが、差の大きさに関する情報をすべて捨てるため検出力が低くなりやすい。たとえば別の $8$ 人のデータとして、短縮量 $d_i$ が $3, 5, -2, 7, 9, 12, -1, 14$ であったとする。正が $6$ 個、負が $2$ 個なので、符号検定では片側でも $P(S_+ \ge 6) = (1 + 8 + 28) / 256 \approx 0.1445$（両側 $0.2891$）となり、差を検出できない。よく見ると、負になった2つは $-1, -2$ と小さく、正の6つは $3$ から $14$ まで大きい。</p>
+<p>この大きさの情報を順位として活かすのが<strong>ウィルコクソンの符号付順位検定</strong>（1標本または対応のある2標本）である。差 $d_i$ の分布が中央値に関して左右対称であると仮定した上で、まず $d_i = 0$ のデータを除いた $n$ 個について絶対値 $|d_i|$ の小さい方から $1, 2, \dots, n$ の順位をつける（同順位があれば平均順位を与える）。次に元の符号を戻し、正のデータに付いた順位の和を $W_+$、負のデータに付いた順位の和を $W_-$ とする。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">元の値 $d_i$</th>
+<th style="text-align:left">$-1$</th>
+<th style="text-align:left">$-2$</th>
+<th style="text-align:left">$+3$</th>
+<th style="text-align:left">$+5$</th>
+<th style="text-align:left">$+7$</th>
+<th style="text-align:left">$+9$</th>
+<th style="text-align:left">$+12$</th>
+<th style="text-align:left">$+14$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">絶対値 $|d_i|$</td>
+<td style="text-align:left">$1$</td>
+<td style="text-align:left">$2$</td>
+<td style="text-align:left">$3$</td>
+<td style="text-align:left">$5$</td>
+<td style="text-align:left">$7$</td>
+<td style="text-align:left">$9$</td>
+<td style="text-align:left">$12$</td>
+<td style="text-align:left">$14$</td>
+</tr>
+<tr>
+<td style="text-align:left">順位</td>
+<td style="text-align:left">$1$</td>
+<td style="text-align:left">$2$</td>
+<td style="text-align:left">$3$</td>
+<td style="text-align:left">$4$</td>
+<td style="text-align:left">$5$</td>
+<td style="text-align:left">$6$</td>
+<td style="text-align:left">$7$</td>
+<td style="text-align:left">$8$</td>
+</tr>
+<tr>
+<td style="text-align:left">符号付順位</td>
+<td style="text-align:left">$-1$</td>
+<td style="text-align:left">$-2$</td>
+<td style="text-align:left">$+3$</td>
+<td style="text-align:left">$+4$</td>
+<td style="text-align:left">$+5$</td>
+<td style="text-align:left">$+6$</td>
+<td style="text-align:left">$+7$</td>
+<td style="text-align:left">$+8$</td>
+</tr>
+</tbody>
+</table></div>
+<p>順位の総和は常に $W_+ + W_- = \frac{n(n + 1)}{2} = 36$ であり、この例では $W_+ = 3 + 4 + 5 + 6 + 7 + 8 = 33$、$W_- = 1 + 2 = 3$ となる。</p>
+<p>帰無仮説（中央値 $0$ かつ左右対称）のもとでは、各順位 $k$（$k = 1, \dots, n$）が正の側に入るかどうかは独立なベルヌーイ試行 $I_k \sim \text{Ber}(1/2)$ とみなせる。したがって $W_+ = \sum_{k=1}^n k I_k$ の期待値と分散は</p>
+<p>$$
+E(W_+) = \sum_{k=1}^n k \cdot \frac{1}{2} = \frac{n(n + 1)}{4}, \qquad \text{Var}(W_+) = \sum_{k=1}^n k^2 \cdot \frac{1}{4} = \frac{n(n + 1)(2n + 1)}{24}
+$$</p>
+<p>と簡潔に導ける。$n$ がある程度大きいとき、$W_+$ はこの期待値と分散をもつ正規分布で近似できる。</p>
+<p>上の $n = 8$ のデータでは $E(W_+) = 8 \times 9 / 4 = 18.0$、$\text{Var}(W_+) = 8 \times 9 \times 17 / 24 = 51.0$、標準偏差は $\sqrt{51.0} \approx 7.141$ である。正規近似統計量は</p>
+<p>$$
+z = \frac{33 - 18.0}{7.141} \approx 2.100
+$$</p>
+<p>となる（連続修正を施して分子を $|33 - 18.0| - 0.5 = 14.5$ とすれば $z \approx 2.030$）。両側 $5\%$ の臨界値 $1.96$ を超え、正確分布表でも両側p値は $0.0391$ となる。符号検定では見逃した効果を、順位の情報を加えることで的確に拾い上げている。</p>
+
+<div id="fig-ch13-a"></div>
+<h2>対応のない2群の順位和検定とマン・ホイットニーのU検定</h2>
+<p>対応のない独立な2群（A群のサイズ $n_1$、B群のサイズ $n_2$、合計 $N = n_1 + n_2$）の位置のずれを比較したいとする。たとえば2種類の肥料で育てた作物の収量を比べる場面で、A群（$n_1 = 5$）が $12, 15, 18, 22, 25$、B群（$n_2 = 5$）が $8, 10, 14, 15, 19$ であった。両群をひとまとめにして小さい順に順位をつける。ここで $15$ が両群に1つずつ現れて $5$ 位と $6$ 位を分け合うため、同順位（タイ）には平均順位 $(5 + 6) / 2 = 5.5$ を割り当てる。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">値</th>
+<th style="text-align:left">$8$</th>
+<th style="text-align:left">$10$</th>
+<th style="text-align:left">$12$</th>
+<th style="text-align:left">$14$</th>
+<th style="text-align:left">$15$</th>
+<th style="text-align:left">$15$</th>
+<th style="text-align:left">$18$</th>
+<th style="text-align:left">$19$</th>
+<th style="text-align:left">$22$</th>
+<th style="text-align:left">$25$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">群</td>
+<td style="text-align:left">B</td>
+<td style="text-align:left">B</td>
+<td style="text-align:left">A</td>
+<td style="text-align:left">B</td>
+<td style="text-align:left">A</td>
+<td style="text-align:left">B</td>
+<td style="text-align:left">A</td>
+<td style="text-align:left">B</td>
+<td style="text-align:left">A</td>
+<td style="text-align:left">A</td>
+</tr>
+<tr>
+<td style="text-align:left">順位</td>
+<td style="text-align:left">$1$</td>
+<td style="text-align:left">$2$</td>
+<td style="text-align:left">$3$</td>
+<td style="text-align:left">$4$</td>
+<td style="text-align:left">$5.5$</td>
+<td style="text-align:left">$5.5$</td>
+<td style="text-align:left">$7$</td>
+<td style="text-align:left">$8$</td>
+<td style="text-align:left">$9$</td>
+<td style="text-align:left">$10$</td>
+</tr>
+</tbody>
+</table></div>
+<p>A群の順位を合計した値 $W_A = 3 + 5.5 + 7 + 9 + 10 = 34.5$（B群は $W_B = 20.5$）を検定統計量に使うのが<strong>ウィルコクソンの順位和検定</strong>である。</p>
+<p>同じデータに対し、別の見方をするのが<strong>マン・ホイットニーのU検定</strong>である。A群の各観測値 $x_i$ とB群の各観測値 $y_j$ の全 $n_1 n_2 = 25$ 通りのペア $(x_i, y_j)$ を比べ、$x_i &gt; y_j$ なら $1$ 点、引き分け $x_i = y_j$ なら $0.5$ 点、$x_i &lt; y_j$ なら $0$ 点として合計した値を $U_A$ と定義する。上のデータで数えてみると、$x = 12$ は $8, 10$ に勝ち（$2$ 点）、$x = 15$ は $8, 10, 14$ に勝ち $15$ と引き分け（$3.5$ 点）、$x = 18$ は $4$ 勝、$x = 22$ と $x = 25$ はともに $5$ 勝なので、$U_A = 2 + 3.5 + 4 + 5 + 5 = 19.5$ である。同様に $U_B = 5.5$ となり、$U_A + U_B = n_1 n_2 = 25$ を満たす。</p>
+<p>実は $W_A$ と $U_A$ は完全に1対1で結びついており、次の変換式が常に成り立つ。</p>
+<p>$$
+U_A = W_A - \frac{n_1(n_1 + 1)}{2}, \qquad U_B = W_B - \frac{n_2(n_2 + 1)}{2}
+$$</p>
+<p>理由は単純である。A群の順位和 $W_A$ のうち、A群同士の大小関係だけで稼いだ分が最小でも $1 + 2 + \dots + n_1 = n_1(n_1 + 1) / 2$ あり、それを差し引いた残りがB群の要素を追い抜いた回数 $U_A$ に一致する。実際に $34.5 - 5 \times 6 / 2 = 34.5 - 15 = 19.5$ と一致する。したがってウィルコクソンの順位和検定とマン・ホイットニーの $U$ 検定は数学的に同一の検定である。</p>
+<p>帰無仮説「2群の母集団分布は同一である」のもとでは、$N$ 個の順位からランダムに $n_1$ 個を選んでA群に割り振る非復元抽出とみなせる。全順位の平均は $(N + 1) / 2$、分散は $(N^2 - 1) / 12$ であり、有限母集団修正係数 $(N - n_1)/(N - 1) = n_2 / (N - 1)$ を掛けると、タイがないときの期待値と分散は</p>
+<p>$$
+E(W_A) = \frac{n_1(N + 1)}{2}, \qquad E(U_A) = \frac{n_1 n_2}{2}, \qquad \text{Var}(W_A) = \text{Var}(U_A) = \frac{n_1 n_2 (N + 1)}{12}
+$$</p>
+<p>と求まる。同順位（タイ）が存在する場合、平均順位に置き換えたことで順位全体の分散が小さくなるため、大きさ $t_m$ のタイのグループごとに補正項を差し引いた分散公式</p>
+<p>$$
+\text{Var}_{\text{tie}}(U_A) = \frac{n_1 n_2 (N + 1)}{12} - \frac{n_1 n_2}{12 N(N - 1)} \sum_{m} (t_m^3 - t_m)
+$$</p>
+<p>を用いる。上の例（$n_1 = n_2 = 5, N = 10$、値 $15$ に大きさ $t_1 = 2$ のタイが1組）を計算しよう。$E(U_A) = 25 / 2 = 12.5$、タイ補正前の分散は $25 \times 11 / 12 = 22.917$、補正項は $\frac{25}{12 \times 10 \times 9} (2^3 - 2) = \frac{25 \times 6}{1080} \approx 0.139$ なので、補正後の分散は $22.917 - 0.139 = 22.778$（標準偏差 $4.773$）となる。正規近似による統計量は</p>
+<p>$$
+z = \frac{19.5 - 12.5}{4.773} \approx 1.467
+$$</p>
+<p>であり、$|z| &lt; 1.96$ より有意水準 $5\%$ で帰無仮説は棄却されない。</p>
+
+<div id="fig-ch13"></div>
+<h2>3群以上を比較するクラスカル・ウォリス検定とフリードマン検定</h2>
+<p>順位に基づく検定は3群以上へも自然に拡張できる。</p>
+<p>まず、対応のない $k$ 群（各群のサイズ $n_1, \dots, n_k$、総計 $N = \sum_{i=1}^k n_i$）を比較する<strong>クラスカル・ウォリス検定</strong>は、一元配置分散分析のノンパラメトリック版である。全 $N$ 個のデータを一括して $1$ から $N$ まで順位づけ、第 $i$ 群の順位和を $R_i$ とする。各群の平均順位 $\bar{R}_i = R_i / n_i$ と全体の平均順位 $(N + 1)/2$ との差の2乗和を、全順位の分散 $N(N+1)/12$ で割った検定統計量 $H$ は次のように整理される。</p>
+<p>$$
+H = \frac{12}{N(N + 1)} \sum_{i=1}^k \frac{R_i^2}{n_i} - 3(N + 1)
+$$</p>
+<p>帰無仮説「$k$ 群の母集団分布はすべて等しい」のもとで、各群のサイズが十分大きければ（目安として各 $n_i \ge 5$）、$H$ は近似的に自由度 $k - 1$ のカイ二乗分布 $\chi^2(k - 1)$ に従う（タイが多い場合は $1 - \frac{\sum(t_m^3 - t_m)}{N^3 - N}$ で割って補正する）。</p>
+<p>3つの販売店舗（各 $n_i = 4$ 日、$N = 12$）の売上件数が、店舗1で $14, 18, 21, 25$、店舗2で $10, 12, 15, 19$、店舗3で $5, 7, 9, 13$ であったとする。全体の順位を割り振ると、店舗1は $7, 9, 11, 12$（$R_1 = 39$）、店舗2は $4, 5, 8, 10$（$R_2 = 27$）、店舗3は $1, 2, 3, 6$（$R_3 = 12$）となる。検算すると $39 + 27 + 12 = 78 = 12 \times 13 / 2$ で正しい。統計量 $H$ は</p>
+<p>$$
+H = \frac{12}{12 \times 13} \left(\frac{39^2}{4} + \frac{27^2}{4} + \frac{12^2}{4}\right) - 3 \times 13 = \frac{1}{13} \times \frac{1521 + 729 + 144}{4} - 39 = \frac{598.5}{13} - 39 \approx 46.038 - 39 = 7.038
+$$</p>
+<p>となる。自由度 $3 - 1 = 2$ のカイ二乗分布の上側 $5\%$ 点は $5.991$ なので、3店舗の売上分布には有意な差がある。</p>
+<p>一方、同じ審査員や被験者（ブロック数 $b$）が $k$ 個の条件すべてを評価する「対応のある $k$ 群」では<strong>フリードマン検定</strong>を用いる（乱塊法・反復測定の分散分析のノンパラメトリック版）。各ブロック $i$（$i = 1, \dots, b$）の中で $k$ 個の条件を $1$ から $k$ まで順位づけ、条件 $j$ についてブロック全体で順位を合計した値を $R_j$ とする。検定統計量 $Q$ は</p>
+<p>$$
+Q = \frac{12}{b k (k + 1)} \sum_{j=1}^k R_j^2 - 3 b (k + 1)
+$$</p>
+<p>で与えられ、帰無仮説のもとで近似的に自由度 $k - 1$ のカイ二乗分布 $\chi^2(k - 1)$ に従う。</p>
+<p>たとえば $b = 4$ 人の審査員が3種類の試作品A・B・Cを採点し、審査員ごとの順位（低い方から $1, 2, 3$）をつけたところ、審査員1・2・4は（A:$3$, B:$2$, C:$1$）、審査員3は（A:$2$, B:$3$, C:$1$）となったとする。順位和は $R_A = 11, R_B = 9, R_C = 4$（合計 $24 = 4 \times 6$）である。統計量 $Q$ は</p>
+<p>$$
+Q = \frac{12}{4 \times 3 \times 4} (11^2 + 9^2 + 4^2) - 3 \times 4 \times 4 = \frac{1}{4} (121 + 81 + 16) - 48 = 54.5 - 48 = 6.50
+$$</p>
+<p>となり、自由度 $2$ の上側 $5\%$ 点 $5.991$ を超えるため、試作品間の評価には差があると判断できる。</p>
+<h2>順位に基づく相関係数 スピアマンとケンドール</h2>
+<p>通常のピアソン相関係数は2変数の「直線関係」の強さを測るため、$y = e^x$ のように完全な単調増加関係にあっても $1$ にならず、また外れ値1つで値が激変する。データの値ではなく順位の対応から単調関係の強さを測るのが順位相関係数である。</p>
+<p><strong>スピアマンの順位相関係数</strong> $\rho_s$ は、各変数の値 $(x_i, y_i)$ をそれぞれの変数内での順位 $(u_i, v_i)$ に変換し、その順位同士のピアソン相関係数を計算したものである。同順位（タイ）がないとき、$u_i, v_i$ はともに $1, \dots, n$ の並べ替えなので平均と分散が公式で決まり、順位差 $d_i = u_i - v_i$ だけを使った簡便式</p>
+<p>$$
+\rho_s = 1 - \frac{6 \sum_{i=1}^n d_i^2}{n(n^2 - 1)}
+$$</p>
+<p>が成り立つ。導出は $\sum d_i^2 = \sum (u_i - \bar{u})^2 + \sum (v_i - \bar{v})^2 - 2\sum(u_i - \bar{u})(v_i - \bar{v})$ に $\sum(u_i - \bar{u})^2 = \sum(v_i - \bar{v})^2 = n(n^2 - 1)/12$ を代入すれば直ちに得られる。</p>
+<p>別のアプローチが<strong>ケンドールの順位相関係数</strong> $\tau$ である。$n$ 個の観測値から作られる全 $\binom{n}{2} = \frac{n(n - 1)}{2}$ 組のペア $(i, j)$（$i &lt; j$）について、$(x_j - x_i)(y_j - y_i) &gt; 0$（2変数の大小の向きが一致する）なら一致対、$&lt; 0$（向きが逆転する）なら不一致対と数える。一致対の数を $C$、不一致対の数を $D$ とすると（タイがない場合）、</p>
+<p>$$
+\tau = \frac{C - D}{\binom{n}{2}} = \frac{C - D}{C + D}
+$$</p>
+<p>と定義される。$\tau$ は「ランダムに選んだ2点の大小関係が一致する確率と逆転する確率の差」という明快な確率的解釈をもつ。</p>
+<p>5人の学習時間 $x = (2, 4, 6, 8, 10)$ とテスト得点 $y = (52, 68, 60, 88, 82)$ で両方を計算してみよう。$x$ の順位は $u = (1, 2, 3, 4, 5)$、$y$ の順位は $v = (1, 3, 2, 5, 4)$ である。</p>
+<p>順位差は $d = (0, -1, 1, -1, 1)$ なので $\sum d_i^2 = 0 + 1 + 1 + 1 + 1 = 4$ となる。スピアマンの順位相関係数は</p>
+<p>$$
+\rho_s = 1 - \frac{6 \times 4}{5 \times (25 - 1)} = 1 - \frac{24}{120} = 1 - 0.20 = 0.80
+$$</p>
+<p>である。次にケンドールの $\tau$ を求める。$x$ の順位がすでに昇順に並んでいるので、$v = (1, 3, 2, 5, 4)$ の中で左から右へ見て大小が逆転しているペアを数えればよい。逆転しているのは $(3, 2)$ と $(5, 4)$ の $D = 2$ 組だけであり、全 $\binom{5}{2} = 10$ 組のうち残りの $C = 8$ 組は一致対である。よって</p>
+<p>$$
+\tau = \frac{8 - 2}{10} = 0.60
+$$</p>
+<p>となる。一般に同じデータに対して $|\tau|$ は $|\rho_s|$ よりやや小さめの値になる傾向があるが、どちらも $-1$ から $1$ の範囲をとり、完全な単調増加で $1$、完全な単調減少で $-1$ となる。</p>
+
+<div id="fig-ch13-b"></div>
+<h2>再標本化による並べ替え検定とブートストラップ</h2>
+<p>順位に変換せず、元の数値のまま分布の仮定を外して推測する計算機時代の方法として、並べ替え検定とブートストラップ法がある。両者は似ているように見えて役割と原理が異なる。</p>
+<p><strong>並べ替え検定</strong>（順列検定）は、帰無仮説のもとでの「交換可能性」を直接利用する仮説検定である。たとえばA群が $10, 12, 15$（合計 $37$、平均 $12.33$）、B群が $6, 8, 11$（合計 $25$、平均 $8.33$）のとき、もし「処理に差がない」という帰無仮説が正しければ、$6$ 個の数値 $\{6, 8, 10, 11, 12, 15\}$ のどれがA群に割り振られても等確率である。$6$ 個からA群の $3$ 個を選ぶ組み合わせは $\binom{6}{3} = 20$ 通りある。A群の合計が実際の観測値 $37$ 以上になる割り当てを調べると、$\{11, 12, 15\}$（合計 $38$）と元の $\{10, 12, 15\}$（合計 $37$）の2通りしかない。したがって片側の正確p値は $2 / 20 = 0.10$ と求まる。標本サイズが大きく全通りの列挙が不可能な場合は、ラベルをランダムにシャッフルする操作を数千〜数万回繰り返してp値を近似する。なお、元の数値を順位に置き換えて並べ替え検定を行うと、実はウィルコクソンの順位和検定の正確検定と完全に一致する。</p>
+<p>一方、<strong>ブートストラップ法</strong>は、帰無仮説を置かずに「得られた標本 $x_1, \dots, x_n$ の経験分布そのものを母集団分布の代理とみなす」発想から生まれた。サイズ $n$ の元標本から重複を許して（復元抽出で）サイズ $n$ のブートストラップ標本 $x^{*(b)} = (x_1^{*(b)}, \dots, x_n^{*(b)})$ を $B$ 回（例：$B = 1000$ 回や $10000$ 回）生成し、各回で関心のある統計量 $\hat{\theta}^{*(b)}$（中央値、トリム平均、相関係数など解析的な分散公式が得にくいものでもよい）を計算する。得られた $B$ 個の推定値 $\hat{\theta}^{*(1)}, \dots, \hat{\theta}^{*(B)}$ の標本標準偏差をとれば $\hat{\theta}$ の標準誤差の推定値が得られ、下側 $2.5\%$ 点と上側 $2.5\%$ 点をとればそのまま $95\%$ 信頼区間（パーセンタイル法）が構成できる。並べ替え検定が「非復元でラベルを付け替えて帰無分布を作る」のに対し、ブートストラップ法は「復元抽出で標本のばらつきを再現し、推定量の標準誤差や信頼区間を評価する」という違いを明確に区別しておきたい。</p>
+<h2>確認問題</h2>
+<h3>問題1</h3>
+<p>対応のない2群X・Yから、X群（$n_1 = 4$）で $20, 24, 24, 30$、Y群（$n_2 = 5$）で $15, 18, 22, 24, 26$ が観測された。ウィルコクソンの順位和検定（マン・ホイットニーの $U$ 検定）について次を求めよ。
+(1) X群の順位和 $W_X$ とマン・ホイットニー統計量 $U_X, U_Y$ を求めよ。
+(2) 同順位（タイ）を補正した $U_X$ の期待値と分散を求め、正規近似の $Z$ 統計量を計算せよ。</p>
+<h3>問題2</h3>
+<p>$6$ 組の観測値について、変数 $X$ の順位が $(1, 2, 3, 4, 5, 6)$、対応する変数 $Y$ の順位が $(2, 1, 4, 3, 6, 5)$ であった（同順位はない）。スピアマンの順位相関係数 $\rho_s$ とケンドールの順位相関係数 $\tau$ をそれぞれ求めよ。</p>
+<h2>確認問題の解答と解説</h2>
+<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3>問題1の解答</h3>
+<p>(1) 両群合わせた $N = 9$ 個を昇順に並べて順位をつける。$24$ が3個（5, 6, 7位）重なっているため、すべて平均順位 $(5 + 6 + 7)/3 = 6$ を与える。</p>
+<ul>
+<li>$15$（Y, 1位）、$18$（Y, 2位）、$20$（X, 3位）、$22$（Y, 4位）、$24$（X, 6位）、$24$（X, 6位）、$24$（Y, 6位）、$26$（Y, 8位）、$30$（X, 9位）</li>
+</ul>
+<p>よってX群の順位和は $W_X = 3 + 6 + 6 + 9 = 24.0$ である。変換式より</p>
+<p>$$
+U_X = W_X - \frac{n_1(n_1 + 1)}{2} = 24.0 - \frac{4 \times 5}{2} = 14.0
+$$</p>
+<p>となり、$U_Y = n_1 n_2 - U_X = 20 - 14.0 = 6.0$ である。</p>
+<p>(2) 期待値は $E(U_X) = n_1 n_2 / 2 = 20 / 2 = 10.0$ となる。大きさ $t = 3$ のタイが1組あるので $t^3 - t = 27 - 3 = 24$ となり、タイ補正後の分散は</p>
+<p>$$
+\text{Var}_{\text{tie}}(U_X) = \frac{4 \times 5 \times (9 + 1)}{12} - \frac{4 \times 5}{12 \times 9 \times 8} \times 24 = \frac{200}{12} - \frac{480}{864} = 16.667 - 0.556 = 16.111
+$$</p>
+<p>と求まる。標準偏差は $\sqrt{16.111} \approx 4.014$ であり、正規近似統計量は</p>
+<p>$$
+z = \frac{14.0 - 10.0}{4.014} \approx 0.997
+$$</p>
+<p>となる（$|z| &lt; 1.96$ より有意差はない）。</p>
+<h3>問題2の解答</h3>
+<p>順位差 $d_i = u_i - v_i$ は順に $-1, 1, -1, 1, -1, 1$ である。2乗和は $\sum_{i=1}^6 d_i^2 = 6$ となる。スピアマンの順位相関係数は</p>
+<p>$$
+\rho_s = 1 - \frac{6 \times 6}{6 \times (36 - 1)} = 1 - \frac{6}{35} = \frac{29}{35} \approx 0.829
+$$</p>
+<p>である。次にケンドールの $\tau$ を求める。全ペア数は $\binom{6}{2} = 15$ 組である。$X$ の順位が昇順に並んでいるため、$Y$ の順位 $(2, 1, 4, 3, 6, 5)$ の中で左の要素が右の要素より大きい逆転ペアを探すと、$(2, 1)$、$(4, 3)$、$(6, 5)$ の $D = 3$ 組のみである。残りの $C = 15 - 3 = 12$ 組は一致対なので、</p>
+<p>$$
+\tau = \frac{12 - 3}{15} = \frac{9}{15} = 0.600
+$$</p>
+<p>となる。</p>
+<p><a href="12_general_distribution_tests.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="14_markov_chains.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="12_general_distribution_tests.html">← 第12章 一般の分布に関する検定法</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="14_markov_chains.html">第14章 マルコフ連鎖 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part2.js"></script>
+  <script src="../assets/fig_extra2.js"></script>
+</body>
+</html>

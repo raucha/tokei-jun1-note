@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第16章 重回帰分析 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html" class="active">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第16章 重回帰分析</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch16-a">正射影と残差の直交性</a> <a href="#fig-ch16">最小二乗直線と平方和分解</a> <a href="#fig-ch16-b">信頼区間帯 vs 予測区間帯</a></div>
+<p>ある小規模カフェの6日分の売上データがある。売上 $y$（千円）に影響を与える要因として、その日の気温（基準の $20\text{℃}$ からの差 $x_1$）と、近隣へのチラシ配布枚数（基準からの増減 $x_2$、単位は百枚）の2つを記録したところ、次の表の結果が得られた。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">日 $i$</th>
+<th style="text-align:center">気温差 $x_{i1}$</th>
+<th style="text-align:center">チラシ増減 $x_{i2}$</th>
+<th style="text-align:center">売上 $y_i$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:center">$-2$</td>
+<td style="text-align:center">$-1$</td>
+<td style="text-align:center">$14$</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:center">$-1$</td>
+<td style="text-align:center">$-1$</td>
+<td style="text-align:center">$13$</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:center">$0$</td>
+<td style="text-align:center">$-1$</td>
+<td style="text-align:center">$18$</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:center">$0$</td>
+<td style="text-align:center">$+1$</td>
+<td style="text-align:center">$22$</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:center">$+1$</td>
+<td style="text-align:center">$+1$</td>
+<td style="text-align:center">$27$</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:center">$+2$</td>
+<td style="text-align:center">$+1$</td>
+<td style="text-align:center">$26$</td>
+</tr>
+</tbody>
+</table></div>
+<p>気温が高い日にチラシも多く配っているため、$x_1$ と $x_2$ の間には正の相関がある。もし売上を気温差 $x_1$ だけの単回帰で分析すると、チラシ配布の効果まで気温の傾きに紛れ込んでしまう。複数の説明変数を同時に組み込み、「他の説明変数を一定に保ったときの各要因の純粋な効果」を分離して推定する枠組みが<strong>重回帰分析</strong>である。</p>
+<h2>複数要因を行列でまとめる重回帰モデル</h2>
+<p>観測数が $n$、説明変数が $p$ 個のとき、第 $i$ 観測値に対する線形重回帰モデルは</p>
+<p>$$y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \dots + \beta_p x_{ip} + \varepsilon_i \qquad (i = 1, 2, \dots, n)$$</p>
+<p>と書ける。ここで $\beta_0$ は切片、$\beta_1, \dots, \beta_p$ は<strong>偏回帰係数</strong>、$\varepsilon_i$ は観測誤差である。説明変数が多くなると和の記号が煩雑になるため、ベクトルと行列で一括表現する。</p>
+<p>$$y = \begin{pmatrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{pmatrix}, \qquad X = \begin{pmatrix} 1 &amp; x_{11} &amp; \cdots &amp; x_{1p} \\ 1 &amp; x_{21} &amp; \cdots &amp; x_{2p} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ 1 &amp; x_{n1} &amp; \cdots &amp; x_{np} \end{pmatrix}, \qquad \beta = \begin{pmatrix} \beta_0 \\ \beta_1 \\ \vdots \\ \beta_p \end{pmatrix}, \qquad \varepsilon = \begin{pmatrix} \varepsilon_1 \\ \varepsilon_2 \\ \vdots \\ \varepsilon_n \end{pmatrix}$$</p>
+<p>$X$ は $n \times (p+1)$ の計画行列（デザイン行列）であり、モデル全体は簡潔な1本の行列方程式に収まる。</p>
+<p>$$y = X\beta + \varepsilon$$</p>
+<p>標準的な重回帰モデルでは、計画行列 $X$ は確率変数でない既知の定数行列かつ列フルランク（$\mathrm{rank}(X) = p + 1 \le n$）とし、誤差ベクトル $\varepsilon$ について次の条件を仮定する。</p>
+<p>$$E[\varepsilon] = 0, \qquad \mathrm{Var}(\varepsilon) = E[\varepsilon\varepsilon^T] = \sigma^2 I_n$$</p>
+<p>すなわち、すべての観測値で誤差の期待値は $0$、分散は共通の $\sigma^2$（均一分散性）、異なる観測値どうしの誤差は無相関である。さらに検定や信頼区間の構成に進む段階では、正規性の仮定 $\varepsilon \sim N_n(0, \sigma^2 I_n)$ を加える。</p>
+<h2>正規方程式と最小二乗推定量の導出</h2>
+<p>未知パラメータ $\beta$ をデータから推定するため、観測値 $y_i$ とモデルによる予測値 $x_i^T \beta$ の差の二乗和（残差平方和）を最小にする最小二乗法を用いる。残差平方和 $S(\beta)$ を行列で展開しよう。</p>
+<p>$$S(\beta) = (y - X\beta)^T(y - X\beta) = y^T y - y^T X\beta - \beta^T X^T y + \beta^T X^T X\beta$$</p>
+<p>ここで $y^T X\beta$ は $1 \times 1$ のスカラーなので転置しても値が変わらず、$y^T X\beta = \beta^T X^T y$ である。よって $S(\beta) = y^T y - 2\beta^T X^T y + \beta^T X^T X\beta$ となる。これを $\beta$ で微分して $0$ ベクトルとおく。ベクトル微分の公式 $\frac{\partial (a^T \beta)}{\partial \beta} = a$ および対称行列 $A$ に対する $\frac{\partial (\beta^T A \beta)}{\partial \beta} = 2A\beta$ を適用すると、</p>
+<p>$$\frac{\partial S(\beta)}{\partial \beta} = -2 X^T y + 2 X^T X \beta = 0$$</p>
+<p>したがって最小二乗推定量 $\hat{\beta}$ は次の<strong>正規方程式</strong>を満たす。</p>
+<p>$$X^T X \hat{\beta} = X^T y$$</p>
+<p>$X$ が列フルランク（$\mathrm{rank}(X) = p+1$）であれば $(p+1) \times (p+1)$ 行列 $X^T X$ は正則（正定値対称行列）となり、逆行列 $(X^T X)^{-1}$ が存在する。両辺に左から $(X^T X)^{-1}$ を掛けて、最小二乗推定量が一意に導かれる。</p>
+<p>$$\hat{\beta} = (X^T X)^{-1} X^T y$$</p>
+<p>冒頭のカフェの売上データ（$n = 6, p = 2$）でこの公式を手計算してみよう。計画行列 $X$ と $X^T X$、$X^T y$ は次の通りである。</p>
+<p>$$X = \begin{pmatrix} 1 &amp; -2 &amp; -1 \\ 1 &amp; -1 &amp; -1 \\ 1 &amp; 0 &amp; -1 \\ 1 &amp; 0 &amp; 1 \\ 1 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 1 \end{pmatrix}, \qquad X^T X = \begin{pmatrix} 6 &amp; 0 &amp; 0 \\ 0 &amp; 10 &amp; 6 \\ 0 &amp; 6 &amp; 6 \end{pmatrix}, \qquad X^T y = \begin{pmatrix} 120 \\ 38 \\ 30 \end{pmatrix}$$</p>
+<p>$X^T X$ は左上の $1 \times 1$ ブロック $6$ と、右下の $2 \times 2$ ブロック $\begin{pmatrix} 10 &amp; 6 \\ 6 &amp; 6 \end{pmatrix}$ に分かれるブロック対角行列になっている。右下ブロックの行列式は $10 \times 6 - 6 \times 6 = 24$ だから、逆行列は暗算でも求まる。</p>
+<p>$$(X^T X)^{-1} = \begin{pmatrix} 1/6 &amp; 0 &amp; 0 \\ 0 &amp; 6/24 &amp; -6/24 \\ 0 &amp; -6/24 &amp; 10/24 \end{pmatrix} = \begin{pmatrix} 1/6 &amp; 0 &amp; 0 \\ 0 &amp; 1/4 &amp; -1/4 \\ 0 &amp; -1/4 &amp; 5/12 \end{pmatrix}$$</p>
+<p>これを $X^T y = (120, 38, 30)^T$ に左から掛けると、</p>
+<p>$$\hat{\beta}_0 = \frac{120}{6} = 20, \qquad \hat{\beta}_1 = \frac{38}{4} - \frac{30}{4} = 2, \qquad \hat{\beta}_2 = -\frac{38}{4} + \frac{150}{12} = -9.5 + 12.5 = 3$$</p>
+<p>となり、回帰式 $\hat{y} = 20 + 2 x_1 + 3 x_2$ が得られた。チラシ配布数を一定に保ったとき気温が $1\text{℃}$ 上がると売上は平均 $2$ 千円増え、気温を一定に保ったときチラシを百枚増やすと売上は平均 $3$ 千円増えるという推定結果になる。ちなみに、もし $x_1$ だけで単回帰を行うと傾きは $38/10 = 3.8$ となり、チラシの効果が上乗せされて過大評価されていたことがわかる。</p>
+<h2>ハット行列による正射影と残差の直交性</h2>
+<p>最小二乗推定量 $\hat{\beta}$ を用いた予測値ベクトル $\hat{y}$ と残差ベクトル $e$ は、観測値ベクトル $y$ の線形変換として書ける。</p>
+<p>$$\hat{y} = X\hat{\beta} = X(X^T X)^{-1} X^T y = H y, \qquad e = y - \hat{y} = (I_n - H) y$$</p>
+<p>ここで登場する $n \times n$ 行列 $H = X(X^T X)^{-1} X^T$ を<strong>ハット行列</strong>（射影行列）と呼ぶ。$y$ に左から掛けて「ハット（$\hat{y}$）」をかぶせる働きに由来する名前である。$H$ は次の3つの性質を持つ。</p>
+<ol>
+<li>対称性：$H^T = \{X(X^T X)^{-1} X^T\}^T = X\{(X^T X)^{-1}\}^T X^T = H$。</li>
+<li>べき等性：$H^2 = X(X^T X)^{-1}(X^T X)(X^T X)^{-1} X^T = X(X^T X)^{-1} X^T = H$。</li>
+<li>トレース（対角和）：行列積のトレースの巡回性 $\mathrm{tr}(AB) = \mathrm{tr}(BA)$ を用いると、
+$$\mathrm{tr}(H) = \mathrm{tr}(X(X^T X)^{-1} X^T) = \mathrm{tr}((X^T X)^{-1} X^T X) = \mathrm{tr}(I_{p+1}) = p + 1$$</li>
+</ol>
+<p>同様に、残差を作る行列 $M = I_n - H$ も対称行列（$M^T = M$）かつべき等行列（$M^2 = I_n - 2H + H^2 = I_n - H = M$）であり、$\mathrm{tr}(I_n - H) = n - (p + 1) = n - p - 1$ となる。さらに $HX = X$ より $MX = (I_n - H)X = O$、また $HM = H - H^2 = O$ である。</p>
+<p>これらの代数的な性質は、$n$ 次元ユークリッド空間 $\mathbb{R}^n$ の幾何学として見ると明快になる。計画行列 $X$ の列ベクトルたちが張る $(p+1)$ 次元部分空間 $\mathcal{C}(X) = \{X\beta : \beta \in \mathbb{R}^{p+1}\}$ を考える。最小二乗法は、観測ベクトル $y \in \mathbb{R}^n$ から部分空間 $\mathcal{C}(X)$ への距離 $\|y - X\beta\|$ を最小にする点 $\hat{y} = Hy$ を選ぶ操作であり、幾何学的には $y$ から $\mathcal{C}(X)$ へ下ろした垂線の足（正射影）にほかならない。垂線ベクトルである残差 $e = y - \hat{y}$ は、部分空間 $\mathcal{C}(X)$ のすべての列および予測値ベクトル $\hat{y}$ と直交する。</p>
+<p>$$X^T e = X^T(I_n - H)y = 0, \qquad \hat{y}^T e = y^T H(I_n - H)y = 0$$</p>
+<p>とくに $X$ の第1列はすべて $1$ のベクトル $\mathbf{1}_n$ だから、$X^T e = 0$ の第1成分は残差の総和が必ず $0$ になること（$\sum_{i=1}^n e_i = 0$）、したがって予測値の平均が観測値の平均に一致すること（$\bar{\hat{y}} = \bar{y}$）を保証する。カフェの例でも予測値は $\hat{y} = (13, 15, 17, 23, 25, 27)^T$、残差は $e = (1, -2, 1, -1, 2, -1)^T$ となり、実際に $\sum e_i = 0$、$\sum x_{i1} e_i = 0$、$\sum x_{i2} e_i = 0$、そして $\hat{y}^T e = 13 - 30 + 17 - 23 + 50 - 27 = 0$ がすべて厳密に成り立つ。</p>
+
+<div id="fig-ch16-a"></div>
+<h2>ガウス・マルコフの定理と最小分散性</h2>
+<p>最小二乗推定量 $\hat{\beta}$ はなぜ多くの線形推定量の中から選ばれるのか。まず $\hat{\beta}$ の期待値と共分散行列を求めよう。$y = X\beta + \varepsilon$ を代入すると、</p>
+<p>$$\hat{\beta} = (X^T X)^{-1} X^T (X\beta + \varepsilon) = \beta + (X^T X)^{-1} X^T \varepsilon$$</p>
+<p>となる。$E[\varepsilon] = 0$ より $E[\hat{\beta}] = \beta$ であり、$\hat{\beta}$ は不偏推定量である。また共分散行列は、$A = (X^T X)^{-1} X^T$ とおいて $\mathrm{Var}(A\varepsilon) = A\mathrm{Var}(\varepsilon)A^T$ を適用すると、</p>
+<p>$$\mathrm{Var}(\hat{\beta}) = (X^T X)^{-1} X^T (\sigma^2 I_n) X (X^T X)^{-1} = \sigma^2 (X^T X)^{-1}$$</p>
+<p>と求まる。</p>
+<p>ここで、$y$ の線形結合で書ける任意の不偏推定量 $\tilde{\beta} = Cy$（$C$ は $(p+1) \times n$ の定数行列）を考える。任意の $\beta$ に対して不偏性 $E[\tilde{\beta}] = CX\beta = \beta$ が成り立つには $CX = I_{p+1}$ が必要である。最小二乗推定量との差の行列を $D = C - (X^T X)^{-1} X^T$ とおけば、</p>
+<p>$$DX = CX - (X^T X)^{-1} X^T X = I_{p+1} - I_{p+1} = O$$</p>
+<p>が成り立つ。これを用いて $\tilde{\beta}$ の共分散行列を計算すると、交差項が $DX = O$ によって消滅する。</p>
+<p>$$\begin{aligned}
+\mathrm{Var}(\tilde{\beta}) &amp;= \sigma^2 C C^T = \sigma^2 \{(X^T X)^{-1} X^T + D\}\{X(X^T X)^{-1} + D^T\} \\
+&amp;= \sigma^2 (X^T X)^{-1} + \sigma^2 (X^T X)^{-1} (DX)^T + \sigma^2 (DX)(X^T X)^{-1} + \sigma^2 D D^T \\
+&amp;= \sigma^2 (X^T X)^{-1} + \sigma^2 D D^T
+\end{aligned}$$</p>
+<p>任意のベクトル $a \in \mathbb{R}^{p+1}$ に対して $a^T (DD^T) a = \|D^T a\|^2 \ge 0$ すなわち $DD^T$ は半正定値行列だから、$\mathrm{Var}(a^T \tilde{\beta}) \ge \mathrm{Var}(a^T \hat{\beta})$ が成り立つ。等号は $D = O$ すなわち $\tilde{\beta} = \hat{\beta}$ のときに限る。</p>
+<p>これが<strong>ガウス・マルコフの定理</strong>である。誤差項に正規性を仮定しなくても、$E[\varepsilon] = 0$ と $\mathrm{Var}(\varepsilon) = \sigma^2 I_n$ の仮定だけで、最小二乗推定量 $\hat{\beta}$ はすべての線形不偏推定量の中で分散が最小となる<strong>最良線形不偏推定量</strong>（BLUE）になる。</p>
+<h2>誤差分散の不偏推定量と分散分析表</h2>
+<p>$\mathrm{Var}(\hat{\beta}) = \sigma^2 (X^T X)^{-1}$ を実際のデータから評価するには、未知の誤差分散 $\sigma^2$ を推定する必要がある。残差ベクトルは $e = (I_n - H)y = (I_n - H)(X\beta + \varepsilon) = (I_n - H)\varepsilon$ と書ける。残差平方和 $\text{RSS} = e^T e$ の期待値を、$(I_n - H)$ の対称性・べき等性とトレースの性質を用いて計算してみよう。</p>
+<p>$$E[\text{RSS}] = E[\varepsilon^T (I_n - H)\varepsilon] = E[\mathrm{tr}((I_n - H)\varepsilon\varepsilon^T)] = \mathrm{tr}((I_n - H) E[\varepsilon\varepsilon^T]) = \sigma^2 \mathrm{tr}(I_n - H) = \sigma^2 (n - p - 1)$$</p>
+<p>したがって、残差平方和を自由度 $n - p - 1$ で割った</p>
+<p>$$s^2 = \frac{\text{RSS}}{n - p - 1} = \frac{1}{n - p - 1} \sum_{i=1}^n (y_i - \hat{y}_i)^2$$</p>
+<p>が誤差分散 $\sigma^2$ の不偏推定量となる。切片 $\beta_0$ を含めて $p + 1$ 個のパラメータをデータから推定した分だけ、残差の自由度が $n$ から $p + 1$ 個減る構造がトレースの計算から直接見えてくる。</p>
+<p>次に、観測値 $y_i$ の平均 $\bar{y}$ からの全変動を分解する。$y_i - \bar{y} = (\hat{y}_i - \bar{y}) + (y_i - \hat{y}_i)$ の両辺を二乗して和をとると、$\hat{y}^T e = 0$ および $\sum e_i = 0$ から交差項 $2\sum (\hat{y}_i - \bar{y}) e_i = 2\hat{y}^T e - 2\bar{y}\sum e_i = 0$ が消えるため、ピタゴラスの定理と同じ形の平方和分解が得られる。</p>
+<p>$$\underbrace{\sum_{i=1}^n (y_i - \bar{y})^2}_{\text{TSS（全変動）}} = \underbrace{\sum_{i=1}^n (\hat{y}_i - \bar{y})^2}_{\text{ESS（回帰変動）}} + \underbrace{\sum_{i=1}^n (y_i - \hat{y}_i)^2}_{\text{RSS（残差変動）}}$$</p>
+<p>誤差の正規性 $\varepsilon \sim N_n(0, \sigma^2 I_n)$ のもとで、$\text{RSS}/\sigma^2 \sim \chi^2(n - p - 1)$ であり、回帰モデル全体が役に立たないという帰無仮説 $H_0 : \beta_1 = \beta_2 = \dots = \beta_p = 0$ のもとでは $\text{ESS}/\sigma^2 \sim \chi^2(p)$ かつ両者は独立である。したがって、それぞれの平方和を自由度で割った平均平方の比</p>
+<p>$$F = \frac{\text{ESS}/p}{\text{RSS}/(n - p - 1)} = \frac{\text{ESS}/p}{s^2}$$</p>
+<p>は $H_0$ のもとで自由度 $(p, n - p - 1)$ の $F$ 分布に従う。カフェの例（$\bar{y} = 20$）で各変動を計算してみよう。</p>
+<ul>
+<li>$\text{TSS} = (-6)^2 + (-7)^2 + (-2)^2 + 2^2 + 7^2 + 6^2 = 36 + 49 + 4 + 4 + 49 + 36 = 178$</li>
+<li>$\text{ESS} = (-7)^2 + (-5)^2 + (-3)^2 + 3^2 + 5^2 + 7^2 = 49 + 25 + 9 + 9 + 25 + 49 = 166$</li>
+<li>$\text{RSS} = 1^2 + (-2)^2 + 1^2 + (-1)^2 + 2^2 + (-1)^2 = 12$</li>
+</ul>
+<p>これらをまとめたものが分散分析表である。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">変動要因</th>
+<th style="text-align:center">平方和</th>
+<th style="text-align:center">自由度</th>
+<th style="text-align:center">平均平方</th>
+<th style="text-align:center">$F$ 値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">回帰</td>
+<td style="text-align:center">$166$</td>
+<td style="text-align:center">$2$</td>
+<td style="text-align:center">$83$</td>
+<td style="text-align:center">$20.75$</td>
+</tr>
+<tr>
+<td style="text-align:left">残差</td>
+<td style="text-align:center">$12$</td>
+<td style="text-align:center">$3$</td>
+<td style="text-align:center">$4$</td>
+<td style="text-align:center"></td>
+</tr>
+<tr>
+<td style="text-align:left">全体</td>
+<td style="text-align:center">$178$</td>
+<td style="text-align:center">$5$</td>
+<td style="text-align:center"></td>
+<td style="text-align:center"></td>
+</tr>
+</tbody>
+</table></div>
+<p>$F = 83 / 4 = 20.75$ であり、自由度 $(2, 3)$ の $F$ 分布の上側 $5\%$ 点 $F_{0.05}(2, 3) = 9.55$ を大きく上回るため、有意水準 $5\%$ で帰無仮説 $H_0 : \beta_1 = \beta_2 = 0$ は棄却される。</p>
+<p>モデルの当てはまりの良さを $0$ から $1$ の割合で表す指標が<strong>決定係数</strong> $R^2$ である。</p>
+<p>$$R^2 = \frac{\text{ESS}}{\text{TSS}} = 1 - \frac{\text{RSS}}{\text{TSS}}$$</p>
+<p>カフェの例では $R^2 = 166 / 178 = 83/89 \approx 0.9326$ となる。ただし $R^2$ には弱点がある。まったく無関係な説明変数をモデルに追加しても、最小二乗法が自由度を増やして $\text{RSS}$ を減らす（悪くても変えない）ため、$R^2$ は必ず単調に増加してしまう。そこで平方和をそれぞれの自由度で割った不偏分散の比に修正した指標が<strong>自由度調整済み決定係数</strong> $R^{*2}$ である。</p>
+<p>$$R^{*2} = 1 - \frac{\text{RSS}/(n - p - 1)}{\text{TSS}/(n - 1)} = 1 - \frac{n - 1}{n - p - 1}(1 - R^2)$$</p>
+<p>カフェの例では $R^{*2} = 1 - \frac{12/3}{178/5} = 1 - \frac{20}{178} = \frac{79}{89} \approx 0.8876$ となる。新しい説明変数を1つ追加したとき、その変数の個別 $t$ 統計量の絶対値が $1$ を超えれば $s^2$ が減少して $R^{*2}$ は上がるが、$|t| &lt; 1$ の不要な変数を足すと $R^{*2}$ は逆に下がる。モデル選択の目安として $R^2$ よりも $R^{*2}$ を参照する理由がここにある。</p>
+
+<div id="fig-ch16"></div>
+<h2>個別係数の検定と予測区間の広がり</h2>
+<p>回帰全体が有意であっても、すべての説明変数が意味を持つとは限らない。個別の偏回帰係数に対する帰無仮説 $H_0 : \beta_j = 0$ を検定するため、正規仮定のもとでの $\hat{\beta}$ の分布を使う。$\hat{\beta} \sim N_{p+1}(\beta, \sigma^2 (X^T X)^{-1})$ より、$(X^T X)^{-1}$ の第 $(j, j)$ 対角成分を $c_{jj}$ と書けば、$\hat{\beta}_j$ の標準誤差は</p>
+<p>$$\mathrm{SE}(\hat{\beta}_j) = s \sqrt{c_{jj}}$$</p>
+<p>となる。$\hat{\beta}_j$ と $s^2$ は独立なので、統計量</p>
+<p>$$t_j = \frac{\hat{\beta}_j - \beta_j}{\mathrm{SE}(\hat{\beta}_j)} \sim t(n - p - 1)$$</p>
+<p>が成り立つ。帰無仮説 $H_0 : \beta_j = 0$ のもとでは $t_j = \hat{\beta}_j / \mathrm{SE}(\hat{\beta}_j)$ を自由度 $n - p - 1$ の $t$ 分布の上側 $\alpha/2$ 点 $t_{\alpha/2}(n - p - 1)$ と比較し、$\beta_j$ の $100(1-\alpha)\%$ 信頼区間は $\hat{\beta}_j \pm t_{\alpha/2}(n - p - 1)\,\mathrm{SE}(\hat{\beta}_j)$ で与える。カフェの例では $s = \sqrt{4} = 2$、$c_{11} = 1/4$、$c_{22} = 5/12$ だから、$\mathrm{SE}(\hat{\beta}_1) = 2\sqrt{1/4} = 1.00$（$t_1 = 2/1 = 2.00$）、$\mathrm{SE}(\hat{\beta}_2) = 2\sqrt{5/12} \approx 1.291$（$t_2 \approx 2.324$）となる。全体 $F$ 検定は有意だったが、サンプル数が $6$ と小さいため自由度 $3$ の両側 $5\%$ 臨界値 $t_{0.025}(3) = 3.182$ にはどちらも届かない。全体の $F$ 検定と個別の $t$ 検定の結果が食い違う現象は、説明変数間の相関が強いときによく起きる。</p>
+<p>次に、新しい説明変数の組 $x_0 = (1, x_{01}, \dots, x_{0p})^T$ が与えられたときの予測の不確かさを評価しよう。ここには似ているが異なる2種類の区間がある。</p>
+<p>1つ目は、$x_0$ のもとでの「平均応答」$\mu_0 = x_0^T \beta$ を推定する信頼区間である。点推定量 $\hat{y}_0 = x_0^T \hat{\beta}$ は平均 $\mu_0$、分散</p>
+<p>$$\mathrm{Var}(\hat{y}_0) = x_0^T \mathrm{Var}(\hat{\beta}) x_0 = \sigma^2 x_0^T (X^T X)^{-1} x_0$$</p>
+<p>の正規分布に従う。したがって $\mu_0$ の $100(1-\alpha)\%$ 信頼区間は</p>
+<p>$$\hat{y}_0 \pm t_{\alpha/2}(n - p - 1)\, s \sqrt{x_0^T (X^T X)^{-1} x_0}$$</p>
+<p>となる。</p>
+<p>2つ目は、$x_0$ のもとでこれから新たに観測される「個別の実現値」$y_0 = x_0^T \beta + \varepsilon_0$（$\varepsilon_0 \sim N(0, \sigma^2)$ は過去データと独立）を挟み込む予測区間である。予測誤差 $y_0 - \hat{y}_0 = (x_0^T \beta - x_0^T \hat{\beta}) + \varepsilon_0$ の分散には、パラメータ推定の不確かさに加えて新しい観測値自身のばらつき $\sigma^2$ が上乗せされる。</p>
+<p>$$\mathrm{Var}(y_0 - \hat{y}_0) = \sigma^2 x_0^T (X^T X)^{-1} x_0 + \sigma^2 = \sigma^2 \left\{1 + x_0^T (X^T X)^{-1} x_0\right\}$$</p>
+<p>よって $y_0$ の $100(1-\alpha)\%$ 予測区間は</p>
+<p>$$\hat{y}_0 \pm t_{\alpha/2}(n - p - 1)\, s \sqrt{1 + x_0^T (X^T X)^{-1} x_0}$$</p>
+<p>となり、平方根の中の「$1 +$」の分だけ必ず信頼区間より広くなる。サンプル数 $n \to \infty$ で信頼区間の幅は $0$ に縮むが、予測区間の幅は新しい誤差 $\varepsilon_0$ のばらつきが残るため $2 z_{\alpha/2} \sigma$ 以下には縮まない。カフェの例で $x_0 = (1, 1, 1)^T$（気温差 $+1\text{℃}$、チラシ $+1$ 百枚）を代入すると、点予測は $\hat{y}_0 = 25$ 千円であり、二次形式は</p>
+<p>$$x_0^T (X^T X)^{-1} x_0 = \frac{1}{6} + \frac{1}{4} - \frac{1}{4} - \frac{1}{4} + \frac{5}{12} = \frac{2 + 3 - 6 + 5}{12} = \frac{1}{3}$$</p>
+<p>と計算できる。平均応答の標準誤差は $2\sqrt{1/3} \approx 1.155$ 千円であるのに対し、新規1日の売上の予測標準誤差は $2\sqrt{1 + 1/3} = 4/\sqrt{3} \approx 2.309$ 千円とちょうど2倍に広がる。</p>
+
+<div id="fig-ch16-b"></div>
+<h2>質的変数を取り込むダミー変数と交互作用</h2>
+<p>説明変数には気温や面積のような量的変数だけでなく、「平日か休日か」「立地エリア（都心・郊外・地方）」といった質的変数（カテゴリカル変数）を含めたい場面も多い。そのときに用いるのが、該当すれば $1$、そうでなければ $0$ の値をとる<strong>ダミー変数</strong>である。</p>
+<p>たとえばカフェの売上モデルに「休日ダミー $D$（平日なら $0$、休日なら $1$）」と気温差 $x_1$ を入れる場合を考える。</p>
+<p>$$y = \beta_0 + \beta_1 x_1 + \beta_2 D + \varepsilon$$</p>
+<p>平日は $D = 0$ なので回帰直線は $\beta_0 + \beta_1 x_1$、休日は $D = 1$ なので $(\beta_0 + \beta_2) + \beta_1 x_1$ となる。つまりダミー変数の係数 $\beta_2$ は、基準カテゴリー（平日）と比べたときの「切片の差（水準の平行移動）」を表す。もしカテゴリーが $k$ 個ある質的変数（たとえば3つのエリア）を取り込むときは、基準カテゴリーを1つ決めて残りの $k - 1$ 個のダミー変数だけを投入する。$k$ 個すべてを入れてしまうと、それらの和がすべての観測値で $1$ となって切片列 $\mathbf{1}_n$ と完全に線形従属になり、$X^T X$ の逆行列が存在しなくなる（ダミー変数の罠）。</p>
+<p>さらに「休日は平日よりも気温による売上の伸びが大きい」というように、質的変数によって量的変数の傾き自体が変わる現象を表現するには、両者の積 $x_1 D$ をモデルに加える。</p>
+<p>$$y = \beta_0 + \beta_1 x_1 + \beta_2 D + \beta_3 (x_1 D) + \varepsilon$$</p>
+<p>この積の項 $x_1 D$ を<strong>交互作用項</strong>と呼ぶ。平日の回帰直線は $\beta_0 + \beta_1 x_1$ であるのに対し、休日の回帰直線は $(\beta_0 + \beta_2) + (\beta_1 + \beta_3) x_1$ となる。係数 $\beta_3$ が有意に $0$ でなければ、気温が売上に与える傾きが平日と休日で異なることが示される。量的変数どうしの積 $x_1 x_2$ による交互作用項も同様に「一方の水準によって他方の傾きが変化する効果」を表す。</p>
+<h2>標準化偏回帰係数と偏相関係数</h2>
+<p>偏回帰係数 $\hat{\beta}_1 = 2$（千円/℃）と $\hat{\beta}_2 = 3$（千円/百枚）は単位が異なるため、数値の大小だけを見て「チラシのほうが気温より影響力が大きい」と結論づけることはできない。もしチラシの単位を「百枚」から「千枚」に変えれば係数は $30$ に跳ね上がる。単位の違いを取り除いて各説明変数の相対的な影響力を比較するため、目的変数とすべての説明変数をそれぞれ平均 $0$、標準偏差 $1$ に標準化してから重回帰を行ったときの係数が<strong>標準化偏回帰係数</strong> $\hat{\beta}_j^*$ である。通常の偏回帰係数との関係は、各変数の標本標準偏差 $s_y, s_{x_j}$ を用いて次のように変換できる。</p>
+<p>$$\hat{\beta}_j^* = \hat{\beta}_j \frac{s_{x_j}}{s_y}$$</p>
+<p>カフェの例では $s_y = \sqrt{178/5} \approx 5.967$、$s_{x_1} = \sqrt{10/5} = \sqrt{2} \approx 1.414$、$s_{x_2} = \sqrt{6/5} \approx 1.095$ だから、$\hat{\beta}_1^* = 2 \times 1.414 / 5.967 \approx 0.474$、$\hat{\beta}_2^* = 3 \times 1.095 / 5.967 \approx 0.551$ となり、いずれも $1$ 標準偏差の変化あたり売上が約 $0.5$ 標準偏差動く同程度の影響力だと比較できる。説明変数が2個（$x_1, x_2$）の場合、標準化変数の正規方程式は相関係数だけで書ける。</p>
+<p>$$\begin{pmatrix} 1 &amp; r_{12} \\ r_{12} &amp; 1 \end{pmatrix} \begin{pmatrix} \hat{\beta}_1^* \\ \hat{\beta}_2^* \end{pmatrix} = \begin{pmatrix} r_{y1} \\ r_{y2} \end{pmatrix}$$</p>
+<p>これを解けば $\hat{\beta}_1^* = \frac{r_{y1} - r_{12} r_{y2}}{1 - r_{12}^2}$、$\hat{\beta}_2^* = \frac{r_{y2} - r_{12} r_{y1}}{1 - r_{12}^2}$ であり、さらに決定係数は $R^2 = \hat{\beta}_1^* r_{y1} + \hat{\beta}_2^* r_{y2}$ となる。</p>
+<p>標準化偏回帰係数と並んでよく使われるのが<strong>偏相関係数</strong>である。変数 $y$ と $x_1$ の両方から、第3の変数 $x_2$ の線形な影響を回帰残差として取り除いたうえで計算する相関係数を $r_{y1 \cdot 2}$ と書き、3変数間の単相関係数から次の公式で直接求められる。</p>
+<p>$$r_{y1 \cdot 2} = \frac{r_{y1} - r_{y2} r_{12}}{\sqrt{1 - r_{y2}^2}\sqrt{1 - r_{12}^2}}$$</p>
+<p>一般の $p$ 変数の重回帰分析において、説明変数 $x_j$ 以外のすべての説明変数の影響を除いた $y$ と $x_j$ の偏相関係数 $r_{yj \cdot \text{他}}$ は、重回帰出力表に現れる個別係数の $t$ 統計量 $t_j$ と自由度 $n - p - 1$ だけから次の公式で復元できる。</p>
+<p>$$r_{yj \cdot \text{他}} = \frac{t_j}{\sqrt{t_j^2 + n - p - 1}}$$</p>
+<p>カフェの例で $x_1$ の $t$ 値は $t_1 = 2.00$、残差自由度は $3$ だから、$r_{y1 \cdot 2} = 2 / \sqrt{4 + 3} = 2 / \sqrt{7} \approx 0.7559$ となる。実際に単相関係数 $r_{y1} \approx 0.9007$、$r_{y2} \approx 0.9180$、$r_{12} = 6/\sqrt{60} \approx 0.7746$ を先の公式に代入しても $(0.9007 - 0.9180 \times 0.7746) / (\sqrt{1 - 0.9180^2}\sqrt{1 - 0.7746^2}) \approx 0.7559$ と完全に一致する。単相関係数では $0.90$ と非常に高かった売上と気温の相関が、チラシ配布の影響を取り除いた偏相関係数では $0.76$ まで下がる様子が数値で確認できる。</p>
+<h2>確認問題</h2>
+<h3>問題1</h3>
+<p>サンプルサイズ $n = 25$、説明変数 $p = 3$ 個の重回帰分析を行ったところ、全変動 $\text{TSS} = 300$、残差変動 $\text{RSS} = 84$ であった。また説明変数 $x_1$ の偏回帰係数推定量は $\hat{\beta}_1 = 2.4$、その標準誤差は $\mathrm{SE}(\hat{\beta}_1) = 1.2$ であった。</p>
+<ol>
+<li>分散分析表の回帰変動 $\text{ESS}$、回帰・残差の自由度、誤差分散の不偏推定量 $s^2$、および回帰全体の $F$ 統計量を求めよ。</li>
+<li>決定係数 $R^2$ と自由度調整済み決定係数 $R^{*2}$ を求めよ。</li>
+<li>帰無仮説 $H_0 : \beta_1 = 0$ に対する $t$ 統計量 $t_1$ と、他の説明変数 $x_2, x_3$ の影響を取り除いた $y$ と $x_1$ の偏相関係数 $r_{y1 \cdot 23}$ を求めよ。</li>
+</ol>
+<h3>問題2</h3>
+<p>ある企業の社員の年収 $y$（万円）を、勤続年数 $x$（年）と管理職ダミー $D$（一般職なら $0$、管理職なら $1$）および交互作用項 $xD$ で説明する重回帰式を推定したところ、次を得た。</p>
+<p>$$\hat{y} = 320 + 12 x + 80 D + 8 x D$$</p>
+<ol>
+<li>一般職と管理職のそれぞれについて、勤続年数 $x$ と予測年収 $\hat{y}$ の関係式を書き出せ。</li>
+<li>勤続 $10$ 年の社員について、管理職と一般職の予測年収の差を求めよ。また、この回帰式における交互作用項の係数 $8$ の意味を説明せよ。</li>
+</ol>
+<h3>問題3</h3>
+<p>目的変数 $y$ と2つの説明変数 $x_1, x_2$ の間の標本相関係数が $r_{y1} = 0.8$、$r_{y2} = 0.6$、$r_{12} = 0.6$ であるとする。</p>
+<ol>
+<li>$x_2$ の影響を除いた $y$ と $x_1$ の偏相関係数 $r_{y1 \cdot 2}$ を求めよ。</li>
+<li>$y$ を $x_1, x_2$ に重回帰したときの標準化偏回帰係数 $\hat{\beta}_1^*, \hat{\beta}_2^*$ と決定係数 $R^2$ を求めよ。</li>
+</ol>
+<h2>確認問題の解答</h2>
+<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3>問題1の解答</h3>
+<ol>
+<li>$\text{TSS} = \text{ESS} + \text{RSS}$ より、回帰変動は $\text{ESS} = 300 - 84 = 216$ である。自由度は回帰が $p = 3$、残差が $n - p - 1 = 25 - 3 - 1 = 21$、全体が $n - 1 = 24$ となる。したがって、
+$$s^2 = \frac{\text{RSS}}{n - p - 1} = \frac{84}{21} = 4, \qquad F = \frac{\text{ESS}/p}{s^2} = \frac{216/3}{4} = \frac{72}{4} = 18$$
+である。</li>
+<li>決定係数と自由度調整済み決定係数はそれぞれ
+$$R^2 = \frac{\text{ESS}}{\text{TSS}} = \frac{216}{300} = 0.72$$
+$$R^{*2} = 1 - \frac{\text{RSS}/(n - p - 1)}{\text{TSS}/(n - 1)} = 1 - \frac{84/21}{300/24} = 1 - \frac{4}{12.5} = 1 - 0.32 = 0.68$$
+となる。</li>
+<li>$x_1$ の $t$ 統計量は $t_1 = \hat{\beta}_1 / \mathrm{SE}(\hat{\beta}_1) = 2.4 / 1.2 = 2.0$ である。偏相関係数と $t$ 値の公式に自由度 $n - p - 1 = 21$ を代入すると、
+$$r_{y1 \cdot 23} = \frac{t_1}{\sqrt{t_1^2 + n - p - 1}} = \frac{2}{\sqrt{2^2 + 21}} = \frac{2}{\sqrt{25}} = 0.4$$
+と求まる。</li>
+</ol>
+<h3>問題2の解答</h3>
+<ol>
+<li>一般職（$D = 0$）のときは $\hat{y} = 320 + 12 x$、管理職（$D = 1$）のときは $\hat{y} = (320 + 80) + (12 + 8) x = 400 + 20 x$ である。</li>
+<li>勤続 $x = 10$ 年のとき、一般職の予測年収は $320 + 120 = 440$ 万円、管理職の予測年収は $400 + 200 = 600$ 万円なので、その差は $160$ 万円である（$80 + 8 \times 10 = 160$ 万円としても直ちに求まる）。交互作用項の係数 $8$ は、勤続年数が $1$ 年増えたときの予測年収の伸び（傾き）が、一般職の $12$ 万円/年に対して管理職ではさらに $8$ 万円/年大きくなること（計 $20$ 万円/年になること）を意味している。</li>
+</ol>
+<h3>問題3の解答</h3>
+<ol>
+<li>偏相関係数の公式に代入すると、$\sqrt{1 - 0.6^2} = \sqrt{0.64} = 0.8$ なので、
+$$r_{y1 \cdot 2} = \frac{r_{y1} - r_{y2} r_{12}}{\sqrt{1 - r_{y2}^2}\sqrt{1 - r_{12}^2}} = \frac{0.8 - 0.6 \times 0.6}{0.8 \times 0.8} = \frac{0.44}{0.64} = \frac{11}{16} = 0.6875$$
+となる。</li>
+<li>2変数の標準化正規方程式より、$1 - r_{12}^2 = 1 - 0.36 = 0.64$ を用いて、
+$$\hat{\beta}_1^* = \frac{r_{y1} - r_{12} r_{y2}}{1 - r_{12}^2} = \frac{0.8 - 0.6 \times 0.6}{0.64} = \frac{0.44}{0.64} = \frac{11}{16} = 0.6875$$
+$$\hat{\beta}_2^* = \frac{r_{y2} - r_{12} r_{y1}}{1 - r_{12}^2} = \frac{0.6 - 0.6 \times 0.8}{0.64} = \frac{0.12}{0.64} = \frac{3}{16} = 0.1875$$
+さらに決定係数は
+$$R^2 = \hat{\beta}_1^* r_{y1} + \hat{\beta}_2^* r_{y2} = \frac{11}{16} \times 0.8 + \frac{3}{16} \times 0.6 = \frac{8.8 + 1.8}{16} = \frac{10.6}{16} = \frac{53}{80} = 0.6625$$
+である。</li>
+</ol>
+<p><a href="15_stochastic_processes.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="17_regression_diagnostics.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="15_stochastic_processes.html">← 第15章 確率過程の基礎</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="17_regression_diagnostics.html">第17章 回帰診断法 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part2.js"></script>
+  <script src="../assets/fig_extra2.js"></script>
+</body>
+</html>

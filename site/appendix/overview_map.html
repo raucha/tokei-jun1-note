@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全体系統図と学習ルート — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html" class="active">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>全体系統図と学習ルート</h1>
+<p>本文の各章は具体例と問いの展開を軸にしているため、単元どうしの遠景を一覧できるように全33章の依存関係と対応表をここにまとめた。復習時の位置確認や、苦手分野から遡る際の道標として使ってほしい。</p>
+<h2>全33章の理論的なつながり</h2>
+<div id="fig-overview"></div>
+<h2>章ごとの役割と前後関係</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">章</th>
+<th style="text-align:left">単元</th>
+<th style="text-align:left">問いの出発点</th>
+<th style="text-align:left">前提となる主な章</th>
+<th style="text-align:left">先につながる主な章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1</td>
+<td style="text-align:left">事象と確率</td>
+<td style="text-align:left">不確実な事象の割合を公理で扱い、条件で更新する</td>
+<td style="text-align:left">なし</td>
+<td style="text-align:left">2, 14, 28, 31</td>
+</tr>
+<tr>
+<td style="text-align:left">2</td>
+<td style="text-align:left">確率分布と母関数</td>
+<td style="text-align:left">確率変数の振る舞いを関数1本に圧縮する</td>
+<td style="text-align:left">1</td>
+<td style="text-align:left">3, 4, 5, 6, 7</td>
+</tr>
+<tr>
+<td style="text-align:left">3</td>
+<td style="text-align:left">分布の特性値</td>
+<td style="text-align:left">分布の位置・散らばり・非対称性・依存関係を数値化する</td>
+<td style="text-align:left">2</td>
+<td style="text-align:left">6, 8, 16, 22</td>
+</tr>
+<tr>
+<td style="text-align:left">4</td>
+<td style="text-align:left">変数変換</td>
+<td style="text-align:left">既存の確率変数から新しい統計量の分布を導く</td>
+<td style="text-align:left">2, 3</td>
+<td style="text-align:left">6, 7, 32</td>
+</tr>
+<tr>
+<td style="text-align:left">5</td>
+<td style="text-align:left">離散型分布</td>
+<td style="text-align:left">回数や待ち回数のモデルを系統立てて整理する</td>
+<td style="text-align:left">2, 3</td>
+<td style="text-align:left">6, 7, 12, 18, 28</td>
+</tr>
+<tr>
+<td style="text-align:left">6</td>
+<td style="text-align:left">連続型分布と標本分布</td>
+<td style="text-align:left">連続量と標本統計量の厳密分布を得る</td>
+<td style="text-align:left">4, 5</td>
+<td style="text-align:left">7, 9, 11, 16, 20</td>
+</tr>
+<tr>
+<td style="text-align:left">7</td>
+<td style="text-align:left">極限定理と漸近理論</td>
+<td style="text-align:left">厳密分布が追えない標本量の大標本近似を正当化する</td>
+<td style="text-align:left">2, 5, 6</td>
+<td style="text-align:left">8, 9, 10, 12, 27</td>
+</tr>
+<tr>
+<td style="text-align:left">8</td>
+<td style="text-align:left">統計的推定の基礎</td>
+<td style="text-align:left">標本から母数を当てる規則の良し悪しを測る</td>
+<td style="text-align:left">6, 7</td>
+<td style="text-align:left">9, 10, 16, 18, 30, 31</td>
+</tr>
+<tr>
+<td style="text-align:left">9</td>
+<td style="text-align:left">区間推定</td>
+<td style="text-align:left">推定の不確かさを信頼区間として幅で示す</td>
+<td style="text-align:left">6, 7, 8</td>
+<td style="text-align:left">10, 11, 16, 21, 28</td>
+</tr>
+<tr>
+<td style="text-align:left">10</td>
+<td style="text-align:left">検定の基礎と検定法の導出</td>
+<td style="text-align:left">仮説を棄却する規則の最適性と誤り確率を設計する</td>
+<td style="text-align:left">8, 9</td>
+<td style="text-align:left">11, 12, 13, 20</td>
+</tr>
+<tr>
+<td style="text-align:left">11</td>
+<td style="text-align:left">正規分布に関する検定</td>
+<td style="text-align:left">正規母集団の平均・分散・相関の仮説を検定する</td>
+<td style="text-align:left">6, 9, 10</td>
+<td style="text-align:left">12, 13, 16, 20</td>
+</tr>
+<tr>
+<td style="text-align:left">12</td>
+<td style="text-align:left">一般の分布に関する検定法</td>
+<td style="text-align:left">比率・度数表・ポアソン回数など非正規データへ広げる</td>
+<td style="text-align:left">5, 7, 10</td>
+<td style="text-align:left">13, 18, 28</td>
+</tr>
+<tr>
+<td style="text-align:left">13</td>
+<td style="text-align:left">ノンパラメトリック法</td>
+<td style="text-align:left">分布の形を仮定できないデータで順位や並べ替えを使う</td>
+<td style="text-align:left">10, 11</td>
+<td style="text-align:left">20, 32</td>
+</tr>
+<tr>
+<td style="text-align:left">14</td>
+<td style="text-align:left">マルコフ連鎖</td>
+<td style="text-align:left">状態遷移の長期的な振る舞いと定常分布を求める</td>
+<td style="text-align:left">1, 2</td>
+<td style="text-align:left">15, 27, 32</td>
+</tr>
+<tr>
+<td style="text-align:left">15</td>
+<td style="text-align:left">確率過程の基礎</td>
+<td style="text-align:left">連続時間の到着・待ち行列・ランダムな揺らぎを記述する</td>
+<td style="text-align:left">5, 6, 14</td>
+<td style="text-align:left">27</td>
+</tr>
+<tr>
+<td style="text-align:left">16</td>
+<td style="text-align:left">重回帰分析</td>
+<td style="text-align:left">複数の説明変数で連続応答を線形予測し推論する</td>
+<td style="text-align:left">6, 8, 11</td>
+<td style="text-align:left">17, 18, 19, 20, 30, 33</td>
+</tr>
+<tr>
+<td style="text-align:left">17</td>
+<td style="text-align:left">回帰診断法</td>
+<td style="text-align:left">重回帰の仮定が崩れた箇所を残差とてこ比から見抜く</td>
+<td style="text-align:left">16</td>
+<td style="text-align:left">19, 27, 30</td>
+</tr>
+<tr>
+<td style="text-align:left">18</td>
+<td style="text-align:left">質的回帰</td>
+<td style="text-align:left">二値や計数の応答を一般化線形モデルで扱う</td>
+<td style="text-align:left">8, 10, 16</td>
+<td style="text-align:left">23, 28, 30, 33</td>
+</tr>
+<tr>
+<td style="text-align:left">19</td>
+<td style="text-align:left">回帰分析その他</td>
+<td style="text-align:left">不均一分散・多重共線性・非線形性・階層構造に対処する</td>
+<td style="text-align:left">16, 17</td>
+<td style="text-align:left">22, 30</td>
+</tr>
+<tr>
+<td style="text-align:left">20</td>
+<td style="text-align:left">分散分析と実験計画法</td>
+<td style="text-align:left">多群比較の分解と誤差を抑える割り付けを設計する</td>
+<td style="text-align:left">6, 11, 16</td>
+<td style="text-align:left">21, 33</td>
+</tr>
+<tr>
+<td style="text-align:left">21</td>
+<td style="text-align:left">標本調査法</td>
+<td style="text-align:left">有限母集団から効率よく標本を抽出して推定精度を上げる</td>
+<td style="text-align:left">3, 9</td>
+<td style="text-align:left">29, 33</td>
+</tr>
+<tr>
+<td style="text-align:left">22</td>
+<td style="text-align:left">主成分分析</td>
+<td style="text-align:left">相関する多変量を情報損失最小の合成変数へ縮約する</td>
+<td style="text-align:left">3, 6</td>
+<td style="text-align:left">19, 23, 25, 26</td>
+</tr>
+<tr>
+<td style="text-align:left">23</td>
+<td style="text-align:left">判別分析</td>
+<td style="text-align:left">既知の群ラベルをもとに新規個体を分類する境界を引く</td>
+<td style="text-align:left">6, 18, 22</td>
+<td style="text-align:left">24, 26</td>
+</tr>
+<tr>
+<td style="text-align:left">24</td>
+<td style="text-align:left">クラスター分析</td>
+<td style="text-align:left">ラベルのないデータを距離や類似度から群に分ける</td>
+<td style="text-align:left">22, 23</td>
+<td style="text-align:left">26</td>
+</tr>
+<tr>
+<td style="text-align:left">25</td>
+<td style="text-align:left">因子分析とグラフィカルモデル</td>
+<td style="text-align:left">観測変数の背後にある潜在因子や条件付き独立構造を探る</td>
+<td style="text-align:left">6, 22</td>
+<td style="text-align:left">26, 33</td>
+</tr>
+<tr>
+<td style="text-align:left">26</td>
+<td style="text-align:left">その他の多変量解析手法</td>
+<td style="text-align:left">2変数群の相関・距離の配置・分割表の可視化・木構造を扱う</td>
+<td style="text-align:left">22, 23, 24</td>
+<td style="text-align:left">28, 30</td>
+</tr>
+<tr>
+<td style="text-align:left">27</td>
+<td style="text-align:left">時系列解析</td>
+<td style="text-align:left">時間順に相関するデータの定常性と予測モデルを扱う</td>
+<td style="text-align:left">7, 14, 16, 17</td>
+<td style="text-align:left">30</td>
+</tr>
+<tr>
+<td style="text-align:left">28</td>
+<td style="text-align:left">分割表</td>
+<td style="text-align:left">2×2表の関連指標・正確検定・交絡の調整を体系化する</td>
+<td style="text-align:left">5, 12, 18</td>
+<td style="text-align:left">29, 33</td>
+</tr>
+<tr>
+<td style="text-align:left">29</td>
+<td style="text-align:left">不完全データの統計処理</td>
+<td style="text-align:left">欠測の仕組みと打ち切りを含む生存時間を正しく推定する</td>
+<td style="text-align:left">8, 18, 28</td>
+<td style="text-align:left">31, 32</td>
+</tr>
+<tr>
+<td style="text-align:left">30</td>
+<td style="text-align:left">モデル選択</td>
+<td style="text-align:left">過学習を抑え、予測や構造同定に適したモデルを選ぶ</td>
+<td style="text-align:left">8, 16, 18</td>
+<td style="text-align:left">31</td>
+</tr>
+<tr>
+<td style="text-align:left">31</td>
+<td style="text-align:left">ベイズ法</td>
+<td style="text-align:left">事前知識をデータで更新して事後分布から推論する</td>
+<td style="text-align:left">1, 6, 8, 30</td>
+<td style="text-align:left">32</td>
+</tr>
+<tr>
+<td style="text-align:left">32</td>
+<td style="text-align:left">シミュレーション</td>
+<td style="text-align:left">解析的に解けない分布や積分を乱数とMCMCで近似する</td>
+<td style="text-align:left">4, 14, 31</td>
+<td style="text-align:left">29, 31</td>
+</tr>
+<tr>
+<td style="text-align:left">33</td>
+<td style="text-align:left">統計的因果推論</td>
+<td style="text-align:left">観察データから交絡を除き処置の因果効果を識別・推定する</td>
+<td style="text-align:left">16, 18, 20, 25, 28</td>
+<td style="text-align:left">なし</td>
+</tr>
+</tbody>
+</table></div>
+<h2>目的別の学習ルート</h2>
+<h3>試験の頻出計算を先に固めるルート</h3>
+<p>本試験で数値入力や標準的な計算問題として繰り返し出題される領域から優先的に押さえる順路である。</p>
+<ol>
+<li>第1〜3章（条件付き確率・ベイズ更新・母関数・条件付き期待値）</li>
+<li>第4〜7章（変数変換・主要分布・標本分布・中心極限定理とデルタ法）</li>
+<li>第8〜12章（最尤推定・クラメール・ラオ下限・信頼区間・検出力・尤度比検定・適合度と独立性の検定）</li>
+<li>第16〜18章、第20章（重回帰の分散分析表・VIF・ロジスティック回帰・分散分析）</li>
+<li>第22〜23章、第27〜28章（主成分分析の固有値計算・判別分析・AR/MAの自己相関・分割表のオッズ比）</li>
+<li>残りの章（第13〜15章、第19章、第21章、第24〜26章、第29〜33章）を順に埋める</li>
+</ol>
+<h3>実践モデリングの視点で読むルート</h3>
+<p>データ分析の実務で扱う手法の背後にある数理を辿る順路である。</p>
+<ol>
+<li>回帰系：第16章 → 第17章 → 第18章 → 第19章 → 第30章</li>
+<li>多変量系：第22章 → 第23章 → 第24章 → 第25章 → 第26章</li>
+<li>因果・欠測・調査設計：第20章 → 第21章 → 第28章 → 第29章 → 第33章</li>
+<li>確率過程・時系列・ベイズ計算：第14章 → 第15章 → 第27章 → 第31章 → 第32章</li>
+</ol>
+<p>数式の前提に詰まった箇所だけ、第1〜12章の該当箇所へ戻って確認すると無駄がない。</p>
+<hr />
+<p><a href="../index.html">目次へ</a> | <a href="formula_reference.html">公式と分布の早見表へ</a></p>
+
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part3.js"></script>
+</body>
+</html>

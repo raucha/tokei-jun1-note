@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第7章 極限定理と漸近理論 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html" class="active">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第7章 極限定理と漸近理論</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch07-a">チェビシェフ上界と実裾確率</a> <a href="#fig-ch07">中心極限定理シミュレーション</a> <a href="#fig-ch07-b">デルタ法の線形近似</a></div>
+<p>表の出る確率が $p = 0.4$ の硬貨を繰り返し投げ、表が出た割合 $\hat{p}_n$ を記録していく。10回投げたときの $\hat{p}_{10}$ の標準偏差は $\sqrt{0.4 \times 0.6 / 10} \approx 0.155$ とかなり大きく、表が2回しか出なかったり6回出たりすることは珍しくない。しかし100回投げると標準偏差は $0.049$ に縮み、10000回投げると $0.0049$ まで小さくなって、$\hat{p}_n$ の分布は真の値 $0.4$ の一点に鋭く潰れていく。</p>
+<p>ところが、同じ $\hat{p}_n$ から $0.4$ を引いて $\sqrt{n}$ を掛けた量 $\sqrt{n}(\hat{p}_n - 0.4)$ を観察すると、まったく別の現象が見える。こちらの標準偏差は $n$ をいくら大きくしても $\sqrt{0.24} \approx 0.490$ で一定のまま保たれ、ヒストグラムの輪郭は次第に正規分布の鐘型へ近づく。標本サイズ $n$ を大きくしたときに現れるこの2つの振る舞い、すなわち「一点への集中」と「拡大した誤差の分布の安定化」を厳密に定式化したのが大数の法則と中心極限定理であり、それらを支える道具立てが漸近理論である。</p>
+<h2>分布の詳細を知らずに確率を抑える不等式</h2>
+<p>母集団の分布の形が一切わからなくても、期待値や分散さえわかっていれば確率の上界を見積もることができる。その出発点が<strong>マルコフの不等式</strong>である。</p>
+<p>非負の確率変数 $X \ge 0$ と任意の正の定数 $a &gt; 0$ に対し、次が成り立つ。</p>
+<p>$$
+P(X \ge a) \le \frac{E[X]}{a}
+$$</p>
+<p>証明は数行で終わる。連続型（離散型でも積分を和に替えるだけで同じ）として、積分領域を $x \ge a$ に制限すると、その領域上では $x \ge a$ なので</p>
+<p>$$
+E[X] = \int_{0}^{\infty} x f(x)\,dx \ge \int_{a}^{\infty} x f(x)\,dx \ge \int_{a}^{\infty} a f(x)\,dx = a P(X \ge a)
+$$</p>
+<p>となり、両辺を $a &gt; 0$ で割れば不等式を得る。たとえば、ある地域の世帯年収（非負）の平均が $500$ 万円だとすれば、年収の分布がどれほど歪んでいようとも、年収 $2000$ 万円以上の世帯の割合は最大でも $500 / 2000 = 0.25$（25%）を超えられない。</p>
+<p>マルコフの不等式を、平均 $\mu$、分散 $\sigma^2$ をもつ確率変数 $Y$ の二乗偏差 $(Y - \mu)^2 \ge 0$ と定数 $a = \varepsilon^2$（$\varepsilon &gt; 0$）に適用してみよう。事象 $|Y - \mu| \ge \varepsilon$ は $(Y - \mu)^2 \ge \varepsilon^2$ と同値であり、$E[(Y - \mu)^2] = \sigma^2$ なので、ただちに<strong>チェビシェフの不等式</strong>が得られる。</p>
+<p>$$
+P(|Y - \mu| \ge \varepsilon) \le \frac{\sigma^2}{\varepsilon^2}
+$$</p>
+<p>$\varepsilon = k\sigma$（$k &gt; 0$）とおけば $P(|Y - \mu| \ge k\sigma) \le 1/k^2$ となり、どんな分布であっても平均から標準偏差の $2$ 倍以上離れる確率は $1/4$ 以下、$3$ 倍以上離れる確率は $1/9$ 以下に抑えられる。</p>
+<p>この不等式を母平均 $\mu$、母分散 $\sigma^2$ の母集団からの独立標本 $X_1, \dots, X_n$ の標本平均 $\bar{X}_n$ に当てはめてみよう。$E[\bar{X}_n] = \mu$、$V[\bar{X}_n] = \sigma^2 / n$ であるから、</p>
+<p>$$
+P(|\bar{X}_n - \mu| \ge \varepsilon) \le \frac{\sigma^2}{n\varepsilon^2}
+$$</p>
+<p>となる。具体的な数値を置いてみる。母標準偏差 $\sigma = 10$ の母集団から標本をとるとき、$|\bar{X}_n - \mu| \ge 2$ となる確率を $0.05$ 以下にしたい。チェビシェフの不等式から</p>
+<p>$$
+\frac{10^2}{n \cdot 2^2} = \frac{25}{n} \le 0.05 \iff n \ge 500
+$$</p>
+<p>と求められる。もし母集団が正規分布だとわかっていれば $1.96 \times 10/\sqrt{n} \le 2$ より $n \ge 97$ で足りるため、チェビシェフの不等式はかなり保守的な見積もりになる。その代わり、分布の正規性などを一切仮定せずに使える強みがある。</p>
+
+<div id="fig-ch07-a"></div>
+<h2>確率変数の収束を測る4つの基準</h2>
+<p>確率変数の列 $X_1, X_2, \dots$ が極限の確率変数 $X$ に近づくといっても、通常の数列と違って試行ごとに値が変動するため、「近づく」の意味を厳密に区別する必要がある。漸近理論では主に4つの収束モードを使い分ける。</p>
+<p>1つ目は<strong>確率収束</strong>（$X_n \xrightarrow{p} X$）である。任意の $\varepsilon &gt; 0$ に対して</p>
+<p>$$
+\lim_{n \to \infty} P(|X_n - X| \ge \varepsilon) = 0
+$$</p>
+<p>となるとき、$X_n$ は $X$ に確率収束するという。先ほどの $\bar{X}_n$ に対するチェビシェフの不等式で $n \to \infty$ とすれば右辺 $\sigma^2/(n\varepsilon^2) \to 0$ となるから、$\bar{X}_n \xrightarrow{p} \mu$ がそのまま示される。</p>
+<p>2つ目は<strong>分布収束</strong>（$X_n \xrightarrow{d} X$ または法則収束）である。$X_n$ の累積分布関数 $F_n(x)$ が、$X$ の累積分布関数 $F(x)$ のすべての連続点 $x$ において</p>
+<p>$$
+\lim_{n \to \infty} F_n(x) = F(x)
+$$</p>
+<p>を満たすとき、$X_n$ は $X$ に分布収束するという。これは値そのものが近づくのではなく、確率分布の形が近づくことを表す。</p>
+<p>3つ目は<strong>二乗平均収束</strong>（$X_n \xrightarrow{L^2} X$）であり、$\lim_{n \to \infty} E[(X_n - X)^2] = 0$ で定義される。4つ目は<strong>概収束</strong>（$X_n \xrightarrow{\text{a.s.}} X$、確率1での収束）であり、</p>
+<p>$$
+P\left(\lim_{n \to \infty} X_n = X\right) = 1
+$$</p>
+<p>を満たすことである。確率収束は各 $n$ で「ずれる確率」が $0$ に近づくことを要求するのに対し、概収束は一つの実現列 $X_1(\omega), X_2(\omega), \dots$ 全体を追ったときに普通の数列として $X(\omega)$ に収束する事象の確率が $1$ であることを要求する。</p>
+<p>これら4つの収束には明確な強弱関係がある。二乗平均収束と概収束はいずれも確率収束を含意し、確率収束は分布収束を含意する。</p>
+<p>$$
+\text{二乗平均収束}\;(\xrightarrow{L^2}) \implies \text{確率収束}\;(\xrightarrow{p}) \implies \text{分布収束}\;(\xrightarrow{d})
+$$</p>
+<p>$$
+\text{概収束}\;(\xrightarrow{\text{a.s.}}) \implies \text{確率収束}\;(\xrightarrow{p}) \implies \text{分布収束}\;(\xrightarrow{d})
+$$</p>
+<p>二乗平均収束から確率収束が従うことは、$(X_n - X)^2$ にマルコフの不等式を適用して $P(|X_n - X| \ge \varepsilon) \le E[(X_n - X)^2]/\varepsilon^2 \to 0$ とすれば一目でわかる。一方で二乗平均収束と概収束の間には一般に含意関係はない。</p>
+<p>逆向きの矢印が成り立たないことも簡単な例で確認しておこう。まず $X \sim N(0, 1)$ に対して $X_n = -X$ とおくと、対称性から $X_n$ は常に $N(0, 1)$ に従うため $X_n \xrightarrow{d} X$ である。しかし $|X_n - X| = 2|X|$ は $0$ に近づかないので確率収束はしない。ただし、極限が定数 $c$ のときに限り、$X_n \xrightarrow{d} c$ と $X_n \xrightarrow{p} c$ は同値になる。次に $P(X_n = n) = 1/n^2$、$P(X_n = 0) = 1 - 1/n^2$ と定めると、任意の $\varepsilon &gt; 0$ に対して $P(|X_n - 0| \ge \varepsilon) = 1/n^2 \to 0$ なので $X_n \xrightarrow{p} 0$ である。それでも $E[X_n^2] = n^2 \cdot (1/n^2) = 1 \not\to 0$ となり二乗平均収束しない。ごく小さな確率で極端に大きな値をとる場合、確率収束はしても二乗平均は収束しないのである。</p>
+<h2>標本平均が母平均に近づく大数の法則</h2>
+<p>$X_1, X_2, \dots$ が平均 $\mu$ をもつ独立同分布（i.i.d.）な確率変数列のとき、標本平均 $\bar{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$ が $\mu$ に確率収束する（$\bar{X}_n \xrightarrow{p} \mu$）という定理を<strong>大数の弱法則</strong>、概収束する（$\bar{X}_n \xrightarrow{\text{a.s.}} \mu$）という定理を<strong>大数の強法則</strong>と呼ぶ。</p>
+<p>分散 $\sigma^2 &lt; \infty$ が存在する場合の大数の弱法則は、先ほどチェビシェフの不等式で証明したとおり $P(|\bar{X}_n - \mu| \ge \varepsilon) \le \sigma^2/(n\varepsilon^2) \to 0$ でただちに示される。実際はさらに強い条件のもとで分散の存在は不要であり、$E[|X_1|] &lt; \infty$（期待値が有限に存在すること）だけで大数の強法則、したがって弱法則も成り立つことが知られている（コルモゴロフの定理）。</p>
+<p>逆に期待値が存在しない場合には大数の法則は成立しない。前章で扱った標準コーシー分布から $n$ 個の独立標本をとって標本平均 $\bar{X}_n$ を作ると、特性関数の計算から $\bar{X}_n$ は元の $X_1$ とまったく同じ標準コーシー分布に従うことがわかる。標本を100万個に増やしても標本平均のばらつきは少しも縮まらない。大数の法則を使う背後には、母集団の期待値が有限であるという条件が静かに効いている。</p>
+<h2>標準化した和が正規分布に近づく中心極限定理</h2>
+<p>大数の法則によって $\bar{X}_n$ は $\mu$ に収束することがわかったが、有限の $n$ における誤差 $\bar{X}_n - \mu$ の大きさと分布の形までは教えてくれない。誤差に $\sqrt{n}$ を掛けて尺度を一定に保った統計量</p>
+<p>$$
+Z_n = \frac{\sqrt{n}(\bar{X}_n - \mu)}{\sigma} = \frac{\sum_{i=1}^{n} (X_i - \mu)}{\sqrt{n}\sigma}
+$$</p>
+<p>の極限分布を与えるのが<strong>中心極限定理</strong>である。$X_1, X_2, \dots$ が期待値 $\mu$、有限かつ正の分散 $\sigma^2$ をもつ独立同分布な確率変数列ならば、元の分布が離散型でも非対称な連続型でも、$n \to \infty$ のとき</p>
+<p>$$
+Z_n = \frac{\sqrt{n}(\bar{X}_n - \mu)}{\sigma} \xrightarrow{d} N(0, 1)
+$$</p>
+<p>が成り立つ。</p>
+<p>積率母関数（MGF）が存在する場合について、この定理がなぜ成り立つのかを導出してみよう。標準化した確率変数 $U_i = (X_i - \mu)/\sigma$ を定義すると、$E[U_i] = 0$、$E[U_i^2] = V[U_i] = 1$ であり、$Z_n = \frac{1}{\sqrt{n}}\sum_{i=1}^n U_i$ と書ける。$U_i$ の積率母関数を $M_U(s) = E[e^{sU_1}]$ とすると、独立同分布性より $Z_n$ の積率母関数は</p>
+<p>$$
+M_{Z_n}(t) = E\left[\exp\left(\frac{t}{\sqrt{n}}\sum_{i=1}^{n} U_i\right)\right] = \prod_{i=1}^{n} E\left[\exp\left(\frac{t}{\sqrt{n}} U_i\right)\right] = \left\{M_U\left(\frac{t}{\sqrt{n}}\right)\right\}^n
+$$</p>
+<p>となる。ここで $M_U(s)$ を $s = 0$ の周りで2次までテイラー展開すると、$M_U(0) = 1$、$M_U'(0) = E[U_1] = 0$、$M_U''(0) = E[U_1^2] = 1$ より</p>
+<p>$$
+M_U(s) = 1 + 0 \cdot s + \frac{1}{2} \cdot 1 \cdot s^2 + o(s^2) = 1 + \frac{s^2}{2} + o(s^2)
+$$</p>
+<p>が得られる（$o(s^2)$ は $s \to 0$ のとき $s^2$ より速く $0$ に近づく剰余項）。これに $s = t/\sqrt{n}$ を代入して $n$ 乗すると、</p>
+<p>$$
+M_{Z_n}(t) = \left(1 + \frac{t^2}{2n} + o\left(\frac{1}{n}\right)\right)^n
+$$</p>
+<p>となる。$n \to \infty$ で極限 $(1 + c/n)^n \to e^c$ を用いれば、</p>
+<p>$$
+\lim_{n \to \infty} M_{Z_n}(t) = \exp\left(\frac{t^2}{2}\right)
+$$</p>
+<p>を得る。右辺は標準正規分布 $N(0, 1)$ の積率母関数にほかならない。積率母関数の収束は分布収束を含意する（より一般的にはMGFの代わりに特性関数 $\varphi(t) = E[e^{itU_1}]$ を用いれば、分散が有限であるだけでまったく同じ2次展開で証明できる）。展開の途中で元の分布の歪度や尖度に相当する3次以降の項はすべて $n^{-3/2}$ 以上の高次項に押し込められ、$n$ 乗したあとも極限で消えてしまう。だからこそ、元の分布の細かい形によらず必ず正規分布が現れるのである。</p>
+
+<div id="fig-ch07"></div>
+<h2>離散分布の正規近似と連続修正</h2>
+<p>中心極限定理の最も身近な応用が、二項分布とポアソン分布の正規近似である。二項確率変数 $X \sim \mathrm{Bin}(n, p)$ は独立なベルヌーイ確率変数 $n$ 個の和だから、$n$ が大きいとき（目安として $np \ge 5$ かつ $n(1 - p) \ge 5$）、平均 $np$、分散 $np(1 - p)$ の正規分布で近似できる。</p>
+<p>$X \sim \mathrm{Bin}(100, 0.3)$ のときに $P(X \le 35)$ を計算してみよう。期待値は $\mu = 30$、分散は $\sigma^2 = 100 \times 0.3 \times 0.7 = 21$、標準偏差は $\sigma = \sqrt{21} \approx 4.5826$ である。そのまま $x = 35$ を標準化すると</p>
+<p>$$
+z = \frac{35 - 30}{4.5826} \approx 1.0911
+$$</p>
+<p>となり、標準正規分布表から $P(Z \le 1.0911) \approx 0.8624$ を得る。ところが正確な二項確率を計算すると $0.8839$ であり、約 $0.0215$ もの誤差が出ている。</p>
+<p>このずれの原因は、離散分布の棒グラフを連続な密度曲線で置き換える際の端点の扱いにある。整数値 $k$ の確率 $P(X = k)$ は、ヒストグラムでは幅 $1$ の長方形 $[k - 0.5, k + 0.5]$ の面積として表される。したがって $X \le 35$ という事象の面積を連続曲線の下の面積で近似するには、長方形の右端である $35.5$ まで積分しなければならない。この調整を<strong>連続修正</strong>という。$35.5$ で標準化し直すと</p>
+<p>$$
+z = \frac{35.5 - 30}{4.5826} \approx 1.2002
+$$</p>
+<p>となり、$P(Z \le 1.2002) \approx 0.8850$ を得る。正確値 $0.8839$ との差は $0.0011$ まで大きく縮まる。離散変数の確率 $P(a \le X \le b)$ を近似する際は $P(a - 0.5 \le Y \le b + 0.5)$、$P(X \ge a)$ なら $P(Y \ge a - 0.5)$ と端を $0.5$ 広げるのが原則である。</p>
+<p>ポアソン分布 $Y \sim \mathrm{Po}(\lambda)$ も、$\lambda$ が正の整数なら独立な $\mathrm{Po}(1)$ の $\lambda$ 個の和とみなせるため、$\lambda$ が大きいとき（目安として $\lambda \ge 20$）に正規分布 $N(\lambda, \lambda)$ で近似できる。$Y \sim \mathrm{Po}(25)$ で $P(Y \ge 30)$ を求めるなら、平均 $25$、標準偏差 $\sqrt{25} = 5$ に連続修正を施して $Y \ge 29.5$ とし、</p>
+<p>$$
+z = \frac{29.5 - 25}{5} = 0.90, \qquad P(Z \ge 0.90) = 1 - 0.8159 = 0.1841
+$$</p>
+<p>を得る（正確なポアソン確率は $0.1821$、連続修正なしの $z = 1.00$ では $0.1587$）。</p>
+<h2>極限の中で演算をつなぐスラツキーの定理</h2>
+<p>中心極限定理によって $\frac{\sqrt{n}(\bar{X}_n - \mu)}{\sigma} \xrightarrow{d} N(0, 1)$ が得られたとしても、実際のデータ分析では母標準偏差 $\sigma$ は未知である。そこで $\sigma$ を標本不偏標準偏差 $s_n = \sqrt{\frac{1}{n - 1}\sum_{i=1}^n (X_i - \bar{X}_n)^2}$ で置き換えた統計量 $\frac{\sqrt{n}(\bar{X}_n - \mu)}{s_n}$ がやはり $N(0, 1)$ に分布収束するかどうかを確かめたい。</p>
+<p>一般には $X_n \xrightarrow{d} X$ と $Y_n \xrightarrow{d} Y$ から $X_n + Y_n \xrightarrow{d} X + Y$ や $X_n / Y_n \xrightarrow{d} X / Y$ は言えない（同時分布の情報がないため）。しかし片方が定数 $c$ に確率収束するならば、極限と四則演算を安全に組み合わせられる。これが<strong>スラツキーの定理</strong>である。</p>
+<p>$X_n \xrightarrow{d} X$ かつ $Y_n \xrightarrow{p} c$（$c$ は定数）が成り立つとき、次がすべて成り立つ。</p>
+<p>$$
+X_n + Y_n \xrightarrow{d} X + c, \qquad X_n Y_n \xrightarrow{d} c X, \qquad \frac{X_n}{Y_n} \xrightarrow{d} \frac{X}{c} \quad (c \neq 0)
+$$</p>
+<p>もう一つよく使う補助定理が連続写像定理であり、連続関数 $g$ に対して $X_n \xrightarrow{p} X$ ならば $g(X_n) \xrightarrow{p} g(X)$（分布収束についても同様）が成り立つ。</p>
+<p>これらを組み合わせて、母集団が正規分布でないときの標準化統計量を確認しよう。$s_n^2$ は大数の法則から $\sigma^2$ に確率収束する。平方根は正の実数上で連続なので、連続写像定理より $s_n \xrightarrow{p} \sigma$、すなわち $Y_n = s_n / \sigma \xrightarrow{p} 1$ である。一方、中心極限定理より $X_n = \frac{\sqrt{n}(\bar{X}_n - \mu)}{\sigma} \xrightarrow{d} N(0, 1)$ である。したがってスラツキーの定理を商 $X_n / Y_n$ に適用すると</p>
+<p>$$
+\frac{\sqrt{n}(\bar{X}_n - \mu)}{s_n} = \frac{\sqrt{n}(\bar{X}_n - \mu) / \sigma}{s_n / \sigma} \xrightarrow{d} \frac{N(0, 1)}{1} = N(0, 1)
+$$</p>
+<p>が保証される。標本サイズが大きければ、母集団の正規性を仮定できなくても、未知の $\sigma$ を $s_n$ で置き換えたまま正規近似で区間推定や検定を行える理論的根拠がここにある。</p>
+<h2>非線形変換の漸近分布を求めるデルタ法</h2>
+<p>標本平均 $\bar{X}_n$ そのものではなく、その逆数 $1/\bar{X}_n$ や対数 $\ln \bar{X}_n$、あるいはオッズ $\hat{p}_n / (1 - \hat{p}_n)$ のような非線形変換の漸近分布を知りたい場面が統計推測では頻出する。これを系統的に計算する手法が<strong>デルタ法</strong>である。</p>
+<p>確率変数列 $T_n$ が定数 $\theta$ の周りで漸近正規性</p>
+<p>$$
+\sqrt{n}(T_n - \theta) \xrightarrow{d} N(0, \sigma^2)
+$$</p>
+<p>を満たすとする。このとき $T_n \xrightarrow{p} \theta$ が従う。関数 $g$ が $\theta$ で微分可能かつ $g'(\theta) \neq 0$ であるとき、$g(T_n)$ を $\theta$ の周りで1次テイラー展開すると</p>
+<p>$$
+g(T_n) \approx g(\theta) + g'(\theta)(T_n - \theta)
+$$</p>
+<p>となる。より厳密には平均値の定理より $T_n$ と $\theta$ の間のある点 $\tilde{\theta}_n$ を用いて $g(T_n) - g(\theta) = g'(\tilde{\theta}_n)(T_n - \theta)$ と書ける。両辺に $\sqrt{n}$ を掛けると</p>
+<p>$$
+\sqrt{n}\{g(T_n) - g(\theta)\} = g'(\tilde{\theta}_n) \cdot \sqrt{n}(T_n - \theta)
+$$</p>
+<p>ここで $T_n \xrightarrow{p} \theta$ より $\tilde{\theta}_n \xrightarrow{p} \theta$、$g'$ が $\theta$ で連続なら $g'(\tilde{\theta}_n) \xrightarrow{p} g'(\theta)$ となる。よってスラツキーの定理により、1変数のデルタ法</p>
+<p>$$
+\sqrt{n}\{g(T_n) - g(\theta)\} \xrightarrow{d} N\left(0,\; \sigma^2 \{g'(\theta)\}^2\right)
+$$</p>
+<p>が導かれる。なお $g'(\theta) = 0$ となる特異点では1次の項が消えてしまうため、2次微分まで展開してカイ二乗分布に結びつける2次デルタ法が必要になる。</p>
+<p>具体例で計算してみよう。指数分布 $\mathrm{Exp}(\lambda)$ からの独立標本 $X_1, \dots, X_n$ について、$E[X_i] = 1/\lambda = \mu$、$V[X_i] = 1/\lambda^2 = \mu^2$ である。中心極限定理より $\sqrt{n}(\bar{X}_n - \mu) \xrightarrow{d} N(0, \mu^2)$ となる。ここでレートパラメータ $\lambda = 1/\mu$ を $\hat{\lambda}_n = 1/\bar{X}_n$ で推定するときの漸近分布を求めたい。変換関数を $g(x) = 1/x$ とおくと $g'(x) = -1/x^2$ なので、$g'(\mu) = -1/\mu^2 = -\lambda^2$ である。デルタ法に代入すると、漸近分散は</p>
+<p>$$
+\mu^2 \{g'(\mu)\}^2 = \frac{1}{\lambda^2} \cdot (-\lambda^2)^2 = \lambda^2
+$$</p>
+<p>となり、$\sqrt{n}(\hat{\lambda}_n - \lambda) \xrightarrow{d} N(0, \lambda^2)$ が得られる。</p>
+<p>複数の推定量 $\mathbf{T}_n = (T_{n1}, \dots, T_{nk})^\top$ が $\sqrt{n}(\mathbf{T}_n - \boldsymbol{\theta}) \xrightarrow{d} N_k(\mathbf{0}, \Sigma)$ に従う場合にも、同じ1次テイラー展開から多変数デルタ法が導かれる。スカラー値関数 $g(\mathbf{t})$ の勾配ベクトルを $\nabla g(\boldsymbol{\theta}) = \left(\frac{\partial g}{\partial t_1}, \dots, \frac{\partial g}{\partial t_k}\right)^\top\Big|_{\mathbf{t}=\boldsymbol{\theta}}$ とおくと、</p>
+<p>$$
+\sqrt{n}\{g(\mathbf{T}_n) - g(\boldsymbol{\theta})\} \xrightarrow{d} N\left(0,\; \nabla g(\boldsymbol{\theta})^\top \Sigma \nabla g(\boldsymbol{\theta})\right)
+$$</p>
+<p>が成り立つ。たとえば互いに独立な2つの標本平均 $\bar{X}_n$（母平均 $\mu_X$、母分散 $\sigma_X^2$）と $\bar{Y}_n$（母平均 $\mu_Y \neq 0$、母分散 $\sigma_Y^2$）の比 $R_n = \bar{X}_n / \bar{Y}_n$ を考える。$g(x, y) = x / y$ の勾配ベクトルは $\nabla g(\mu_X, \mu_Y) = (1/\mu_Y,\; -\mu_X / \mu_Y^2)^\top$ であり、独立性より $\Sigma = \mathrm{diag}(\sigma_X^2, \sigma_Y^2)$ であるから、漸近分散は</p>
+<p>$$
+\nabla g^\top \Sigma \nabla g = \left(\frac{1}{\mu_Y}\right)^2 \sigma_X^2 + \left(-\frac{\mu_X}{\mu_Y^2}\right)^2 \sigma_Y^2 = \frac{\sigma_X^2}{\mu_Y^2} + \frac{\mu_X^2 \sigma_Y^2}{\mu_Y^4}
+$$</p>
+<p>と求まる。</p>
+<p>デルタ法の応用として知られるのが<strong>分散安定化変換</strong>である。ポアソン分布 $\mathrm{Po}(\lambda)$ の標本平均 $\bar{X}_n$ は $\sqrt{n}(\bar{X}_n - \lambda) \xrightarrow{d} N(0, \lambda)$ に従い、漸近分散が未知の母数 $\lambda$ に依存する。ここで関数 $g$ をうまく選んで漸近分散 $\lambda \{g'(\lambda)\}^2$ が $\lambda$ によらない定数 $c^2$ になるようにしたい。微分方程式 $g'(\lambda) = c / \sqrt{\lambda}$ を積分すると $g(\lambda) = 2c\sqrt{\lambda}$ を得る。$c = 1/2$ と選べば平方根変換 $g(x) = \sqrt{x}$ が導かれ、$g'(\lambda) = \frac{1}{2\sqrt{\lambda}}$ より</p>
+<p>$$
+\sqrt{n}\left(\sqrt{\bar{X}_n} - \sqrt{\lambda}\right) \xrightarrow{d} N\left(0,\; \lambda \cdot \frac{1}{4\lambda}\right) = N\left(0,\; \frac{1}{4}\right)
+$$</p>
+<p>となる。$\lambda = 4$ であっても $\lambda = 100$ であっても、$\sqrt{\bar{X}_n}$ の漸近分散は常に $1/(4n)$ で一定になる。同様に二項比率 $\hat{p}_n$ では漸近分散が $p(1 - p)$ なので、$g'(p) = \frac{1}{2\sqrt{p(1 - p)}}$ を積分して得られる逆正弦変換 $g(p) = \arcsin\sqrt{p}$ を施せば、</p>
+<p>$$
+\sqrt{n}\left(\arcsin\sqrt{\hat{p}_n} - \arcsin\sqrt{p}\right) \xrightarrow{d} N\left(0,\; \frac{1}{4}\right)
+$$</p>
+<p>と母数 $p$ に依存しない一定の漸近分散が得られる。</p>
+
+<div id="fig-ch07-b"></div>
+<h2>確認問題</h2>
+<h3>問題1</h3>
+<p>ある工場で製造される部品の不良率は $p = 0.2$ である。独立に $n = 400$ 個を検査したときの不良個数を $X$ とする。</p>
+<ol>
+<li>チェビシェフの不等式を用いて、$P(|X - 80| \ge 16)$ の上界を求めよ。</li>
+<li>連続修正を用いた正規近似により、$P(X \ge 90)$ を求めよ（標準正規分布の上側確率として $P(Z \ge 1.19) \approx 0.1170$、$P(Z \ge 1.25) \approx 0.1056$ を用いてよい）。</li>
+</ol>
+<h3>問題2</h3>
+<p>確率変数列 $X_n$ と定数 $c$ に関する次の記述の正誤を判定し、理由を簡潔に述べよ。</p>
+<ol>
+<li>$X_n \xrightarrow{d} 3$ ならば、$X_n \xrightarrow{p} 3$ が成り立つ。</li>
+<li>$X_n \xrightarrow{p} 0$ ならば、必ず $\lim_{n \to \infty} E[X_n^2] = 0$ が成り立つ。</li>
+<li>$U_n \xrightarrow{d} N(0, 1)$ かつ $V_n \xrightarrow{p} 2$ のとき、$U_n / V_n + 1$ は $N(1, 1/4)$ に分布収束する。</li>
+</ol>
+<h3>問題3</h3>
+<p>独立同分布なベルヌーイ確率変数 $X_1, \dots, X_n \sim \mathrm{Bern}(p)$（$0 &lt; p &lt; 1$）から標本比率 $\hat{p}_n = \bar{X}_n$ を計算する。</p>
+<ol>
+<li>デルタ法を用いて、オッズの推定量 $\hat{\omega}_n = \frac{\hat{p}_n}{1 - \hat{p}_n}$ について $\sqrt{n}\left(\hat{\omega}_n - \frac{p}{1 - p}\right)$ の漸近分布を求めよ。</li>
+<li>さらに対数オッズ $\ln\left(\frac{\hat{p}_n}{1 - \hat{p}_n}\right)$ について、$\sqrt{n}\left\{\ln\left(\frac{\hat{p}_n}{1 - \hat{p}_n}\right) - \ln\left(\frac{p}{1 - p}\right)\right\}$ の漸近分散を求めよ。</li>
+</ol>
+<h2>確認問題の解答</h2>
+<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3>解答1</h3>
+<ol>
+<li>$X \sim \mathrm{Bin}(400, 0.2)$ より、期待値は $\mu = 400 \times 0.2 = 80$、分散は $\sigma^2 = 400 \times 0.2 \times 0.8 = 64$（標準偏差 $\sigma = 8$）である。チェビシェフの不等式に $\varepsilon = 16$ を代入すると
+$$
+   P(|X - 80| \ge 16) \le \frac{64}{16^2} = \frac{64}{256} = 0.25
+   $$</li>
+<li>連続修正を施すと $P(X \ge 90) \approx P(Y \ge 89.5)$（$Y \sim N(80, 64)$）となる。標準化すると
+$$
+   z = \frac{89.5 - 80}{8} = \frac{9.5}{8} = 1.1875 \approx 1.19
+   $$
+よって $P(X \ge 90) \approx P(Z \ge 1.19) \approx 0.1170$ を得る（連続修正を行わない場合は $z = 10/8 = 1.25$ となり $0.1056$ と過小評価される）。</li>
+</ol>
+<h3>解答2</h3>
+<ol>
+<li>正しい。一般に分布収束は確率収束より弱いが、極限が定数 $c$ のときに限って $X_n \xrightarrow{d} c$ と $X_n \xrightarrow{p} c$ は同値になる。</li>
+<li>誤り。確率収束は二乗平均収束を含意しない。たとえば $P(X_n = n) = 1/n^2$、$P(X_n = 0) = 1 - 1/n^2$ とすると $X_n \xrightarrow{p} 0$ だが $E[X_n^2] = 1 \not\to 0$ となる。</li>
+<li>正しい。スラツキーの定理より $U_n / V_n \xrightarrow{d} Z / 2 \sim N(0, 1/4)$（$Z \sim N(0, 1)$）であり、さらに定数 $1$ を加えて $U_n / V_n + 1 \xrightarrow{d} N(1, 1/4)$ となる。</li>
+</ol>
+<h3>解答3</h3>
+<ol>
+<li>中心極限定理より $\sqrt{n}(\hat{p}_n - p) \xrightarrow{d} N(0, p(1 - p))$ である。$g(p) = \frac{p}{1 - p}$ を微分すると、商の微分公式から
+$$
+   g'(p) = \frac{1 \cdot (1 - p) - p \cdot (-1)}{(1 - p)^2} = \frac{1}{(1 - p)^2}
+   $$
+デルタ法より漸近分散は $p(1 - p)\{g'(p)\}^2 = \frac{p}{(1 - p)^3}$ となり、
+$$
+   \sqrt{n}\left(\hat{\omega}_n - \frac{p}{1 - p}\right) \xrightarrow{d} N\left(0,\; \frac{p}{(1 - p)^3}\right)
+   $$</li>
+<li>$h(p) = \ln\left(\frac{p}{1 - p}\right) = \ln p - \ln(1 - p)$ を微分すると
+$$
+   h'(p) = \frac{1}{p} + \frac{1}{1 - p} = \frac{1}{p(1 - p)}
+   $$
+したがって漸近分散は
+$$
+   p(1 - p)\{h'(p)\}^2 = p(1 - p) \cdot \frac{1}{p^2(1 - p)^2} = \frac{1}{p(1 - p)}
+   $$
+となる。この結果は第9章でオッズ比の信頼区間を構成する際にそのまま活用する。</li>
+</ol>
+<p><a href="06_continuous_and_sampling_distributions.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="08_estimation_basics.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="06_continuous_and_sampling_distributions.html">← 第6章 連続型分布と標本分布</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="08_estimation_basics.html">第8章 統計的推定の基礎 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part1.js"></script>
+  <script src="../assets/fig_extra1.js"></script>
+</body>
+</html>

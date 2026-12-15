@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第2章 確率分布と母関数 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html" class="active">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第2章 確率分布と母関数</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch02-a">同時・周辺・条件付き分布</a> <a href="#fig-ch02-b">確率母関数と独立和</a> <a href="#fig-ch02">PDF・CDF・MGF接線</a></div>
+<p>あるコールセンターに電話がかかってきてから次の電話が鳴るまでの待ち時間 $T_1$ と、さらにその次の待ち時間 $T_2$ が、互いに独立で同じ指数分布に従うとする。合計待ち時間 $T_1 + T_2$ の分布や、$E[T_1^4]$ のような高次の平均値を求める場面を想像してほしい。確率の定義に従って毎回多重積分や部分積分を繰り返すと、次数が上がるにつれて計算が急速に煩雑になる。</p>
+<p>標本空間の要素を実数へ写して<strong>確率変数</strong>として扱い、さらに分布の情報をひとつの解析関数（母関数）へ畳み込んでしまうと、独立な変数の和は単なる関数の積に、高次の期待値は微分や級数展開の係数読み取りへと置き換わる。</p>
+<h2>離散型と連続型の分布を関数で表す</h2>
+<p>試行の結果 $\omega \in \Omega$ に対して実数値を対応させる関数 $X(\omega)$ を確率変数という。サイコロを2回振ったときの目の和のように、取り得る値が有限個または可算無限個の点にとびとびに並ぶ場合を離散型確率変数と呼ぶ。離散型では、各値 $x$ を取る確率を並べた<strong>確率質量関数</strong>（PMF）</p>
+<p>$$
+p(x) = P(X = x)
+$$</p>
+<p>が分布を完全に決める。すべての取り得る値 $x$ で $p(x) \ge 0$、かつ $\sum_x p(x) = 1$ を満たす。</p>
+<p>一方、部品の寿命や身長のように区間上の実数値を連続的に取る場合は、連続型確率変数として扱う。連続型では特定の1点に確率が集中することはなく、どの実数 $x$ に対しても $P(X = x) = 0$ となる。代わりに非負の関数 $f(x)$ を考え、区間 $[a, b]$ に入る確率を面積で与える。</p>
+<p>$$
+P(a \le X \le b) = \int_a^b f(x)\,dx, \qquad \int_{-\infty}^{\infty} f(x)\,dx = 1
+$$</p>
+<p>この $f(x)$ を<strong>確率密度関数</strong>（PDF）という。密度は確率そのものではなく単位長さあたりの確率の濃さなので、$f(x)$ が $1$ を超えることも普通に起こる。たとえば $0 \le x \le 1$ で $f(x) = 2x$（それ以外で $0$）と定めると、$\int_0^1 2x\,dx = [x^2]_0^1 = 1$ を満たす正当な確率密度関数であり、$x = 1$ で $f(1) = 2 &gt; 1$ を取る。区間 $[0.5, 1]$ に入る確率は $\int_{0.5}^1 2x\,dx = 1 - 0.25 = 0.75$ である。また1点の確率が $0$ のため、連続型では不等号に等号が入っても入らなくても確率は変わらない。</p>
+<p>離散型と連続型を統一的に表す道具が<strong>累積分布関数</strong>（CDF）である。</p>
+<p>$$
+F(x) = P(X \le x)
+$$</p>
+<p>離散型なら $F(x) = \sum_{t \le x} p(t)$ と階段状のグラフになり、連続型なら $F(x) = \int_{-\infty}^x f(t)\,dt$ となって微分可能な点で $F'(x) = f(x)$ が成り立つ。先ほどの $f(x) = 2x$（$0 \le x \le 1$）では、$x &lt; 0$ で $F(x) = 0$、$0 \le x \le 1$ で $F(x) = x^2$、$x &gt; 1$ で $F(x) = 1$ である。一般に累積分布関数は次の性質を持つ。</p>
+<ul>
+<li>単調非減少である（$x_1 &lt; x_2$ ならば $F(x_1) \le F(x_2)$）。</li>
+<li>$\lim_{x \to -\infty} F(x) = 0$、$\lim_{x \to \infty} F(x) = 1$。</li>
+<li>右連続である（$\lim_{h \to +0} F(x+h) = F(x)$）。</li>
+<li>任意の $a &lt; b$ について $P(a &lt; X \le b) = F(b) - F(a)$。</li>
+</ul>
+<h2>複数の確率変数が絡む同時分布と周辺分布、条件付き分布</h2>
+<p>2つの確率変数 $X, Y$ を同時に観測するとき、その組 $(X, Y)$ の振る舞いを表すのが<strong>同時分布</strong>である。まずは離散型の具体例から確認する。$X \in \{0, 1\}$、$Y \in \{0, 1, 2\}$ の同時確率質量関数 $p(x, y) = P(X = x, Y = y)$ が次の表で与えられているとする。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>$X \setminus Y$</th>
+<th style="text-align:right">$0$</th>
+<th style="text-align:right">$1$</th>
+<th style="text-align:right">$2$</th>
+<th style="text-align:right">$p_X(x)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0$</td>
+<td style="text-align:right">$0.20$</td>
+<td style="text-align:right">$0.15$</td>
+<td style="text-align:right">$0.05$</td>
+<td style="text-align:right">$0.40$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td style="text-align:right">$0.10$</td>
+<td style="text-align:right">$0.30$</td>
+<td style="text-align:right">$0.20$</td>
+<td style="text-align:right">$0.60$</td>
+</tr>
+<tr>
+<td>$p_Y(y)$</td>
+<td style="text-align:right">$0.30$</td>
+<td style="text-align:right">$0.45$</td>
+<td style="text-align:right">$0.25$</td>
+<td style="text-align:right">$1.00$</td>
+</tr>
+</tbody>
+</table></div>
+<p>表の右端の行和 $p_X(x) = \sum_y p(x, y)$ と下端の列和 $p_Y(y) = \sum_x p(x, y)$ が、それぞれ $X$ 単独、$Y$ 単独の分布であり、<strong>周辺確率質量関数</strong>（周辺分布）と呼ぶ。さらに $X = x$ と固定したもとでの $Y$ の<strong>条件付き確率質量関数</strong>は、条件付き確率の定義そのままに</p>
+<p>$$
+p_{Y|X}(y \mid x) = \frac{p(x, y)}{p_X(x)} \qquad (p_X(x) &gt; 0)
+$$</p>
+<p>と計算する。たとえば $X = 0$ を与えたときの $Y$ の条件付き確率は、$0.20/0.40 = 0.50$、$0.15/0.40 = 0.375$、$0.05/0.40 = 0.125$ となり、合計は $1$ に戻る。</p>
+<p>連続型でも和を積分に替えるだけで同じ構造になる。同時確率密度関数 $f(x, y) \ge 0$（$\iint f(x, y)\,dx\,dy = 1$）に対して、周辺密度関数と条件付き密度関数は次のように与えられる。</p>
+<p>$$
+f_X(x) = \int_{-\infty}^{\infty} f(x, y)\,dy, \qquad f_{Y|X}(y \mid x) = \frac{f(x, y)}{f_X(x)} \quad (f_X(x) &gt; 0)
+$$</p>
+<p>具体例として、三角形領域 $0 \le x \le y \le 1$ の上で定数 $f(x, y) = 2$（領域外で $0$）となる同時分布を調べてみる。この領域の面積は $1/2$ なので全体積は $2 \times (1/2) = 1$ である。$x$ を固定すると $y$ は $x$ から $1$ まで動くから、</p>
+<p>$$
+f_X(x) = \int_x^1 2\,dy = 2(1 - x) \qquad (0 \le x \le 1)
+$$</p>
+<p>となる。同様に $y$ を固定すれば $x$ は $0$ から $y$ まで動くので、</p>
+<p>$$
+f_Y(y) = \int_0^y 2\,dx = 2y \qquad (0 \le y \le 1)
+$$</p>
+<p>を得る。$X = x$ のもとでの $Y$ の条件付き密度は $f_{Y|X}(y \mid x) = \frac{2}{2(1-x)} = \frac{1}{1-x}$（$x \le y \le 1$）であり、区間 $[x, 1]$ 上の一様分布になる。</p>
+<p>2つの確率変数 $X, Y$ が<strong>独立</strong>であるとは、すべての $x, y$ について同時分布が周辺分布の積に分解できること、すなわち</p>
+<p>$$
+p(x, y) = p_X(x) p_Y(y) \quad \text{または} \quad f(x, y) = f_X(x) f_Y(y)
+$$</p>
+<p>（累積分布関数では $F(x, y) = F_X(x) F_Y(y)$）が成り立つことをいう。先ほどの離散表では $p(0, 0) = 0.20 \neq p_X(0)p_Y(0) = 0.40 \times 0.30 = 0.12$ なので独立ではない。連続の三角形の例でも、$f(x, y) = 2$ という式だけを見ると定数で分解できそうに錯覚しやすいが、$f_X(x)f_Y(y) = 4(1-x)y \neq 2$ であり独立ではない。密度が正になる領域（台）が長方形 $A \times B$ の形をしていない時点で、$X$ の値が $Y$ の取り得る範囲を縛っているため独立性は直ちに崩れる。</p>
+
+<div id="fig-ch02-a"></div>
+<h2>期待値と分散の計算規則</h2>
+<p>確率変数 $X$ の重心にあたる<strong>期待値</strong> $E[X]$ と、変換 $g(X)$ の期待値は、離散型と連続型でそれぞれ</p>
+<p>$$
+E[g(X)] = \sum_x g(x) p(x), \qquad E[g(X)] = \int_{-\infty}^{\infty} g(x) f(x)\,dx
+$$</p>
+<p>と計算する（絶対収束するときに定義される）。和と積分の線形性から、定数 $a, b, c$ と任意の確率変数 $X, Y$ に対して</p>
+<p>$$
+E[aX + bY + c] = aE[X] + bE[Y] + c
+$$</p>
+<p>が成り立つ。この線形性は $X$ と $Y$ が独立でなくても常に成立する。</p>
+<p>平均 $\mu = E[X]$ からの散らばりを測る<strong>分散</strong>は $V[X] = E[(X - \mu)^2]$ と定義され、展開して線形性を適用すると計算しやすい別表現が得られる。</p>
+<p>$$
+V[X] = E[X^2 - 2\mu X + \mu^2] = E[X^2] - 2\mu E[X] + \mu^2 = E[X^2] - \{E[X]\}^2
+$$</p>
+<p>冒頭近くで扱った $f(x) = 2x$（$0 \le x \le 1$）について計算すると、$E[X] = \int_0^1 2x^2\,dx = 2/3$、$E[X^2] = \int_0^1 2x^3\,dx = 1/2$ なので、$V[X] = 1/2 - (2/3)^2 = 1/18$ である。</p>
+<p>定数倍と平行移動については、$aX + b$ の平均が $a\mu + b$ であることから</p>
+<p>$$
+V[aX + b] = E[\{(aX + b) - (a\mu + b)\}^2] = a^2 E[(X - \mu)^2] = a^2 V[X]
+$$</p>
+<p>となる。さらに $X$ と $Y$ が独立なら、同時分布の分解 $f(x, y) = f_X(x)f_Y(y)$ により二重積分が積に分かれ、$E[XY] = E[X]E[Y]$ が成り立つ。したがって独立な $X, Y$ の和と差の分散はともに和になる。</p>
+<p>$$
+V[X + Y] = V[X] + V[Y], \qquad V[X - Y] = V[X] + V[Y]
+$$</p>
+<p>たとえば互いに独立な $X, Y$ で $V[X] = 4, V[Y] = 9$ のとき、$V[2X - Y] = 2^2 V[X] + (-1)^2 V[Y] = 16 + 9 = 25$ となる。差を取っても引かれる側のばらつきは打ち消されず、むしろ加算される点に注意したい。</p>
+<h2>離散変数を多項式やべき級数に写す確率母関数</h2>
+<p>非負の整数 $0, 1, 2, \dots$ のみを取る離散型確率変数 $X$ に対して、実数 $s$ の関数</p>
+<p>$$
+G_X(s) = E[s^X] = \sum_{k=0}^{\infty} p(k) s^k
+$$</p>
+<p>を<strong>確率母関数</strong>（PGF）という。$|s| \le 1$ で必ず収束し、$G_X(1) = \sum_{k=0}^{\infty} p(k) = 1$ である。べき級数の係数がそのまま確率 $p(k)$ になっており、$k$ 階微分して $s = 0$ を入れれば $p(k) = G_X^{(k)}(0) / k!$ と分布を復元できる。</p>
+<p>確率母関数を $s$ で微分すると、期待値や分散が階乗モーメントを通じて手早く求まる。</p>
+<p>$$
+G_X'(s) = \sum_{k=1}^{\infty} k p(k) s^{k-1}, \qquad G_X''(s) = \sum_{k=2}^{\infty} k(k-1) p(k) s^{k-2}
+$$</p>
+<p>ここで $s = 1$ を代入すると（級数が収束する範囲で）、</p>
+<p>$$
+G_X'(1) = E[X], \qquad G_X''(1) = E[X(X-1)] = E[X^2] - E[X]
+$$</p>
+<p>を得る。分散は $E[X^2] = G_X''(1) + G_X'(1)$ を使って</p>
+<p>$$
+V[X] = G_X''(1) + G_X'(1) - \{G_X'(1)\}^2
+$$</p>
+<p>と表せる。実際にポアソン分布 $p(k) = e^{-\lambda} \lambda^k / k!$（$k = 0, 1, 2, \dots$）で計算してみよう。指数関数のマクローリン展開 $e^z = \sum_{k=0}^{\infty} z^k / k!$ を用いると、</p>
+<p>$$
+G_X(s) = \sum_{k=0}^{\infty} \frac{e^{-\lambda} \lambda^k}{k!} s^k = e^{-\lambda} \sum_{k=0}^{\infty} \frac{(\lambda s)^k}{k!} = e^{-\lambda} e^{\lambda s} = e^{\lambda(s - 1)}
+$$</p>
+<p>と簡潔な形に閉じる。これを微分すると $G_X'(s) = \lambda e^{\lambda(s-1)}$、$G_X''(s) = \lambda^2 e^{\lambda(s-1)}$ となるから、$s = 1$ を代入して $E[X] = \lambda$、$V[X] = \lambda^2 + \lambda - \lambda^2 = \lambda$ がただちに導かれる。</p>
+<p>さらに $X$ と $Y$ が独立なら、$E[s^{X+Y}] = E[s^X s^Y] = E[s^X]E[s^Y]$ により</p>
+<p>$$
+G_{X+Y}(s) = G_X(s) G_Y(s)
+$$</p>
+<p>が成り立つ。独立なポアソン変数 $X \sim \text{Po}(\lambda_1)$ と $Y \sim \text{Po}(\lambda_2)$ の和なら、$G_{X+Y}(s) = e^{\lambda_1(s-1)} e^{\lambda_2(s-1)} = e^{(\lambda_1+\lambda_2)(s-1)}$ となり、$X + Y \sim \text{Po}(\lambda_1 + \lambda_2)$ であることが1行で確かめられる。</p>
+
+<div id="fig-ch02-b"></div>
+<h2>積率母関数でモーメントと独立和を一気に扱う</h2>
+<p>確率母関数は非負整数値の離散型に限られるが、$s = e^t$ と置き換えれば連続型や負の値を取る分布にもそのまま拡張できる。実数 $t$ に対して</p>
+<p>$$
+M_X(t) = E[e^{tX}]
+$$</p>
+<p>を<strong>積率母関数</strong>（モーメント母関数、MGF）と呼ぶ。これが $t = 0$ を含むある開区間 $(-h, h)$ で有限値として存在するとき、$e^{tX} = \sum_{k=0}^{\infty} \frac{t^k}{k!} X^k$ の期待値を項別にとることで、</p>
+<p>$$
+M_X(t) = \sum_{k=0}^{\infty} \frac{E[X^k]}{k!} t^k
+$$</p>
+<p>と展開できる。したがって $t = 0$ における $k$ 階微分がそのまま原点周りの $k$ 次モーメントを与える。</p>
+<p>$$
+M_X^{(k)}(0) = E[X^k] \qquad (k = 1, 2, \dots)
+$$</p>
+<p>また線形変換 $aX + b$ に対しては $M_{aX+b}(t) = E[e^{t(aX+b)}] = e^{bt} M_X(at)$、独立な $X, Y$ の和に対しては $M_{X+Y}(t) = E[e^{tX} e^{tY}] = M_X(t) M_Y(t)$ が成り立つ。さらに積率母関数が $0$ の近傍で一致する2つの分布は同一である（一意性）。</p>
+<p>2つの代表的な分布で具体的な計算を追ってみよう。</p>
+<p>第1の例は二項分布 $B(n, p)$ である。成功確率 $p$ のベルヌーイ試行 $X_i \in \{0, 1\}$ の積率母関数は</p>
+<p>$$
+M_{X_i}(t) = (1 - p)e^{t \cdot 0} + p e^{t \cdot 1} = 1 - p + pe^t
+$$</p>
+<p>である。二項変数 $X = X_1 + \dots + X_n$ は互いに独立な $n$ 個のベルヌーイ変数の和なので、積の法則から</p>
+<p>$$
+M_X(t) = (1 - p + pe^t)^n
+$$</p>
+<p>となる。$t$ で2回微分して $t = 0$ を代入する。</p>
+<p>$$
+\begin{aligned}
+M_X'(t) &amp;= n(1 - p + pe^t)^{n-1} pe^t \\
+M_X''(t) &amp;= n(n - 1)(1 - p + pe^t)^{n-2} (pe^t)^2 + n(1 - p + pe^t)^{n-1} pe^t
+\end{aligned}
+$$</p>
+<p>$t = 0$ では $1 - p + pe^0 = 1$ だから、$E[X] = M_X'(0) = np$、$E[X^2] = M_X''(0) = n(n-1)p^2 + np$ を得る。よって分散は</p>
+<p>$$
+V[X] = n(n - 1)p^2 + np - (np)^2 = np - np^2 = np(1 - p)
+$$</p>
+<p>となる。また独立な $X \sim B(n_1, p)$ と $Y \sim B(n_2, p)$ の和は $M_{X+Y}(t) = (1-p+pe^t)^{n_1+n_2}$ となり、一意性から $X + Y \sim B(n_1 + n_2, p)$ が従う。</p>
+<p>第2の例として、章の冒頭で触れた指数分布 $\text{Exp}(\lambda)$（密度 $f(x) = \lambda e^{-\lambda x}$、$x \ge 0$、$\lambda &gt; 0$）を計算する。</p>
+<p>$$
+M_X(t) = \int_0^{\infty} e^{tx} \lambda e^{-\lambda x}\,dx = \lambda \int_0^{\infty} e^{-(\lambda - t)x}\,dx
+$$</p>
+<p>積分が収束するのは $\lambda - t &gt; 0$ すなわち $t &lt; \lambda$ のときであり、</p>
+<p>$$
+M_X(t) = \lambda \left[ -\frac{1}{\lambda - t} e^{-(\lambda - t)x} \right]_0^{\infty} = \frac{\lambda}{\lambda - t} = \frac{1}{1 - t/\lambda} \qquad (t &lt; \lambda)
+$$</p>
+<p>を得る。ここで微分を繰り返す代わりに、$|t| &lt; \lambda$ の範囲で等比級数へ展開してみよう。</p>
+<p>$$
+M_X(t) = \sum_{k=0}^{\infty} \left(\frac{t}{\lambda}\right)^k = \sum_{k=0}^{\infty} \frac{k!}{\lambda^k} \cdot \frac{t^k}{k!}
+$$</p>
+<p>$\frac{t^k}{k!}$ の係数を比べれば、すべての自然数 $k$ に対して $E[X^k] = k! / \lambda^k$ が一挙に求まる。冒頭の $E[T_1^4]$ も $4! / \lambda^4 = 24 / \lambda^4$ と暗算で出るし、$E[X] = 1/\lambda$、$V[X] = 2/\lambda^2 - (1/\lambda)^2 = 1/\lambda^2$ もすぐに確認できる。</p>
+<p>そして独立な2つの待ち時間 $T_1, T_2 \sim \text{Exp}(\lambda)$ の和については、</p>
+<p>$$
+M_{T_1 + T_2}(t) = M_{T_1}(t) M_{T_2}(t) = \left(\frac{\lambda}{\lambda - t}\right)^2 \qquad (t &lt; \lambda)
+$$</p>
+<p>となる。これは密度 $f(x) = \lambda^2 x e^{-\lambda x}$（$x \ge 0$）を持つガンマ分布 $\text{Gamma}(2, \lambda)$ の積率母関数に一致するため、$T_1 + T_2 \sim \text{Gamma}(2, \lambda)$ と同定できる。</p>
+
+<div id="fig-ch02"></div>
+<h2>積率母関数が存在しない場合と特性関数</h2>
+<p>便利な積率母関数にも弱点がある。指数関数 $e^{tx}$ は $x \to \infty$ で非常に速く発散するため、分布の裾が重い場合には、どんな正の $t$ を選んでも $E[e^{tX}] = \infty$ となって積率母関数が存在しない。たとえばコーシー分布（密度 $f(x) = \frac{1}{\pi(1+x^2)}$）や $t$ 分布、対数正規分布では、$0$ の近傍で積率母関数を定義できない。</p>
+<p>この制約を完全に解消するのが、虚数単位 $i = \sqrt{-1}$ を入れた<strong>特性関数</strong>である。</p>
+<p>$$
+\varphi_X(t) = E[e^{itX}] = E[\cos(tX)] + i E[\sin(tX)]
+$$</p>
+<p>実数 $t$ と $x$ に対して常に $|e^{itX}| = \sqrt{\cos^2(tX) + \sin^2(tX)} = 1$ が成り立つため、$\int_{-\infty}^{\infty} |e^{itx}| f(x)\,dx = \int_{-\infty}^{\infty} f(x)\,dx = 1 &lt; \infty$ となり、どんな確率分布に対してもすべての実数 $t$ で特性関数が必ず存在する。</p>
+<p>特性関数も積率母関数と同じ性質を受け継ぐ。独立な和に対しては $\varphi_{X+Y}(t) = \varphi_X(t)\varphi_Y(t)$、線形変換には $\varphi_{aX+b}(t) = e^{ibt}\varphi_X(at)$ が成り立ち、$k$ 次モーメントが存在すれば $\varphi_X^{(k)}(0) = i^k E[X^k]$ で取り出せる。また一意性も無条件に成立し、後の中心極限定理の厳密な証明でも主役を務める。</p>
+<p>実例として標準コーシー分布の特性関数は $\varphi_X(t) = e^{-|t|}$ であることが知られている。互いに独立に標準コーシー分布に従う $X_1, \dots, X_n$ の標本平均 $\bar{X}_n = \frac{1}{n}\sum_{j=1}^n X_j$ の特性関数を計算すると、</p>
+<p>$$
+\varphi_{\bar{X}_n}(t) = \left\{\varphi_X\left(\frac{t}{n}\right)\right\}^n = \left(e^{-|t|/n}\right)^n = e^{-|t|}
+$$</p>
+<p>となり、標本サイズ $n$ をいくら大きくしても標本平均は元の標準コーシー分布のままで1点に収束しない。積率母関数では手が出ない分布でも、特性関数なら独立和の挙動を正確に捉えられる。</p>
+<h2>確認問題</h2>
+<h3>問題1</h3>
+<p>2次元連続型確率変数 $(X, Y)$ の同時確率密度関数が、領域 $0 \le x \le 1, 0 \le y \le 1$ 上で $f(x, y) = c(x + y)$（それ以外で $0$）と与えられている。
+(1) 定数 $c$ の値を求めよ。
+(2) $X$ の周辺密度関数 $f_X(x)$ と、$X = x$ のもとでの $Y$ の条件付き密度関数 $f_{Y|X}(y \mid x)$ を求めよ。
+(3) $X$ と $Y$ は独立か判定し、さらに条件付き確率 $P(Y \le 1/2 \mid X = 1/2)$ を計算せよ。</p>
+<h3>問題2</h3>
+<p>成功確率 $p$（$0 &lt; p &lt; 1$）の独立な試行を初めて成功するまで繰り返すときの試行回数 $X$ は幾何分布に従い、確率質量関数は $p(k) = p(1 - p)^{k-1}$（$k = 1, 2, \dots$）である。$X$ の確率母関数 $G_X(s)$ を求め、それを用いて $E[X]$ と $V[X]$ を導出せよ。</p>
+<h3>問題3</h3>
+<p>標準正規分布 $N(0, 1)$ に従う確率変数 $Z$ の確率密度関数は $f(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}$ である。
+(1) $Z$ の積率母関数 $M_Z(t)$ を平方完成により求め、級数展開から $E[Z^4]$ の値を求めよ。
+(2) $X = \mu + \sigma Z$（$\sigma &gt; 0$）の積率母関数を求めよ。さらに互いに独立な $X \sim N(1, 4)$ と $Y \sim N(2, 1)$ に対して、$W = 2X - 3Y + 1$ が従う分布を積率母関数から特定せよ。</p>
+<details class="answer-box"><summary>解答と解説を表示する</summary><div class="answer-body">
+<h3>問題1の解答</h3>
+<p>(1) 全確率が $1$ である条件から、</p>
+<p>$$
+\int_0^1 \int_0^1 c(x + y)\,dx\,dy = c \int_0^1 \left[\frac{x^2}{2} + xy\right]_0^1 dy = c \int_0^1 \left(\frac{1}{2} + y\right) dy = c \left[\frac{y}{2} + \frac{y^2}{2}\right]_0^1 = c
+$$</p>
+<p>となる。$c = 1$ を得る。</p>
+<p>(2) $0 \le x \le 1$ に対して $y$ で積分すると、</p>
+<p>$$
+f_X(x) = \int_0^1 (x + y)\,dy = \left[xy + \frac{y^2}{2}\right]_0^1 = x + \frac{1}{2}
+$$</p>
+<p>である（範囲外は $0$）。したがって $0 \le x \le 1, 0 \le y \le 1$ における条件付き密度関数は</p>
+<p>$$
+f_{Y|X}(y \mid x) = \frac{f(x, y)}{f_X(x)} = \frac{x + y}{x + 1/2}
+$$</p>
+<p>となる。</p>
+<p>(3) 対称性より $f_Y(y) = y + 1/2$（$0 \le y \le 1$）である。積をとると $f_X(x)f_Y(y) = (x + 1/2)(y + 1/2) = xy + \frac{1}{2}(x + y) + \frac{1}{4}$ となり、同時密度 $x + y$ に一致しないため、$X$ と $Y$ は独立ではない。また $X = 1/2$ のとき $f_{Y|X}(y \mid 1/2) = \frac{1/2 + y}{1} = y + 1/2$ であるから、</p>
+<p>$$
+P\left(Y \le \frac{1}{2} \,\middle|\, X = \frac{1}{2}\right) = \int_0^{1/2} \left(y + \frac{1}{2}\right) dy = \left[\frac{y^2}{2} + \frac{y}{2}\right]_0^{1/2} = \frac{1}{8} + \frac{1}{4} = \frac{3}{8}
+$$</p>
+<p>と求まる。</p>
+<h3>問題2の解答</h3>
+<p>$q = 1 - p$ とおくと、確率母関数は等比級数の和として計算できる。</p>
+<p>$$
+G_X(s) = \sum_{k=1}^{\infty} p q^{k-1} s^k = ps \sum_{k=1}^{\infty} (qs)^{k-1} = \frac{ps}{1 - qs} = \frac{ps}{1 - (1 - p)s} \qquad \left(|s| &lt; \frac{1}{1 - p}\right)
+$$</p>
+<p>$s$ で1階および2階微分する。</p>
+<p>$$
+G_X'(s) = \frac{p(1 - qs) - ps(-q)}{(1 - qs)^2} = \frac{p}{(1 - qs)^2}, \qquad G_X''(s) = \frac{2pq}{(1 - qs)^3}
+$$</p>
+<p>$s = 1$ を代入すると $1 - q = p$ なので、</p>
+<p>$$
+E[X] = G_X'(1) = \frac{p}{p^2} = \frac{1}{p}, \qquad G_X''(1) = \frac{2p(1 - p)}{p^3} = \frac{2(1 - p)}{p^2}
+$$</p>
+<p>となる。よって分散は</p>
+<p>$$
+V[X] = G_X''(1) + G_X'(1) - \{G_X'(1)\}^2 = \frac{2(1 - p)}{p^2} + \frac{1}{p} - \frac{1}{p^2} = \frac{2 - 2p + p - 1}{p^2} = \frac{1 - p}{p^2}
+$$</p>
+<p>を得る。</p>
+<h3>問題3の解答</h3>
+<p>(1) 指数部分を平方完成する。$tz - \frac{z^2}{2} = -\frac{1}{2}(z - t)^2 + \frac{t^2}{2}$ より、</p>
+<p>$$
+M_Z(t) = \int_{-\infty}^{\infty} e^{tz} \frac{1}{\sqrt{2\pi}} e^{-z^2/2}\,dz = e^{t^2/2} \int_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi}} e^{-(z - t)^2/2}\,dz = e^{t^2/2}
+$$</p>
+<p>となる（右辺の積分は平均 $t$、分散 $1$ の正規分布の全積分なので $1$）。これをマクローリン展開すると、</p>
+<p>$$
+e^{t^2/2} = 1 + \frac{t^2}{2} + \frac{1}{2!}\left(\frac{t^2}{2}\right)^2 + \cdots = 1 + \frac{1}{2}t^2 + \frac{1}{8}t^4 + \cdots
+$$</p>
+<p>となる。$M_Z(t) = \sum_{k=0}^{\infty} \frac{E[Z^k]}{k!} t^k$ の $t^4$ の係数 $\frac{E[Z^4]}{4!} = \frac{E[Z^4]}{24}$ と $\frac{1}{8}$ を比較すると、$E[Z^4] = 24 / 8 = 3$ を得る。</p>
+<p>(2) 線形変換の公式から、$X = \mu + \sigma Z \sim N(\mu, \sigma^2)$ の積率母関数は</p>
+<p>$$
+M_X(t) = e^{\mu t} M_Z(\sigma t) = \exp\left(\mu t + \frac{1}{2}\sigma^2 t^2\right)
+$$</p>
+<p>である。$X \sim N(1, 4)$ と $Y \sim N(2, 1)$ が独立のとき、$W = 2X - 3Y + 1$ の積率母関数は</p>
+<p>$$
+\begin{aligned}
+M_W(t) &amp;= e^t M_X(2t) M_Y(-3t) \\
+&amp;= \exp(t) \cdot \exp\left(1 \cdot 2t + \frac{1}{2} \cdot 4 (2t)^2\right) \cdot \exp\left(2(-3t) + \frac{1}{2} \cdot 1 (-3t)^2\right) \\
+&amp;= \exp\left((1 + 2 - 6)t + \frac{1}{2}(16 + 9)t^2\right) = \exp\left(-3t + \frac{25}{2}t^2\right)
+\end{aligned}
+$$</p>
+<p>となる。一意性より、$W$ は平均 $-3$、分散 $25$ の正規分布 $N(-3, 25)$ に従う。</p>
+<p><a href="01_events_and_probability.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="03_distribution_characteristics.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="01_events_and_probability.html">← 第1章 事象と確率</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="03_distribution_characteristics.html">第3章 分布の特性値 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part1.js"></script>
+  <script src="../assets/fig_extra1.js"></script>
+</body>
+</html>

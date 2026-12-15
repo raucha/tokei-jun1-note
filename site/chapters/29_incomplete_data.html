@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第29章 不完全データの統計処理 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html" class="active">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第29章 不完全データの統計処理</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch29-a">欠測メカニズムとバイアス</a> <a href="#fig-ch29-b">EMアルゴリズムの反復更新</a> <a href="#fig-ch29">カプラン・マイヤー生存曲線</a></div>
+<p>健康調査で1000人に年齢と年収を尋ねたところ、200人が年収欄を空欄のまま提出したとする。また、新薬の臨床試験で患者を12か月間追跡すると、一部の患者は途中で転院して連絡が途絶えたり、再発しないまま試験終了日を迎えたりする。実務のデータには、このように値の一部が欠けている「欠測データ」や、ある時点までの経過しかわからない「打ち切りデータ」がつきものである。</p>
+<p>不完全な行を丸ごと削ってしまえば既存の手法をそのまま適用できるが、欠け方に偏りがあれば推定量は大きく歪み、打ち切り患者を除外すれば生存率を過小評価してしまう。欠測や打ち切りの発生構造を確率モデルとして明示し、手元にある情報を無駄なく活かすための手法を順に組み立てる。</p>
+<h2>欠測メカニズムの3分類と完全ケース解析の落とし穴</h2>
+<p>本来すべて観測されるはずだった完全データ行列を $Y = (Y_{\mathrm{obs}}, Y_{\mathrm{mis}})$ と書く。ここで $Y_{\mathrm{obs}}$ は実際に観測された部分、$Y_{\mathrm{mis}}$ は欠測した部分を表す。さらに各成分が観測されたなら $1$、欠測したなら $0$ を取る欠測指示変数（マスク行列）を $R$ とおく。リトルとルービンは、欠測の発生確率 $P(R \mid Y_{\mathrm{obs}}, Y_{\mathrm{mis}}, \psi)$（$\psi$ は欠測機構のパラメータ）が何に依存するかに応じて、欠測メカニズムを次の3つに分類した。</p>
+<p>第1は<strong>MCAR</strong>（Missing Completely At Random：完全にランダムな欠測）であり、</p>
+<p>$$
+P(R \mid Y_{\mathrm{obs}}, Y_{\mathrm{mis}}, \psi) = P(R \mid \psi)
+$$</p>
+<p>を満たす。欠測の発生が観測値にも欠測値にも一切依存しない状況である。たとえば、血液検体を運搬中に不注意で数本落として破損した場合や、アンケート用紙の印刷ミスで一部の回答欄が抜け落ちた場合がこれにあたる。</p>
+<p>第2は<strong>MAR</strong>（Missing At Random：ランダムな欠測）であり、</p>
+<p>$$
+P(R \mid Y_{\mathrm{obs}}, Y_{\mathrm{mis}}, \psi) = P(R \mid Y_{\mathrm{obs}}, \psi)
+$$</p>
+<p>を満たす。欠測する確率は手元にある観測変数 $Y_{\mathrm{obs}}$ には依存してよいが、それらを条件付けたあとには欠測値 $Y_{\mathrm{mis}}$ 自身に依存しない。たとえば「高齢の回答者ほど年収を無回答にしやすいが、同じ年齢層の中で見れば高所得者でも低所得者でも無回答率は同じであり、年齢は全員観測されている」というケースは MAR である。名称に「ランダム」と付くため誤解されやすいが、欠測率に年齢による偏りがあっても、その原因となる変数が $Y_{\mathrm{obs}}$ として観測されていれば MAR に分類される。</p>
+<p>第3は<strong>MNAR</strong>（Missing Not At Random：ランダムでない欠測）であり、$Y_{\mathrm{obs}}$ を条件付けてもなお欠測確率が欠測値 $Y_{\mathrm{mis}}$ そのものに依存する。たとえば「同年齢であっても、年収が極端に高い人ほど年収欄を空欄にしたがる」あるいは「症状が悪化した患者ほど通院をやめて検査値が欠測する」ような場合である。MNAR ではデータだけから欠測の仕組みを検証することが難しく、外部の仮定や感度分析が求められる。</p>
+<p>欠測を含む個体をすべて削除して分析する最も単純な方法が<strong>完全ケース解析</strong>（リストワイズ削除）である。MCAR のもとでは残った標本も母集団からの単純無作為標本と同じ分布に従うため、標本平均などの推定量にバイアスは生じない（ただし標本サイズが減るため分散は増大する）。しかし MAR や MNAR のもとでは完全ケース解析は系統的なバイアスを生む。先の年齢と年収の MAR 例を考えてみよう。若年層（平均年収 300 万円）は全員回答し、高齢層（平均年収 600 万円）は半数が未回答だったとする。母集団に両層が 50% ずついれば真の全体平均は 450 万円だが、完全ケースだけを集めると若年層と高齢層の比が $2 : 1$ に崩れ、標本平均は $(300 \times 2 + 600 \times 1)/3 = 400$ 万円と大きく過小推定される。MAR であっても単純な完全ケース解析は不偏にならない点に注意が要る。</p>
+
+<div id="fig-ch29-a"></div>
+<h2>単一代入の歪みと多重代入法</h2>
+<p>欠測値をそのまま削らず、何らかの値で埋めてから解析するのが代入法である。欠測欄に観測データの平均値を一律に入れる「平均値代入」や、他の変数からの回帰予測値を入れる「回帰代入」のように、欠測箇所ごとに1つだけ値を埋める方法を単一代入法と呼ぶ。平均値代入は MCAR でもデータのばらつきを人為的に縮めて母分散を過小評価する。回帰代入でも、回帰直線上に点を並べてしまうため残差分散が失われ、相関係数を過大に見積もったり、標準誤差を実際より小さく算出して偽陽性（第1種の過誤）を増やしたりする欠陥がある。</p>
+<p>この問題を解決するため、欠測値の不確実性をシミュレーションで表現するのが<strong>多重代入法</strong>（MI：Multiple Imputation）である。MAR の仮定のもとで次の3段階を踏む。まず代入ステップで、事後予測分布などからランダムな誤差を含めて欠測値を生成し、$M$ 個の互いに少しずつ異なる完全データセットを作る。次に解析ステップで、$m = 1, \dots, M$ 番目のデータセットそれぞれに通常の統計手法を適用し、母数 $\theta$ の推定値 $\hat{\theta}_m$ とその分散推定値 $\hat{W}_m$ を得る。最後に統合ステップで、<strong>ルービンのルール</strong>に従って $M$ 個の結果を1つにまとめる。</p>
+<p>$$
+\bar{\theta} = \frac{1}{M}\sum_{m=1}^M \hat{\theta}_m, \qquad \bar{W} = \frac{1}{M}\sum_{m=1}^M \hat{W}_m, \qquad B = \frac{1}{M-1}\sum_{m=1}^M (\hat{\theta}_m - \bar{\theta})^2
+$$</p>
+<p>$\bar{W}$ は各データセット内の標本変動を表す<strong>群内分散</strong>、$B$ は欠測値の不確実性によって生じるデータセット間のばらつきを表す<strong>群間分散</strong>である。これらを統合した全体の分散推定量 $T$ は次式で与えられる。</p>
+<p>$$
+T = \bar{W} + \left(1 + \frac{1}{M}\right) B
+$$</p>
+<p>係数 $\left(1 + \frac{1}{M}\right)$ の $1$ は欠測による本質的な分散の増加を、$\frac{1}{M}$ は代入回数 $M$ が有限であることによるモンテカルロ誤差の補正を表している。</p>
+<p>$M = 3$ 回の多重代入で、推定値が $\hat{\theta}_1 = 10.2, \hat{\theta}_2 = 10.8, \hat{\theta}_3 = 10.5$、各データセットの分散推定値が $\hat{W}_1 = 0.24, \hat{W}_2 = 0.27, \hat{W}_3 = 0.24$ と得られたとしよう。統合推定量は $\bar{\theta} = (10.2 + 10.8 + 10.5)/3 = 10.5$、群内分散は $\bar{W} = (0.24 + 0.27 + 0.24)/3 = 0.25$ となる。群間分散は</p>
+<p>$$
+B = \frac{(10.2 - 10.5)^2 + (10.8 - 10.5)^2 + (10.5 - 10.5)^2}{3 - 1} = \frac{0.09 + 0.09 + 0}{2} = 0.09
+$$</p>
+<p>と求まる。よって全体の分散推定量は</p>
+<p>$$
+T = 0.25 + \left(1 + \frac{1}{3}\right) \times 0.09 = 0.25 + 0.12 = 0.37
+$$</p>
+<p>であり、標準誤差は $\sqrt{0.37} \approx 0.608$ となる。単一代入のように群内分散 $0.25$（標準誤差 $0.500$）だけで区間を作ると、欠測に伴う不確実性 $0.12$ を見落としてしまうことが数値で実感できる。</p>
+<h2>潜在変数を含む最尤推定とEMアルゴリズム</h2>
+<p>欠測値 $Y_{\mathrm{mis}}$ や、混合分布における「どの成分から生成されたか」という潜在変数 $Z$ があるとき、観測データのみの対数尤度は潜在部分を積分・和で消去した周辺尤度の対数となる。</p>
+<p>$$
+\ell_{\mathrm{obs}}(\theta; Y_{\mathrm{obs}}) = \log p(Y_{\mathrm{obs}} \mid \theta) = \log \int p(Y_{\mathrm{obs}}, Y_{\mathrm{mis}} \mid \theta)\, dY_{\mathrm{mis}}
+$$</p>
+<p>対数の中身に和や積分が入っているため、直接微分して $= 0$ とおいても閉じた形では解けないことが多い。そこで「もし完全データ $(Y_{\mathrm{obs}}, Y_{\mathrm{mis}})$ がすべて見えていれば最尤推定が容易である」という構造を利用する反復法が <strong>EMアルゴリズム</strong> である。現在のパラメータ推定値 $\theta^{(t)}$ から次の2ステップを収束するまで繰り返す。</p>
+<ol>
+<li>Eステップ（期待値ステップ）：観測データ $Y_{\mathrm{obs}}$ と現在の推定値 $\theta^{(t)}$ のもとでの $Y_{\mathrm{mis}}$ の条件付き分布で、完全データ対数尤度の期待値（$Q$ 関数）を求める。
+$$
+   Q(\theta \mid \theta^{(t)}) = E_{Y_{\mathrm{mis}} \mid Y_{\mathrm{obs}},\, \theta^{(t)}}\!\left[\log p(Y_{\mathrm{obs}}, Y_{\mathrm{mis}} \mid \theta)\right]
+   $$</li>
+<li>Mステップ（最大化ステップ）：$Q(\theta \mid \theta^{(t)})$ を $\theta$ について最大化し、次の推定値 $\theta^{(t+1)} = \arg\max_{\theta} Q(\theta \mid \theta^{(t)})$ を得る。</li>
+</ol>
+<p>イェンセンの不等式を用いると、$Q(\theta^{(t+1)} \mid \theta^{(t)}) \ge Q(\theta^{(t)} \mid \theta^{(t)})$ を満たすように更新する限り、元の観測データ対数尤度が必ず単調非減少（$\ell_{\mathrm{obs}}(\theta^{(t+1)}) \ge \ell_{\mathrm{obs}}(\theta^{(t)})$）になることが保証される。</p>
+<p>具体的な1反復を手で計算してみよう。遺伝学の連鎖解析に現れる4カテゴリの多項分布を考え、各カテゴリの生起確率がパラメータ $\theta \in (0, 1)$ を用いて $\left(\frac{1}{2} + \frac{\theta}{4},\; \frac{1-\theta}{4},\; \frac{1-\theta}{4},\; \frac{\theta}{4}\right)$ で与えられ、$n = 100$ の観測度数が $(y_1, y_2, y_3, y_4) = (50, 10, 10, 30)$ であったとする。第1カテゴリの度数 $y_1 = 50$ は、確率 $\frac{1}{2}$ の潜在カテゴリ（度数 $z_1$）と確率 $\frac{\theta}{4}$ の潜在カテゴリ（度数 $z_2$）が合算されて観測されたもの（$z_1 + z_2 = y_1$）とみなせる。</p>
+<p>完全データ $(z_1, z_2, y_2, y_3, y_4)$ の対数尤度から $\theta$ に依存する項だけを抜き出すと、</p>
+<p>$$
+\log p(z_1, z_2, y_2, y_3, y_4 \mid \theta) = (z_2 + y_4)\log\theta + (y_2 + y_3)\log(1 - \theta) + \text{定数}
+$$</p>
+<p>となり、見通しのよい単純な形になる。初期値 $\theta^{(0)} = 0.5$ から1反復を実行しよう。Eステップでは、$y_1 = 50$ が与えられたとき $z_2$ は成功確率 $\frac{\theta/4}{1/2 + \theta/4} = \frac{\theta}{2 + \theta}$ の二項分布に従うため、条件付き期待値は</p>
+<p>$$
+\tilde{z}_2^{(0)} = E[z_2 \mid y_1, \theta^{(0)}] = 50 \times \frac{0.5}{2 + 0.5} = 50 \times \frac{0.5}{2.5} = 10.0
+$$</p>
+<p>と求まる。よって $Q(\theta \mid \theta^{(0)}) = (\tilde{z}_2^{(0)} + 30)\log\theta + (10 + 10)\log(1 - \theta) + \text{定数} = 40\log\theta + 20\log(1-\theta) + \text{定数}$ となる。Mステップでこれを $\theta$ で微分して $0$ とおくと、$\frac{40}{\theta} - \frac{20}{1-\theta} = 0$ より</p>
+<p>$$
+\theta^{(1)} = \frac{\tilde{z}_2^{(0)} + y_4}{\tilde{z}_2^{(0)} + y_2 + y_3 + y_4} = \frac{10 + 30}{10 + 10 + 10 + 30} = \frac{40}{60} = \frac{2}{3} \approx 0.6667
+$$</p>
+<p>を得る。さらに2反復目では $\tilde{z}_2^{(1)} = 50 \times \frac{2/3}{2 + 2/3} = 50 \times \frac{1}{4} = 12.5$、$\theta^{(2)} = \frac{12.5 + 30}{12.5 + 50} = \frac{42.5}{62.5} = 0.680$ と速やかに収束していく（極限は $\hat{\theta}_{\mathrm{MLE}} \approx 0.6810$）。</p>
+<p>もう1つの代表例である2成分正規混合モデル $p(x) = \pi_1 \phi(x; \mu_1, \sigma_1^2) + \pi_2 \phi(x; \mu_2, \sigma_2^2)$（$\pi_1 + \pi_2 = 1$）では、各観測値 $x_i$ が成分 $k \in \{1, 2\}$ に属する潜在指示変数 $z_{ik}$ を導入する。Eステップではベイズの定理により負担率（事後所属確率）</p>
+<p>$$
+\gamma_{ik} = E[z_{ik} \mid x_i, \theta^{(t)}] = \frac{\pi_k^{(t)} \phi(x_i; \mu_k^{(t)}, {\sigma_k^2}^{(t)})}{\sum_{j=1}^2 \pi_j^{(t)} \phi(x_i; \mu_j^{(t)}, {\sigma_j^2}^{(t)})}
+$$</p>
+<p>を計算し、Mステップではこの負担率を重みとして混合比 $\pi_k^{(t+1)} = \frac{1}{n}\sum_{i=1}^n \gamma_{ik}$、平均 $\mu_k^{(t+1)} = \frac{\sum_i \gamma_{ik} x_i}{\sum_i \gamma_{ik}}$、分散 ${\sigma_k^2}^{(t+1)} = \frac{\sum_i \gamma_{ik}(x_i - \mu_k^{(t+1)})^2}{\sum_i \gamma_{ik}}$ を更新する。なお EM アルゴリズムは初期値によっては大域的最大値ではなく局所最大値に収束することがあるため、複数の初期値から試すのが定石である。</p>
+
+<div id="fig-ch29-b"></div>
+<h2>打ち切りを伴う生存時間データの解析</h2>
+<p>患者が治療開始から再発・死亡するまでの時間や、機械部品が故障するまでの時間のように、非負の待ち時間 $T \ge 0$ を扱うのが生存時間解析である。生存時間データ特有の難しさは、追跡終了や脱落によって「時点 $c$ まではイベントが起きなかった（$T &gt; c$）」という下限の情報しか得られない<strong>右側打ち切り</strong>の存在にある。打ち切りデータを除くと生存時間が実際より短く偏り、打ち切り時点をイベント発生とみなしてもやはり短く偏るため、専用の確率表現が必要になる。</p>
+<p>連続な生存時間 $T$ の確率密度関数を $f(t)$、累積分布関数を $F(t) = P(T \le t)$ とするとき、時点 $t$ を超えて生存する確率を<strong>生存関数</strong> $S(t) = P(T &gt; t) = 1 - F(t)$ で定義する。さらに、時点 $t$ まで生存した個体が直後の微小時間 $[t, t+\Delta t)$ にイベントを起こす瞬間的な発生率を<strong>ハザード関数</strong> $h(t)$ と呼ぶ。</p>
+<p>$$
+h(t) = \lim_{\Delta t \to +0} \frac{P(t \le T &lt; t + \Delta t \mid T \ge t)}{\Delta t} = \frac{f(t)}{S(t)} = -\frac{S'(t)}{S(t)} = -\frac{d}{dt}\log S(t)
+$$</p>
+<p>両辺を $0$ から $t$ まで積分し、初期条件 $S(0) = 1$（$\log S(0) = 0$）を用いると、生存関数とハザード関数の基本関係式が導かれる。</p>
+<p>$$
+S(t) = \exp\!\left(-\int_0^t h(u)\,du\right) = \exp(-H(t))
+$$</p>
+<p>ここで $H(t) = \int_0^t h(u)\,du$ を累積ハザード関数と呼ぶ。ハザードが定数 $h(t) = \lambda$ であれば $S(t) = e^{-\lambda t}$ となり指数分布（無記憶性）に対応する。ハザードが時間とともに単調に増加・減少する場合はワイブル分布 $h(t) = \lambda k t^{k-1}$ などが使われる。</p>
+<p>特定の分布形を仮定せず、右側打ち切りデータから生存関数 $S(t)$ をノンパラメトリックに推定する方法が<strong>カプラン・マイヤー推定量</strong>（積限推定量）である。イベントが発生した異なる時点を昇順に $t_1 &lt; t_2 &lt; \dots &lt; t_K$ とし、時点 $t_j$ の直前まで生存かつ追跡中である個体数（リスク集合のサイズ）を $n_j$、時点 $t_j$ にイベントを起こした個体数を $d_j$ とおく。条件付き生存確率の積として、推定量は次式で定義される。</p>
+<p>$$
+\hat{S}(t) = \prod_{t_j \le t} \left(1 - \frac{d_j}{n_j}\right)
+$$</p>
+<p>10人の患者を追跡したデータ（$+$ は右側打ち切りを表す）が $2,\; 3^+,\; 5,\; 5,\; 6^+,\; 8,\; 10^+,\; 10^+,\; 12,\; 15^+$（単位は月）であったとしよう。各イベント発生時点の直前で、それ以前にイベントを起こした個体と打ち切られた個体をリスク集合から除いて表を作る。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">イベント時点 $t_j$</th>
+<th style="text-align:center">リスク集合 $n_j$</th>
+<th style="text-align:center">イベント数 $d_j$</th>
+<th style="text-align:center">直後の打ち切り数</th>
+<th style="text-align:center">条件付き生存率 $1 - d_j/n_j$</th>
+<th style="text-align:center">生存率 $\hat{S}(t_j)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1（時点3）</td>
+<td style="text-align:center">$9/10 = 0.900$</td>
+<td style="text-align:center">$0.900$</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">1（時点6）</td>
+<td style="text-align:center">$6/8 = 0.750$</td>
+<td style="text-align:center">$0.900 \times 0.750 = 0.675$</td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">2（時点10）</td>
+<td style="text-align:center">$4/5 = 0.800$</td>
+<td style="text-align:center">$0.675 \times 0.800 = 0.540$</td>
+</tr>
+<tr>
+<td style="text-align:center">12</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1（時点15）</td>
+<td style="text-align:center">$1/2 = 0.500$</td>
+<td style="text-align:center">$0.540 \times 0.500 = 0.270$</td>
+</tr>
+</tbody>
+</table></div>
+<p>打ち切り時点ではリスク集合の人数が減るだけで $\hat{S}(t)$ は階段状に下がらず、イベント発生時点でのみ段差が生じる。なお時点 $t_j$ にイベントと打ち切りが同時刻に起きた場合は、打ち切り個体は時点 $t_j$ までは生存していたのでリスク集合 $n_j$ に含め、次の時点から除外する約束である。</p>
+<p>カプラン・マイヤー推定量の漸近分散は、対数 $\log \hat{S}(t) = \sum_{t_j \le t} \log(1 - d_j/n_j)$ にデルタ法を適用して導かれる<strong>グリーンウッドの公式</strong>で推定する。</p>
+<p>$$
+\widehat{\mathrm{Var}}(\hat{S}(t)) = \{\hat{S}(t)\}^2 \sum_{t_j \le t} \frac{d_j}{n_j(n_j - d_j)}
+$$</p>
+<p>上の表で $t = 8$ における分散を計算しよう。$t_j \le 8$ の3項を足し合わせると、</p>
+<p>$$
+\frac{1}{10 \times 9} + \frac{2}{8 \times 6} + \frac{1}{5 \times 4} = \frac{1}{90} + \frac{1}{24} + \frac{1}{20} = \frac{4 + 15 + 18}{360} = \frac{37}{360} \approx 0.1028
+$$</p>
+<p>となる。これに $\hat{S}(8)^2 = 0.540^2 = 0.2916$ を掛けると $\widehat{\mathrm{Var}}(\hat{S}(8)) \approx 0.2916 \times 0.1028 \approx 0.0300$ であり、標準誤差は $\sqrt{0.0300} \approx 0.173$ と求まる。</p>
+
+<div id="fig-ch29"></div>
+<h2>生存曲線の比較と比例ハザードモデル</h2>
+<p>2つの治療群（群1・群2）の生存関数が等しいか（$H_0: S_1(t) = S_2(t)$）を検定する標準手法が<strong>ログランク検定</strong>である。両群を合わせた各イベント発生時点 $t_j$ において、群1のリスク集合サイズを $n_{1j}$、群2を $n_{2j}$（計 $n_j = n_{1j} + n_{2j}$）、群1のイベント数を $d_{1j}$、合計イベント数を $d_j$ とすると、時点 $t_j$ ごとに1つの $2\times 2$ 分割表が作れる。帰無仮説のもとでは、群1でのイベント数の期待値と超幾何分散はそれぞれ</p>
+<p>$$
+E_{1j} = d_j \frac{n_{1j}}{n_j}, \qquad V_{1j} = \frac{n_{1j} n_{2j} d_j (n_j - d_j)}{n_j^2 (n_j - 1)}
+$$</p>
+<p>となる。これらを全イベント時点にわたって足し合わせた統計量</p>
+<p>$$
+Z^2 = \frac{\left\{\sum_{j=1}^K (d_{1j} - E_{1j})\right\}^2}{\sum_{j=1}^K V_{1j}} \sim \chi^2(1)
+$$</p>
+<p>を用いて検定する。式の構造を見ればわかるとおり、ログランク検定はイベント時点を層とみなしたマンテル・ヘンツェル検定（第28章）と本質的に同じ仕組みを持っている。</p>
+<p>さらに年齢・治療法・検査値といった複数の共変量 $\mathbf{x}_i = (x_{i1}, \dots, x_{ip})^\top$ が生存時間に与える影響を同時に評価したいときは、<strong>コックス比例ハザードモデル</strong>を用いる。個体 $i$ の時点 $t$ におけるハザード関数を、時間のみに依存する未知の<strong>基準ハザード関数</strong> $h_0(t)$ と、共変量のみに依存する指数部の積で表すセミパラメトリックモデルである。</p>
+<p>$$
+h(t \mid \mathbf{x}_i) = h_0(t) \exp(\boldsymbol{\beta}^\top \mathbf{x}_i)
+$$</p>
+<p>異なる共変量 $\mathbf{x}_A, \mathbf{x}_B$ を持つ2個体のハザード比を取ると、</p>
+<p>$$
+\frac{h(t \mid \mathbf{x}_A)}{h(t \mid \mathbf{x}_B)} = \exp\!\left(\boldsymbol{\beta}^\top (\mathbf{x}_A - \mathbf{x}_B)\right)
+$$</p>
+<p>となり、基準ハザード $h_0(t)$ が消えて時間 $t$ に依存しない定数になる（この性質を比例ハザード性と呼ぶ）。他の共変量を固定して $x_k$ が $1$ 単位増えたとき、瞬間的なイベント発生率は $\exp(\beta_k)$ 倍になる。</p>
+<p>基準ハザード $h_0(t)$ の関数形を特定しないまま回帰係数 $\boldsymbol{\beta}$ を推定する工夫が、コックスの<strong>部分尤度</strong>である。時点 $t_j$ にリスク集合 $R(t_j)$ の中から1人だけイベントを起こしたという条件のもとで、実際にイベントを起こした個体 $(j)$ が選ばれる条件付き確率は、各個体のハザードに比例する。</p>
+<p>$$
+L_p(\boldsymbol{\beta}) = \prod_{j=1}^K \frac{h(t_j \mid \mathbf{x}_{(j)})}{\sum_{l \in R(t_j)} h(t_j \mid \mathbf{x}_l)} = \prod_{j=1}^K \frac{\exp(\boldsymbol{\beta}^\top \mathbf{x}_{(j)})}{\sum_{l \in R(t_j)} \exp(\boldsymbol{\beta}^\top \mathbf{x}_l)}
+$$</p>
+<p>ここでも $h_0(t_j)$ が分子と分母で約分されて消えるため、部分尤度 $L_p(\boldsymbol{\beta})$ を最大化するだけで $\boldsymbol{\beta}$ の一致推定量と漸近正規性が得られる。ただし、もし時間経過とともに2群の生存曲線が交差するなどしてハザード比が時間変化する場合は比例ハザード性の仮定に反するため、対数マイナス対数生存曲線 $\log(-\log \hat{S}(t))$ の平行性の確認や、時間依存共変量の導入といった検討が必要になる。</p>
+<h2>確認問題</h2>
+<p><strong>問1</strong>
+ある調査で欠測を含むデータに対し、$M = 4$ 回の多重代入を行ったところ、母数 $\theta$ の推定値と各データセット内での分散推定値が次のように得られた。</p>
+<ul>
+<li>推定値：$\hat{\theta}_1 = 2.0,\; \hat{\theta}_2 = 2.3,\; \hat{\theta}_3 = 2.3,\; \hat{\theta}_4 = 2.6$</li>
+<li>群内分散：$\hat{W}_1 = 0.16,\; \hat{W}_2 = 0.18,\; \hat{W}_3 = 0.15,\; \hat{W}_4 = 0.15$</li>
+</ul>
+<p>ルービンのルールを用いて、統合推定量 $\bar{\theta}$、群内分散 $\bar{W}$、群間分散 $B$、および全体の分散推定量 $T$ を求めよ。</p>
+<p><strong>問2</strong>
+2成分正規混合モデル $p(x) = \pi_1 N(x \mid \mu_1, \sigma^2) + (1 - \pi_1) N(x \mid \mu_2, \sigma^2)$（両成分の分散 $\sigma^2 = 2$ は既知）に、4個のデータ $x = (0, 1, 2, 2)$ を当てはめる。現在のパラメータ推定値が $\pi_1^{(0)} = 0.5$、$\mu_1^{(0)} = 0$、$\mu_2^{(0)} = 2$ であるとき、EMアルゴリズムの1反復（Eステップの各データの成分1への負担率 $\gamma_{i1}$、およびMステップの更新値 $\pi_1^{(1)}, \mu_1^{(1)}, \mu_2^{(1)}$）を計算せよ（$e^{-1} \approx 0.3679$ を用いてよい）。</p>
+<p><strong>問3</strong>
+6人の患者を観察したところ、イベント発生および右側打ち切り（$+$）の時点は次の通りであった（単位はか月）：$1,\; 2^+,\; 4,\; 6,\; 7^+,\; 9$。
+(1) $t = 1, 4, 6$ におけるカプラン・マイヤー推定量 $\hat{S}(t)$ を求めよ。
+(2) グリーンウッドの公式を用いて、$\hat{S}(4)$ の分散推定値および標準誤差を求めよ。
+(3) 別の臨床試験でコックス比例ハザードモデルを当てはめたところ、治療薬の投与ダミー変数（投与 $= 1$、非投与 $= 0$）の回帰係数が $\hat{\beta} = -0.693$ と推定された。ハザード比とその解釈を述べよ（$e^{-0.693} \approx 0.50$）。</p>
+<details class="answer-box"><summary>解答と解説を表示する</summary><div class="answer-body">
+<p><strong>問1の解答</strong>
+統合推定量は</p>
+<p>$$
+\bar{\theta} = \frac{2.0 + 2.3 + 2.3 + 2.6}{4} = \frac{9.2}{4} = 2.30
+$$</p>
+<p>群内分散は</p>
+<p>$$
+\bar{W} = \frac{0.16 + 0.18 + 0.15 + 0.15}{4} = \frac{0.64}{4} = 0.16
+$$</p>
+<p>群間分散は $M - 1 = 3$ で割って</p>
+<p>$$
+B = \frac{(2.0 - 2.3)^2 + (2.3 - 2.3)^2 + (2.3 - 2.3)^2 + (2.6 - 2.3)^2}{4 - 1} = \frac{0.09 + 0 + 0 + 0.09}{3} = 0.06
+$$</p>
+<p>よって全体の分散推定量は</p>
+<p>$$
+T = \bar{W} + \left(1 + \frac{1}{4}\right) B = 0.16 + 1.25 \times 0.06 = 0.16 + 0.075 = 0.235
+$$</p>
+<p>である（標準誤差は $\sqrt{0.235} \approx 0.485$）。</p>
+<p><strong>問2の解答</strong>
+$\pi_1^{(0)} = 1 - \pi_1^{(0)} = 0.5$ かつ両成分の分散が等しい $\sigma^2 = 2$ なので、正規密度の定数倍はすべて約分され、成分1への負担率は $\gamma_{i1} = \frac{\exp(-(x_i - 0)^2 / 4)}{\exp(-(x_i - 0)^2 / 4) + \exp(-(x_i - 2)^2 / 4)}$ となる。</p>
+<ul>
+<li>$x_1 = 0$：$\gamma_{11} = \frac{e^0}{e^0 + e^{-1}} = \frac{1}{1 + 0.3679} \approx 0.7311$</li>
+<li>$x_2 = 1$：$\gamma_{21} = \frac{e^{-1/4}}{e^{-1/4} + e^{-1/4}} = 0.5000$</li>
+<li>$x_3 = 2, x_4 = 2$：$\gamma_{31} = \gamma_{41} = \frac{e^{-1}}{e^{-1} + e^0} = 1 - 0.7311 = 0.2689$</li>
+</ul>
+<p>これがEステップの結果である。成分1の負担率の合計は $N_1 = 0.7311 + 0.5000 + 0.2689 + 0.2689 = 1.7689$、成分2の合計は $N_2 = 4 - 1.7689 = 2.2311$ となる。Mステップでパラメータを更新すると、</p>
+<p>$$
+\pi_1^{(1)} = \frac{1.7689}{4} \approx 0.4422
+$$</p>
+<p>$$
+\mu_1^{(1)} = \frac{0.7311(0) + 0.5000(1) + 0.2689(2) + 0.2689(2)}{1.7689} = \frac{1.5756}{1.7689} \approx 0.8907
+$$</p>
+<p>$$
+\mu_2^{(1)} = \frac{0.2689(0) + 0.5000(1) + 0.7311(2) + 0.7311(2)}{2.2311} = \frac{3.4244}{2.2311} \approx 1.5348
+$$</p>
+<p>を得る（丸め誤差により小数第4位がわずかに前後する）。</p>
+<p><strong>問3の解答</strong>
+(1) 各イベント発生時点のリスク集合とイベント数を追う。</p>
+<ul>
+<li>$t_1 = 1$：$n_1 = 6,\; d_1 = 1$ より $\hat{S}(1) = 1 - \frac{1}{6} = \frac{5}{6} \approx 0.833$。</li>
+<li>$t = 2$ で1人打ち切られるため、$t_2 = 4$ では $n_2 = 4,\; d_2 = 1$ となり、$\hat{S}(4) = \frac{5}{6} \times \left(1 - \frac{1}{4}\right) = \frac{5}{6} \times \frac{3}{4} = \frac{5}{8} = 0.625$。</li>
+<li>$t_3 = 6$ では $n_3 = 3,\; d_3 = 1$ となり、$\hat{S}(6) = \frac{5}{8} \times \left(1 - \frac{1}{3}\right) = \frac{5}{8} \times \frac{2}{3} = \frac{5}{12} \approx 0.417$。</li>
+</ul>
+<p>(2) グリーンウッドの公式を $t = 4$ に適用する。</p>
+<p>$$
+\widehat{\mathrm{Var}}(\hat{S}(4)) = \left(\frac{5}{8}\right)^2 \left(\frac{1}{6 \times 5} + \frac{1}{4 \times 3}\right) = \frac{25}{64} \left(\frac{1}{30} + \frac{1}{12}\right) = \frac{25}{64} \times \frac{7}{60} = \frac{35}{768} \approx 0.0456
+$$</p>
+<p>標準誤差は $\sqrt{0.0456} \approx 0.213$ である。</p>
+<p>(3) ハザード比は $\exp(\hat{\beta}) = e^{-0.693} \approx 0.50$ である。これは、他の共変量が同じ条件のもとで、治療薬を投与された群は非投与群に比べて、任意の時点における瞬間的なイベント発生率（ハザード）が約半分（50% 減少）であることを意味する。</p>
+<p><a href="28_contingency_tables.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="30_model_selection.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="28_contingency_tables.html">← 第28章 分割表</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="30_model_selection.html">第30章 モデル選択 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part3.js"></script>
+  <script src="../assets/fig_extra3.js"></script>
+</body>
+</html>

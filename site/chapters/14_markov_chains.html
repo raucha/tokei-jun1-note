@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第14章 マルコフ連鎖 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html" class="active">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第14章 マルコフ連鎖</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch14-a">状態分類とグラフ構造</a> <a href="#fig-ch14">定常分布への収束</a> <a href="#fig-ch14-b">破産確率の曲線</a></div>
+<p>ある町の毎日の天気を「晴れ（状態 $0$）」と「雨（状態 $1$）」の2通りだけで記録する。長年の観測から、今日が晴れなら明日も晴れる確率は $0.8$、雨になる確率は $0.2$ だとわかっている。一方、今日が雨なら明日晴れる確率は $0.4$、雨のままの確率は $0.6$ である。</p>
+<p>ここで「今日が晴れのとき、2日後に晴れている確率はいくらか」と問われたとしよう。1日後の天気は晴れか雨のどちらかであり、それぞれを経由する2つの経路に分けて確率を足し合わせればよい。今日晴れから明日晴れを経て2日後も晴れになる確率は $0.8 \times 0.8 = 0.64$、明日雨を経て2日後に晴れる確率は $0.2 \times 0.4 = 0.08$ であるから、合計は $0.72$ となる。この計算で暗黙に使った仮定は「明日の天気の確率分布が今日の天気だけで決まり、昨日以前の履歴にはよらない」という性質にほかならない。確率変数が時刻とともに変化していく列を確率過程と呼び、なかでも直前の状態だけで次の分布が決まる離散時間の確率過程が<strong>マルコフ連鎖</strong>である。</p>
+<h2>明日の天気を決める条件付き確率とマルコフ性</h2>
+<p>時刻 $t = 0, 1, 2, \dots$ におけるシステムの状態を離散型の確率変数 $X_t$ で表し、取りうる状態の集合を状態空間 $S$ とする。任意の時刻 $t \ge 0$ と任意の状態 $i_0, i_1, \dots, i_t, j \in S$ に対して、条件付き確率が</p>
+<p>$$P(X_{t+1} = j \mid X_t = i_t, X_{t-1} = i_{t-1}, \dots, X_0 = i_0) = P(X_{t+1} = j \mid X_t = i_t)$$</p>
+<p>を満たすとき、確率過程 $\{X_t\}_{t=0}^{\infty}$ は<strong>マルコフ性</strong>を持つという。過去すべての経歴を与えても、現在 $X_t = i_t$ がわかっている限り、次の時刻 $X_{t+1}$ の予測に役立つ情報はそこに集約される。</p>
+<p>さらに、1ステップ先の推移確率が時刻 $t$ に依存せず</p>
+<p>$$p_{ij} = P(X_{t+1} = j \mid X_t = i)$$</p>
+<p>と一定であるとき、時間斉次なマルコフ連鎖と呼ぶ。統計検定準1級で扱うマルコフ連鎖は原則として時間斉次であり、状態 $i$ から状態 $j$ へ1ステップで移る確率 $p_{ij}$ を $(i, j)$ 成分に並べた正方行列 $P = (p_{ij})$ を<strong>推移確率行列</strong>という。各成分は確率なので $p_{ij} \ge 0$ であり、状態 $i$ から次は必ず $S$ のどこかの状態へ移るから、すべての行 $i$ について行和は $1$ になる。</p>
+<p>$$\sum_{j \in S} p_{ij} = 1$$</p>
+<p>このような非負かつ行和がすべて $1$ の行列を確率行列と呼ぶ。冒頭の天気モデルの状態空間は $S = \{0, 1\}$ であり、推移確率行列は次の $2 \times 2$ 行列で書ける。</p>
+<p>$$P = \begin{pmatrix} 0.8 &amp; 0.2 \\ 0.4 &amp; 0.6 \end{pmatrix}$$</p>
+<p>第1行が「今日が晴れ」のときの明日の分布 $(0.8, 0.2)$、第2行が「今日が雨」のときの明日の分布 $(0.4, 0.6)$ に対応している。行インデックスが出発元の状態、列インデックスが到着先の状態を表す約束を崩さないように読むと、以後の行列計算での取り違えを防げる。</p>
+<h2>推移確率行列の累乗とチャップマン・コルモゴロフ方程式</h2>
+<p>冒頭で手計算した「今日晴れから2日後に晴れになる確率 $0.72$」は、実は行列積 $P^2$ の $(0, 0)$ 成分そのものである。実際に $P^2$ と $P^3$ を計算してみよう。</p>
+<p>$$P^2 = \begin{pmatrix} 0.8 &amp; 0.2 \\ 0.4 &amp; 0.6 \end{pmatrix} \begin{pmatrix} 0.8 &amp; 0.2 \\ 0.4 &amp; 0.6 \end{pmatrix} = \begin{pmatrix} 0.8 \times 0.8 + 0.2 \times 0.4 &amp; 0.8 \times 0.2 + 0.2 \times 0.6 \\ 0.4 \times 0.8 + 0.6 \times 0.4 &amp; 0.4 \times 0.2 + 0.6 \times 0.6 \end{pmatrix} = \begin{pmatrix} 0.72 &amp; 0.28 \\ 0.56 &amp; 0.44 \end{pmatrix}$$</p>
+<p>$$P^3 = P^2 P = \begin{pmatrix} 0.72 &amp; 0.28 \\ 0.56 &amp; 0.44 \end{pmatrix} \begin{pmatrix} 0.8 &amp; 0.2 \\ 0.4 &amp; 0.6 \end{pmatrix} = \begin{pmatrix} 0.688 &amp; 0.312 \\ 0.624 &amp; 0.376 \end{pmatrix}$$</p>
+<p>なぜ行列の積がそのまま複数ステップ後の推移確率になるのかを、一般の $m + n$ ステップ推移確率 $p_{ij}^{(m+n)} = P(X_{m+n} = j \mid X_0 = i)$ で確かめる。全確率の法則を使って時刻 $m$ における中間状態 $k \in S$ で場合分けすると、</p>
+<p>$$p_{ij}^{(m+n)} = \sum_{k \in S} P(X_{m+n} = j, X_m = k \mid X_0 = i) = \sum_{k \in S} P(X_{m+n} = j \mid X_m = k, X_0 = i)\, P(X_m = k \mid X_0 = i)$$</p>
+<p>となる。マルコフ性と時間斉次性から $P(X_{m+n} = j \mid X_m = k, X_0 = i) = P(X_{m+n} = j \mid X_m = k) = p_{kj}^{(n)}$ だから、</p>
+<p>$$p_{ij}^{(m+n)} = \sum_{k \in S} p_{ik}^{(m)} p_{kj}^{(n)}$$</p>
+<p>が導かれる。これが<strong>チャップマン・コルモゴロフ方程式</strong>である。$n$ ステップ推移確率を並べた行列を $P^{(n)} = (p_{ij}^{(n)})$ とおけば、この等式は行列積 $P^{(m+n)} = P^{(m)} P^{(n)}$ を意味し、帰納的に $P^{(n)} = P^n$（$P^0 = I$）が従う。</p>
+<p>初期時刻 $t = 0$ の状態分布を行ベクトル $\pi^{(0)} = (P(X_0 = 0), P(X_0 = 1), \dots)$ で表すとき、時刻 $n$ の分布 $\pi^{(n)}$ は初期状態での周辺化により</p>
+<p>$$\pi^{(n)} = \pi^{(0)} P^n$$</p>
+<p>で与えられる。天気の例で $P^n$ の一般項を求めてみよう。$p_{00}^{(n)} + p_{01}^{(n)} = 1$ より $p_{01}^{(n)} = 1 - p_{00}^{(n)}$ を用いると、$P^{n+1} = P^n P$ の $(0, 0)$ 成分から漸化式</p>
+<p>$$p_{00}^{(n+1)} = 0.8\, p_{00}^{(n)} + 0.4\, (1 - p_{00}^{(n)}) = 0.4\, p_{00}^{(n)} + 0.4$$</p>
+<p>が得られる。両辺から $2/3$ を引くと $p_{00}^{(n+1)} - \frac{2}{3} = 0.4\left(p_{00}^{(n)} - \frac{2}{3}\right)$ となり、$p_{00}^{(0)} = 1$ より</p>
+<p>$$p_{00}^{(n)} = \frac{2}{3} + \frac{1}{3}(0.4)^n$$</p>
+<p>と求まる。同様に雨スタートの $p_{10}^{(n)}$ は $p_{10}^{(0)} = 0$ を用いて $p_{10}^{(n)} = \frac{2}{3} - \frac{2}{3}(0.4)^n$ である。実際 $n = 2$ を代入すれば $p_{00}^{(2)} = \frac{2}{3} + \frac{0.16}{3} = 0.72$、$p_{10}^{(2)} = \frac{2}{3} - \frac{0.32}{3} = 0.56$ となり、先の行列計算と完全に一致する。$n \to \infty$ では $(0.4)^n \to 0$ となるため、今日が晴れでも雨でも、十分遠い未来の晴れの確率は $2/3$、雨の確率は $1/3$ に収束していく。</p>
+<h2>状態どうしのつながりと分類</h2>
+<p>どのようなマルコフ連鎖でも、先の天気モデルのように初期状態によらない極限へ収束するわけではない。たとえば次の2つの推移確率行列を見てほしい。</p>
+<p>$$P_A = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}, \qquad P_B = \begin{pmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0.5 &amp; 0 &amp; 0.5 &amp; 0 \\ 0 &amp; 0.5 &amp; 0 &amp; 0.5 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{pmatrix}$$</p>
+<p>$P_A$ は毎ステップ必ず状態 $0$ と状態 $1$ を行き来する。偶数ステップ後には出発状態に戻り、奇数ステップ後には反対の状態にいるので、$P_A^n$ は $I$ と $P_A$ の間を振動し続けて収束しない。一方 $P_B$ では状態 $0$ や状態 $3$ にいったん入ると二度と外へ出られず、初期状態が $0$ なら永久に $0$、初期状態が $3$ なら永久に $3$ に留まるため、極限は初期状態に依存する。このような振る舞いの違いを正確に切り分けるため、状態空間 $S$ の各状態を構造ごとに分類する。</p>
+<p>ある非負整数 $n \ge 0$ に対して $p_{ij}^{(n)} &gt; 0$ となるとき、状態 $i$ から状態 $j$ へ到達可能であるといい $i \to j$ と書く。$i \to j$ と $j \to i$ が両方成り立つとき、状態 $i$ と $j$ は<strong>連通</strong>であるといい $i \leftrightarrow j$ と表す。連通関係は反射律・対称律・推移律を満たす同値関係なので、状態空間 $S$ は互いに素な連通類へ分割される。すべての状態がただ1つの連通類に属するとき、そのマルコフ連鎖は<strong>既約</strong>であるという。$P_B$ の連通類は $\{0\}$、$\{1, 2\}$、$\{3\}$ の3つに分かれるから既約ではない。</p>
+<p>次に戻ってくるタイミングの規則性を測る。状態 $i$ を出発して再び状態 $i$ に正の確率で戻れるステップ数の最大公約数を、状態 $i$ の<strong>周期</strong>と呼ぶ。</p>
+<p>$$d(i) = \gcd\{n \ge 1 : p_{ii}^{(n)} &gt; 0\}$$</p>
+<p>戻れる $n$ が存在しないときは $d(i) = \infty$（あるいは定義しない）とする。$d(i) = 1$ のとき状態 $i$ は非周期的であるといい、すべての状態が非周期的な連鎖を非周期的マルコフ連鎖と呼ぶ。$P_A$ では $0 \to 1 \to 0$ と偶数ステップでしか戻れないため $d(0) = d(1) = 2$ の周期連鎖になる。なお、自己ループ $p_{ii} &gt; 0$ が1つでもあれば $n = 1$ が集合に含まれるので直ちに $d(i) = 1$ である。周期は連通類に共通の性質（類性質）であり、既約な連鎖では全状態が同じ周期を持つ。</p>
+<p>さらに、状態 $i$ を出発した連鎖が有限時間内に必ず $i$ へ戻ってくるかどうかを区別する。初回帰時刻を $T_i = \min\{n \ge 1 : X_n = i\}$ とおき、有限時間内に戻る確率を $f_i = P(T_i &lt; \infty \mid X_0 = i)$ とする。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">状態の区分</th>
+<th style="text-align:left">定義の条件</th>
+<th style="text-align:left">性質の目安</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">一時状態</td>
+<td style="text-align:left">$f_i &lt; 1$</td>
+<td style="text-align:left">戻らずに離れる確率が正であり、訪問回数の期待値は有限</td>
+</tr>
+<tr>
+<td style="text-align:left">再帰状態</td>
+<td style="text-align:left">$f_i = 1$</td>
+<td style="text-align:left">確率 $1$ で何度でも戻り、無限回訪問する</td>
+</tr>
+<tr>
+<td style="text-align:left">正再帰状態</td>
+<td style="text-align:left">$f_i = 1$ かつ $E[T_i \mid X_0 = i] &lt; \infty$</td>
+<td style="text-align:left">平均復帰時間が有限（有限状態空間の再帰状態はすべて正再帰）</td>
+</tr>
+<tr>
+<td style="text-align:left">零再帰状態</td>
+<td style="text-align:left">$f_i = 1$ かつ $E[T_i \mid X_0 = i] = \infty$</td>
+<td style="text-align:left">無限状態空間でのみ生じる（例：1次元対称ランダムウォーク）</td>
+</tr>
+<tr>
+<td style="text-align:left">吸収状態</td>
+<td style="text-align:left">$p_{ii} = 1$</td>
+<td style="text-align:left">一度入ると永久に脱出できない</td>
+</tr>
+</tbody>
+</table></div>
+<p>$P_B$ において、状態 $0$ と状態 $3$ は $p_{00} = p_{33} = 1$ なので吸収状態（したがって再帰状態）であり、状態 $1$ と状態 $2$ はいずれ $0$ か $3$ へ落ち込んで戻ってこられなくなるため一時状態である。一時状態と再帰状態の区別も連通類に共通の類性質であり、有限状態空間ではすべての状態が一時状態になることはあり得ないため、既約な有限マルコフ連鎖の全状態は自動的に正再帰状態となる。</p>
+
+<div id="fig-ch14-a"></div>
+<h2>定常分布はいつ極限分布になるか</h2>
+<p>初期分布 $\pi$ から出発して1ステップ動かしても分布が変わらないとき、すなわち行ベクトル $\pi = (\pi_i)_{i \in S}$ が</p>
+<p>$$\pi P = \pi, \qquad \sum_{i \in S} \pi_i = 1, \qquad \pi_i \ge 0$$</p>
+<p>を満たすとき、$\pi$ を<strong>定常分布</strong>（不変分布）と呼ぶ。$\pi P = \pi$ なら $\pi P^2 = (\pi P)P = \pi P = \pi$ となり、任意のステップ数 $n$ に対して $\pi P^n = \pi$ が成り立つ。</p>
+<p>天気モデルの $P = \begin{pmatrix} 0.8 &amp; 0.2 \\ 0.4 &amp; 0.6 \end{pmatrix}$ で $\pi = (\pi_0, \pi_1)$ を求めてみよう。$\pi P = \pi$ を成分で書き下すと</p>
+<p>$$0.8 \pi_0 + 0.4 \pi_1 = \pi_0, \qquad 0.2 \pi_0 + 0.6 \pi_1 = \pi_1$$</p>
+<p>となる。どちらの式も整理すると $0.2 \pi_0 = 0.4 \pi_1$、すなわち $\pi_0 = 2\pi_1$ という同じ関係式を与える。推移確率行列の行和が $1$ であることから、連立方程式 $\pi(P - I) = 0$ は必ず1本以上の冗長な式を含む。そこで正規化条件 $\pi_0 + \pi_1 = 1$ と組み合わせると $3\pi_1 = 1$ となり、$\pi = (2/3, 1/3)$ が一意に定まる。</p>
+<p>では、任意の初期分布から出発した $\pi^{(n)} = \pi^{(0)} P^n$ が $n \to \infty$ で定常分布 $\pi$ に収束する（すなわち $\pi$ が極限分布になる）ための条件は何か。マルコフ連鎖のエルゴード定理によれば、連鎖が「既約」「非周期」「正再帰」の3条件をすべて満たすとき、定常分布 $\pi$ は一意に存在し、任意の初期状態 $i$ に対して</p>
+<p>$$\lim_{n \to \infty} p_{ij}^{(n)} = \pi_j = \frac{1}{E[T_j \mid X_0 = j]}$$</p>
+<p>が成り立つ。この最後の等号は直感的にも明快である。状態 $j$ に平均 $E[T_j \mid X_0 = j]$ ステップに1回の頻度で戻るなら、長い時間で見たときに状態 $j$ に滞在している時間割合はその逆数 $1 / E[T_j \mid X_0 = j]$ に一致する。</p>
+<p>3条件のうち1つでも欠けると何が起きるかを確認しておこう。周期 $2$ の $P_A = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$ は既約かつ正再帰なので定常分布 $\pi = (1/2, 1/2)$ は一意に存在するが、非周期性を欠くため $P_A^n$ は収束せず極限分布が存在しない。また既約でない $P_B$ では、$(1, 0, 0, 0)$ も $(0, 0, 0, 1)$ も、さらにそれらの凸結合 $(c, 0, 0, 1-c)$（$0 \le c \le 1$）もすべて定常分布となり、一意性が崩れる。定常分布の存在と、極限分布の存在は別の概念なので混同してはならない。</p>
+
+<div id="fig-ch14"></div>
+<h2>詳細釣り合い条件と時間反転の対称性</h2>
+<p>状態数が多くなると、連立方程式 $\pi P = \pi$ を直接解く計算は急速に重くなる。ところが、物理の熱平衡や待ち行列のモデルのように、任意の2状態 $i, j$ の間で「$i$ から $j$ へ流れる確率流量」と「$j$ から $i$ へ戻る確率流量」が個別に釣り合う場合がある。すなわち、確率分布 $\pi$ がすべての $i, j \in S$ に対して</p>
+<p>$$\pi_i p_{ij} = \pi_j p_{ji}$$</p>
+<p>を満たすとき、これを<strong>詳細釣り合い条件</strong>と呼び、この条件を満たすマルコフ連鎖を可逆マルコフ連鎖という。</p>
+<p>詳細釣り合い条件が成り立つなら、$\pi$ は自動的に定常分布になる。証明は両辺を $i \in S$ について足し上げるだけで完了する。</p>
+<p>$$\sum_{i \in S} \pi_i p_{ij} = \sum_{i \in S} \pi_j p_{ji} = \pi_j \sum_{i \in S} p_{ji} = \pi_j \cdot 1 = \pi_j$$</p>
+<p>具体例として、状態 $0, 1, 2$ の間を隣り合う状態にだけ移動する次の推移確率行列を考える。</p>
+<p>$$P_C = \begin{pmatrix} 0.5 &amp; 0.5 &amp; 0 \\ 0.25 &amp; 0.5 &amp; 0.25 \\ 0 &amp; 0.5 &amp; 0.5 \end{pmatrix}$$</p>
+<p>隣接するペアだけで詳細釣り合い条件を書くと、$\pi_0 \times 0.5 = \pi_1 \times 0.25$ から $\pi_1 = 2\pi_0$、$\pi_1 \times 0.25 = \pi_2 \times 0.5$ から $\pi_2 = \frac{1}{2}\pi_1 = \pi_0$ が直ちに求まる。合計が $1$ となるように $\pi_0 + 2\pi_0 + \pi_0 = 1$ を解けば $\pi = (1/4, 1/2, 1/4)$ であり、連立一次方程式を掃き出すよりはるかに速い。</p>
+<p>注意すべき点として、詳細釣り合い条件は定常分布であるための十分条件であって必要条件ではない。たとえば3つの状態が時計回りに偏って循環する行列</p>
+<p>$$P_D = \begin{pmatrix} 0.2 &amp; 0.7 &amp; 0.1 \\ 0.1 &amp; 0.2 &amp; 0.7 \\ 0.7 &amp; 0.1 &amp; 0.2 \end{pmatrix}$$</p>
+<p>は列和もすべて $1$ なので、一様分布 $\pi = (1/3, 1/3, 1/3)$ が定常分布になる。しかし $\pi_0 p_{01} = \frac{1}{3} \times 0.7 = \frac{7}{30}$ であるのに対し、$\pi_1 p_{10} = \frac{1}{3} \times 0.1 = \frac{1}{30}$ となって一致しない。大域的な流入と流出の総和が釣り合っていても、個別のペアには正味の循環流が残っているからである。</p>
+<p>詳細釣り合い条件は、本書の後半で学ぶマルコフ連鎖モンテカルロ法（MCMC）において逆向きの使い方で活きてくる。ここまでは推移確率行列 $P$ が与えられて定常分布 $\pi$ を求めたが、ベイズ統計の事後分布計算では目標分布 $\pi$ が先に与えられ、$\pi$ を定常分布に持つような推移確率 $P$ を人工的に設計したい。そのとき、大域方程式 $\pi P = \pi$ を直接満たす $P$ を探すのは困難だが、局所的な詳細釣り合い条件 $\pi_i p_{ij} = \pi_j p_{ji}$ を満たすように採択確率を調整するメトロポリス・ヘイスティングス法なら容易に構成できるのである。</p>
+<h2>吸収マルコフ連鎖と破産確率の連立方程式</h2>
+<p>状態空間の中に1つ以上の吸収状態が存在し、どの状態から出発しても有限ステップ後に正の確率でいずれかの吸収状態へ到達できる連鎖を<strong>吸収マルコフ連鎖</strong>という。吸収マルコフ連鎖では、どの吸収状態にどれくらいの確率で吸収されるか（吸収確率）と、吸収されるまでに平均何ステップかかるか（平均吸収時間）が関心事となる。</p>
+<p>代表的な例であるギャンブラーの破産問題を計算しよう。所持金が $0$ 円になると破産して終了、$3$ 円に達すると目標達成で終了する賭けを考える。所持金が $1$ 円または $2$ 円のとき、1回の勝負ごとに確率 $p = 1/3$ で $1$ 円増え、確率 $q = 2/3$ で $1$ 円減るものとする。状態空間は $S = \{0, 1, 2, 3\}$ であり、$0$ と $3$ が吸収状態、$1$ と $2$ が一時状態である。</p>
+<p>まず、現在の所持金が $i$ 円のときに破産せず $3$ 円で終了する確率を $h_i$ とおく。境界条件は定義から $h_0 = 0$、$h_3 = 1$ である。状態 $1$ または $2$ にいるとき、1回勝負をした後の状態での条件付き期待値をとる手法（1ステップ先での条件付け）を適用すると、</p>
+<p>$$h_1 = \frac{1}{3} h_2 + \frac{2}{3} h_0 = \frac{1}{3} h_2$$</p>
+<p>$$h_2 = \frac{1}{3} h_3 + \frac{2}{3} h_1 = \frac{1}{3} + \frac{2}{3} h_1$$</p>
+<p>という連立方程式が立つ。第1式を第2式へ代入すれば $h_2 = \frac{1}{3} + \frac{2}{9} h_2$、すなわち $\frac{7}{9} h_2 = \frac{1}{3}$ より $h_2 = \frac{3}{7}$、そして $h_1 = \frac{1}{7}$ と求まる。もし勝敗が対称な $p = q = 1/2$ であれば $h_1 = \frac{1}{2} h_2$、$h_2 = \frac{1}{2} + \frac{1}{2} h_1$ を解いて $h_1 = 1/3$、$h_2 = 2/3$ となり、目標達成確率は初期所持金に比例する。対照的に $p = 1/3$ では不利な賭けであるため、所持金 $2$ 円から始めても達成確率は半分以下の $3/7$ にまで落ち込む。</p>
+<p>次に、所持金 $i$ 円から出発して終了（$0$ 円または $3$ 円への吸収）までに要する平均勝負回数 $m_i$ を求める。すでに吸収状態にいるなら追加回数は不要なので $m_0 = m_3 = 0$ である。一時状態 $i \in \{1, 2\}$ では、これから必ず1回勝負をした上で次の状態へ移るから、</p>
+<p>$$m_1 = 1 + \frac{1}{3} m_2 + \frac{2}{3} m_0 = 1 + \frac{1}{3} m_2$$</p>
+<p>$$m_2 = 1 + \frac{1}{3} m_3 + \frac{2}{3} m_1 = 1 + \frac{2}{3} m_1$$</p>
+<p>となる。第2式を第1式に代入すると $m_1 = 1 + \frac{1}{3}\left(1 + \frac{2}{3} m_1\right) = \frac{4}{3} + \frac{2}{9} m_1$ だから、$\frac{7}{9} m_1 = \frac{4}{3}$ より $m_1 = \frac{12}{7}$ 回、$m_2 = 1 + \frac{2}{3} \cdot \frac{12}{7} = \frac{15}{7}$ 回と求まる。</p>
+<p>この手順は行列でも統一的に表せる。一時状態どうしの推移確率をまとめた部分行列を $Q$、一時状態から吸収状態への推移確率をまとめた部分行列を $R$ として、推移確率行列を標準形</p>
+<p>$$P = \begin{pmatrix} Q &amp; R \\ O &amp; I \end{pmatrix}$$</p>
+<p>に並べ替える。$n$ 乗すると左上は $Q^n$ となり、一時状態に留まり続ける確率は $n \to \infty$ で $0$ に収束するため、級数 $\sum_{n=0}^{\infty} Q^n = (I - Q)^{-1}$ が収束する。この行列 $N = (I - Q)^{-1}$ を<strong>基本行列</strong>と呼ぶ。$(i, j)$ 成分 $N_{ij}$ は、一時状態 $i$ から出発して吸収されるまでに一時状態 $j$ を訪れる期待回数に等しい。</p>
+<p>先の破産問題で一時状態を $\{1, 2\}$、吸収状態を $\{0, 3\}$ の順に並べると、</p>
+<p>$$Q = \begin{pmatrix} 0 &amp; 1/3 \\ 2/3 &amp; 0 \end{pmatrix}, \qquad R = \begin{pmatrix} 2/3 &amp; 0 \\ 0 &amp; 1/3 \end{pmatrix}$$</p>
+<p>となる。$I - Q = \begin{pmatrix} 1 &amp; -1/3 \\ -2/3 &amp; 1 \end{pmatrix}$ の行列式は $1 - \frac{2}{9} = \frac{7}{9}$ だから、基本行列は</p>
+<p>$$N = (I - Q)^{-1} = \frac{9}{7} \begin{pmatrix} 1 &amp; 1/3 \\ 2/3 &amp; 1 \end{pmatrix} = \begin{pmatrix} 9/7 &amp; 3/7 \\ 6/7 &amp; 9/7 \end{pmatrix}$$</p>
+<p>である。各一時状態への滞在回数の合計が吸収までの平均ステップ数だから、$N$ の行和をとれば $m_1 = \frac{9}{7} + \frac{3}{7} = \frac{12}{7}$、$m_2 = \frac{6}{7} + \frac{9}{7} = \frac{15}{7}$ となり先の連立方程式の解と一致する。さらに吸収確率行列は $B = NR$ で与えられ、</p>
+<p>$$B = NR = \begin{pmatrix} 9/7 &amp; 3/7 \\ 6/7 &amp; 9/7 \end{pmatrix} \begin{pmatrix} 2/3 &amp; 0 \\ 0 &amp; 1/3 \end{pmatrix} = \begin{pmatrix} 6/7 &amp; 1/7 \\ 4/7 &amp; 3/7 \end{pmatrix}$$</p>
+<p>の第2列に状態 $3$ への吸収確率 $(1/7, 3/7)^T$ がそのまま現れる。連立方程式による1ステップ先条件付けと基本行列 $N = (I - Q)^{-1}$ は表裏一体の計算であり、状態数が2〜3個なら連立方程式で直接解くほうが素早く、一般論の見通しを立てるには行列表現が役立つ。</p>
+
+<div id="fig-ch14-b"></div>
+<h2>確認問題</h2>
+<h3>問題1</h3>
+<p>状態空間 $S = \{0, 1, 2\}$ を持つマルコフ連鎖の推移確率行列が次で与えられている。</p>
+<p>$$P = \begin{pmatrix} 0.6 &amp; 0.4 &amp; 0 \\ 0.2 &amp; 0.2 &amp; 0.6 \\ 0 &amp; 0.4 &amp; 0.6 \end{pmatrix}$$</p>
+<ol>
+<li>2ステップ推移確率 $p_{02}^{(2)}$ と $p_{11}^{(2)}$ を求めよ。</li>
+<li>このマルコフ連鎖は既約かつ非周期的であることを確認し、定常分布 $\pi = (\pi_0, \pi_1, \pi_2)$ を求めよ。</li>
+<li>このマルコフ連鎖が詳細釣り合い条件を満たすかどうかを確かめよ。</li>
+</ol>
+<h3>問題2</h3>
+<p>状態空間 $S = \{1, 2, 3, 4\}$ を持つマルコフ連鎖の推移確率行列が次で与えられている。</p>
+<p>$$P = \begin{pmatrix} 0 &amp; 1 &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; 0 &amp; 0 \\ 0.2 &amp; 0 &amp; 0.3 &amp; 0.5 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{pmatrix}$$</p>
+<ol>
+<li>連通類をすべて列挙し、この連鎖が既約であるかを述べよ。</li>
+<li>各状態 $1, 2, 3, 4$ について、一時状態か再帰状態かを分類し、それぞれの周期を求めよ。また吸収状態があれば指摘せよ。</li>
+<li>状態 $3$ から出発したとき、状態 $4$ に吸収される確率と、状態 $3$ を離れるまでの平均ステップ数を求めよ。</li>
+</ol>
+<h3>問題3</h3>
+<p>あるECサイトの利用者の行動を、状態 $1$（商品閲覧）、状態 $2$（カート追加）、状態 $0$（離脱）、状態 $3$（購入完了）の4状態マルコフ連鎖で表す。離脱と購入完了は吸収状態である。商品閲覧からは確率 $0.2$ で閲覧を続け、$0.5$ でカート追加へ進み、$0.3$ で離脱する。カート追加からは確率 $0.4$ で商品閲覧に戻り、$0.3$ で離脱し、$0.3$ で購入完了に至る。</p>
+<ol>
+<li>商品閲覧（状態 $1$）およびカート追加（状態 $2$）から始めた利用者が、最終的に購入完了（状態 $3$）に至る確率をそれぞれ求めよ。</li>
+<li>商品閲覧およびカート追加から始めた利用者が、離脱または購入完了に至るまでの平均ステップ数をそれぞれ求めよ。</li>
+</ol>
+<h2>確認問題の解答</h2>
+<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3>問題1の解答</h3>
+<ol>
+<li>チャップマン・コルモゴロフ方程式（行列積 $P^2$ の成分計算）より、
+$$p_{02}^{(2)} = p_{00}p_{02} + p_{01}p_{12} + p_{02}p_{22} = 0.6 \times 0 + 0.4 \times 0.6 + 0 \times 0.6 = 0.24$$
+$$p_{11}^{(2)} = p_{10}p_{01} + p_{11}p_{11} + p_{12}p_{21} = 0.2 \times 0.4 + 0.2 \times 0.2 + 0.6 \times 0.4 = 0.08 + 0.04 + 0.24 = 0.36$$</li>
+<li>$0 \to 1 \to 2$ および $2 \to 1 \to 0$ がいずれも正の確率で可能なので、全状態が1つの連通類を成し既約である。また対角成分 $p_{00} = 0.6 &gt; 0$ より自己ループがあるため非周期的である。定常分布 $\pi P = \pi$ は
+$$0.6\pi_0 + 0.2\pi_1 = \pi_0, \qquad 0.4\pi_0 + 0.2\pi_1 + 0.4\pi_2 = \pi_1, \qquad 0.6\pi_1 + 0.6\pi_2 = \pi_2$$
+となる。第1式から $0.4\pi_0 = 0.2\pi_1$ すなわち $\pi_0 = \frac{1}{2}\pi_1$、第3式から $0.6\pi_1 = 0.4\pi_2$ すなわち $\pi_2 = \frac{3}{2}\pi_1$ を得る。正規化条件 $\pi_0 + \pi_1 + \pi_2 = \left(\frac{1}{2} + 1 + \frac{3}{2}\right)\pi_1 = 3\pi_1 = 1$ より $\pi_1 = \frac{1}{3}$ となり、
+$$\pi = \left(\frac{1}{6},\ \frac{1}{3},\ \frac{1}{2}\right)$$
+が定常分布である。</li>
+<li>隣接ペアの積を比べると、
+$$\pi_0 p_{01} = \frac{1}{6} \times 0.4 = \frac{1}{15}, \qquad \pi_1 p_{10} = \frac{1}{3} \times 0.2 = \frac{1}{15}$$
+$$\pi_1 p_{12} = \frac{1}{3} \times 0.6 = \frac{1}{5}, \qquad \pi_2 p_{21} = \frac{1}{2} \times 0.4 = \frac{1}{5}$$
+であり、$\pi_0 p_{02} = \pi_2 p_{20} = 0$ も等しい。したがって詳細釣り合い条件を満たす可逆マルコフ連鎖である。</li>
+</ol>
+<h3>問題2の解答</h3>
+<ol>
+<li>$1 \leftrightarrow 2$ であるが、$\{1, 2\}$ からは外へ出られない。状態 $3$ は $1$ や $4$ へ行けるが戻る経路がない。状態 $4$ も外へ出られない。したがって連通類は $\{1, 2\}$、$\{3\}$、$\{4\}$ の3つであり、既約ではない。</li>
+<li>状態 $1$ と状態 $2$ は互いに行き来して確率 $1$ で戻るため再帰状態（正再帰）であり、偶数ステップでのみ戻るので周期は $d(1) = d(2) = 2$ となる。状態 $3$ は確率 $0.7$ で他の連通類へ移り二度と戻れないため一時状態であり、自己ループ $p_{33} = 0.3 &gt; 0$ を持つので周期は $d(3) = 1$ と定まる。状態 $4$ は $p_{44} = 1$ の吸収状態（したがって再帰状態）であり、周期は $d(4) = 1$ である。</li>
+<li>状態 $3$ から出発して状態 $4$ に吸収される確率を $h_3$ とする。1ステップ後に状態 $1$ へ行けば $4$ には到達できない（$h_1 = 0$）ので、
+$$h_3 = 0.2 \times 0 + 0.3 h_3 + 0.5 \times 1 \implies 0.7 h_3 = 0.5 \implies h_3 = \frac{5}{7}$$
+である。状態 $3$ を離れるまでのステップ数は、各ステップで確率 $0.3$ で留まり確率 $0.7$ で脱出する幾何分布に従うため、平均ステップ数は $1 / 0.7 = 10/7$ である（連立式 $m_3 = 1 + 0.3 m_3$ からも $0.7 m_3 = 1$ より $m_3 = 10/7$ を得る）。</li>
+</ol>
+<h3>問題3の解答</h3>
+<ol>
+<li>状態 $1, 2$ から購入完了（状態 $3$）に至る確率をそれぞれ $h_1, h_2$ とおく。境界条件は $h_0 = 0, h_3 = 1$ である。1ステップ先での条件付けにより、
+$$h_1 = 0.2 h_1 + 0.5 h_2 + 0.3 \times 0 \implies 0.8 h_1 = 0.5 h_2 \implies h_1 = \frac{5}{8} h_2$$
+$$h_2 = 0.4 h_1 + 0.3 \times 0 + 0.3 \times 1 = 0.4 h_1 + 0.3$$
+第1式を第2式に代入すると $h_2 = 0.4 \cdot \frac{5}{8} h_2 + 0.3 = 0.25 h_2 + 0.3$ より $0.75 h_2 = 0.3$、すなわち $h_2 = \frac{0.3}{0.75} = 0.4$（$2/5$）となる。よって $h_1 = \frac{5}{8} \times 0.4 = 0.25$（$1/4$）である。</li>
+<li>吸収までの平均ステップ数をそれぞれ $m_1, m_2$ とおくと、
+$$m_1 = 1 + 0.2 m_1 + 0.5 m_2 \implies 0.8 m_1 - 0.5 m_2 = 1$$
+$$m_2 = 1 + 0.4 m_1$$
+第2式を第1式に代入すると $0.8 m_1 - 0.5(1 + 0.4 m_1) = 1$ より $0.6 m_1 = 1.5$、すなわち $m_1 = 2.5$ ステップを得る。これより $m_2 = 1 + 0.4 \times 2.5 = 2.0$ ステップとなる。なお基本行列 $N = (I - Q)^{-1}$ を計算しても
+$$I - Q = \begin{pmatrix} 0.8 &amp; -0.5 \\ -0.4 &amp; 1 \end{pmatrix}, \qquad N = \frac{1}{0.6} \begin{pmatrix} 1 &amp; 0.5 \\ 0.4 &amp; 0.8 \end{pmatrix} = \begin{pmatrix} 5/3 &amp; 5/6 \\ 2/3 &amp; 4/3 \end{pmatrix}$$
+の行和から $m_1 = 15/6 = 2.5$、$m_2 = 6/3 = 2.0$ が直ちに確認できる。</li>
+</ol>
+<p><a href="13_nonparametric_methods.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="15_stochastic_processes.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="13_nonparametric_methods.html">← 第13章 ノンパラメトリック法</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="15_stochastic_processes.html">第15章 確率過程の基礎 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part2.js"></script>
+  <script src="../assets/fig_extra2.js"></script>
+</body>
+</html>

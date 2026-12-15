@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第15章 確率過程の基礎 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html" class="active">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第15章 確率過程の基礎</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch15-a">ポアソン過程の標本経路</a> <a href="#fig-ch15">M/M/1待ち行列の定常分布</a> <a href="#fig-ch15-b">ブラウン運動と√t包絡線</a></div>
+<p>前章では、1日後、2日後と離散的な時刻ごとに状態を追うマルコフ連鎖を扱った。しかし、コールセンターへの電話着信、コンビニエンスストアへの来店、株価の価格変動といった現象は、あらかじめ定められた時計の針の上だけで起きるわけではない。連続した時間軸 $t \ge 0$ のどの瞬間にも状態が変化しうる確率変数の族 $\{X(t)\}_{t \ge 0}$ を、連続時間の確率過程と呼ぶ。</p>
+<p>あるサポート窓口に、1時間あたり平均 $\lambda = 6$ 件の問い合わせ電話がランダムにかかってくるとする。時刻 $0$ から時刻 $t$（時間）までに届いた着信件数を $N(t)$ で表そう。時間区間 $[0, t]$ を $n$ 個の微小な区間（長さ $\Delta t = t/n$）に細分し、各小区間で互いに独立に確率 $p = \lambda \Delta t$ で1件の着信が起き、2件以上同時に起きる確率は無視できるほど小さいと仮定する。すると $N(t)$ は二項分布 $\mathrm{Bin}(n, \lambda t/n)$ に従うから、分割数 $n \to \infty$ の極限をとれば、二項分布のポアソン近似より</p>
+<p>$$P(N(t) = k) = \lim_{n \to \infty} \binom{n}{k}\left(\frac{\lambda t}{n}\right)^k \left(1 - \frac{\lambda t}{n}\right)^{n-k} = \frac{(\lambda t)^k}{k!} e^{-\lambda t} \qquad (k = 0, 1, 2, \dots)$$</p>
+<p>が導かれる。この極限操作を公理として整えたものが、連続時間確率過程の出発点となるポアソン過程である。</p>
+<h2>連続時間の事象を数えるポアソン過程</h2>
+<p>時刻 $0$ から $t$ までの事象の生起回数を数える確率過程 $\{N(t)\}_{t \ge 0}$ が、次の条件を満たすとき、到着率（強度）$\lambda &gt; 0$ の<strong>ポアソン過程</strong>と呼ぶ。</p>
+<ol>
+<li>$N(0) = 0$ である。</li>
+<li>互いに重ならない任意の時間区間における増分は互いに独立である（独立増分性）。たとえば $0 \le t_1 &lt; t_2 \le t_3 &lt; t_4$ ならば $N(t_2) - N(t_1)$ と $N(t_4) - N(t_3)$ は独立となる。</li>
+<li>任意の $s \ge 0, t &gt; 0$ に対して、増分 $N(s + t) - N(s)$ の分布は区間の長さ $t$ のみに依存し、開始時刻 $s$ によらない（定常増分性）。</li>
+<li>微小時間 $h &gt; 0$ の間に事象が1回起きる確率は $\lambda h + o(h)$、2回以上起きる確率は $o(h)$ である。ここで $o(h)$ は $h \to 0$ のとき $o(h)/h \to 0$ となる高位の無限小を表す。</li>
+</ol>
+<p>条件4から、微小時間 $h$ に事象が0回起きる確率は $1 - \lambda h + o(h)$ である。時刻 $t + h$ までに事象が0回である確率 $P_0(t+h) = P(N(t+h)=0)$ を、独立増分性と定常増分性を使って分解してみよう。</p>
+<p>$$P_0(t+h) = P(N(t) = 0) P(N(t+h) - N(t) = 0) = P_0(t)\{1 - \lambda h + o(h)\}$$</p>
+<p>両辺から $P_0(t)$ を引いて $h$ で割り、$h \to 0$ とすると微分方程式 $P_0'(t) = -\lambda P_0(t)$ を得る。初期条件 $P_0(0) = 1$ のもとで解けば $P_0(t) = e^{-\lambda t}$ となる。同様に $k \ge 1$ に対しても $P_k'(t) = -\lambda P_k(t) + \lambda P_{k-1}(t)$ が立ち、帰納的に $N(t) \sim \mathrm{Po}(\lambda t)$ が証明される。先のコールセンターの例（$\lambda = 6$ 件/時間）で30分間（$t = 0.5$）に着信がちょうど2件である確率は、$\lambda t = 3$ より $e^{-3} \cdot 3^2 / 2! = 4.5 e^{-3} \approx 0.224$ となる。</p>
+
+<div id="fig-ch15-a"></div>
+<h2>到着間隔の分布とポアソン過程の合成と分解</h2>
+<p>事象の個数 $N(t)$ から視点を移し、事象が起きるまでの「待ち時間」に注目する。最初の事象が起きる時刻を $T_1$ とおくと、「時刻 $t$ よりも後に初めて到着する」という事象は「時刻 $t$ までの到着件数が $0$ 件である」という事象と完全に同値である。</p>
+<p>$$P(T_1 &gt; t) = P(N(t) = 0) = e^{-\lambda t}$$</p>
+<p>したがって分布関数は $F_{T_1}(t) = 1 - e^{-\lambda t}$（$t \ge 0$）、確率密度関数は $f_{T_1}(t) = \lambda e^{-\lambda t}$ となり、第1到着時刻 $T_1$ はパラメータ $\lambda$ の指数分布 $\mathrm{Exp}(\lambda)$ に従う。さらにポアソン過程の独立増分性と定常増分性により、1番目から2番目までの到着間隔 $T_2$、2番目から3番目までの間隔 $T_3$ も互いに独立に同じ $\mathrm{Exp}(\lambda)$ に従う。指数分布は $P(T_1 &gt; s + t \mid T_1 &gt; s) = P(T_1 &gt; t)$ という無記憶性を持つため、すでにどれだけ待っていても次の到着までの残り時間分布は変わらない。</p>
+<p>では、$k$ 番目の事象が到着する時刻 $S_k = T_1 + T_2 + \dots + T_k$ はどのような分布に従うか。「時刻 $t$ までに $k$ 番目が到着している」ことは「時刻 $t$ までの到着件数が $k$ 件以上である」ことと同値なので、</p>
+<p>$$F_{S_k}(t) = P(S_k \le t) = P(N(t) \ge k) = 1 - \sum_{j=0}^{k-1} \frac{(\lambda t)^j}{j!} e^{-\lambda t}$$</p>
+<p>が成り立つ。両辺を $t$ で微分すると、隣接する項が次々と打ち消し合い、最後の項だけが残る。</p>
+<p>$$f_{S_k}(t) = \frac{d}{dt} F_{S_k}(t) = -\sum_{j=0}^{k-1} \left\{ \frac{\lambda (\lambda t)^{j-1}}{(j-1)!} - \frac{\lambda (\lambda t)^j}{j!} \right\} e^{-\lambda t} = \frac{\lambda^k t^{k-1}}{(k-1)!} e^{-\lambda t} \qquad (t &gt; 0)$$</p>
+<p>これは形状母数 $k$、尺度母数 $1/\lambda$（レート母数 $\lambda$）のガンマ分布 $\mathrm{Ga}(k, \lambda)$（整数 $k$ のときはアーラン分布とも呼ぶ）の密度関数にほかならない。期待値は $E[S_k] = k/\lambda$、分散は $\mathrm{Var}(S_k) = k/\lambda^2$ である。</p>
+<p>ポアソン過程には応用上きわめて便利な2つの操作がある。第1は<strong>重ね合わせ</strong>（合成）である。強度 $\lambda_1$ のポアソン過程 $N_1(t)$ と、それとは独立な強度 $\lambda_2$ のポアソン過程 $N_2(t)$ を合算した過程 $N(t) = N_1(t) + N_2(t)$ は、ポアソン分布の再生性および独立増分性の保存から、強度 $\lambda_1 + \lambda_2$ のポアソン過程になる。</p>
+<p>第2は<strong>分岐</strong>（分解）である。強度 $\lambda$ のポアソン過程に従って到着する各事象を、他の事象とは独立に確率 $p$ で種別A、確率 $1 - p$ で種別Bに振り分けるとする。時刻 $t$ までの種別Aの件数を $N_A(t)$、種別Bの件数を $N_B(t)$ とおくと、同時確率は</p>
+<p>$$P(N_A(t) = j, N_B(t) = k) = P(N(t) = j + k) \binom{j+k}{j} p^j (1-p)^k = \frac{(\lambda t)^{j+k}}{(j+k)!} e^{-\lambda t} \frac{(j+k)!}{j! k!} p^j (1-p)^k$$</p>
+<p>と展開できる。$e^{-\lambda t} = e^{-p\lambda t} e^{-(1-p)\lambda t}$ と分ければ、</p>
+<p>$$P(N_A(t) = j, N_B(t) = k) = \left\{\frac{(p\lambda t)^j}{j!} e^{-p\lambda t}\right\} \left\{\frac{((1-p)\lambda t)^k}{k!} e^{-(1-p)\lambda t}\right\}$$</p>
+<p>と2つの積に因数分解される。すなわち $N_A(t)$ と $N_B(t)$ は、それぞれ強度 $p\lambda$ と $(1-p)\lambda$ を持つ「互いに独立な」ポアソン過程になる。たとえば1時間平均 $10$ 件の注文がポアソン過程で届き、そのうち $30\%$ が返品問い合わせであれば、返品問い合わせは強度 $3$ 件/時間、通常注文は強度 $7$ 件/時間の独立なポアソン過程として別個に解析できる。</p>
+<h2>出生死滅過程と連続時間の平衡方程式</h2>
+<p>ポアソン過程は値が増加する一方の過程だった。ここに「減少」の動きを加えると、店舗内の客数や個体群のサイズの変化を記述できる。状態空間 $S = \{0, 1, 2, \dots\}$ をとる連続時間マルコフ連鎖 $\{X(t)\}_{t \ge 0}$ のうち、微小時間 $h$ の間に状態が隣へ $1$ だけ増える（出生）か、$1$ だけ減る（死滅）かしか起きない過程を<strong>出生死滅過程</strong>という。状態 $n$ における推移確率は、出生率 $\lambda_n \ge 0$ と死滅率 $\mu_n \ge 0$（$\mu_0 = 0$）を用いて次のように与えられる。</p>
+<p>$$P(X(t+h) = n+1 \mid X(t) = n) = \lambda_n h + o(h)$$
+$$P(X(t+h) = n-1 \mid X(t) = n) = \mu_n h + o(h) \qquad (n \ge 1)$$
+$$P(X(t+h) = n \mid X(t) = n) = 1 - (\lambda_n + \mu_n)h + o(h)$$</p>
+<p>時刻 $t$ に状態 $n$ にいる確率を $p_n(t) = P(X(t) = n)$ とし、十分長い時間が経って状態確率が時刻によらない定常状態 $\pi_n = \lim_{t \to \infty} p_n(t)$ に落ち着いたとする。離散時間マルコフ連鎖の詳細釣り合い条件とまったく同じ発想で、状態 $n$ と状態 $n+1$ の境界をまたぐ単位時間あたりの確率流量が左右で釣り合わなければならない。</p>
+<p>$$\lambda_n \pi_n = \mu_{n+1} \pi_{n+1} \qquad (n = 0, 1, 2, \dots)$$</p>
+<p>この平衡方程式を $n = 0$ から順に繰り返し適用すると、すべての $\pi_n$ が $\pi_0$ の定数倍で表せる。</p>
+<p>$$\pi_1 = \frac{\lambda_0}{\mu_1} \pi_0, \qquad \pi_2 = \frac{\lambda_1}{\mu_2} \pi_1 = \frac{\lambda_0 \lambda_1}{\mu_1 \mu_2} \pi_0, \qquad \pi_n = \frac{\lambda_0 \lambda_1 \cdots \lambda_{n-1}}{\mu_1 \mu_2 \cdots \mu_n} \pi_0$$</p>
+<p>全確率の和が $1$ である条件 $\sum_{n=0}^{\infty} \pi_n = 1$ より、係数の無限級数 $C = 1 + \sum_{n=1}^{\infty} \frac{\lambda_0 \cdots \lambda_{n-1}}{\mu_1 \cdots \mu_n}$ が有限値に収束するときに限り定常分布が存在し、$\pi_0 = 1/C$ と一意に決まる。</p>
+<h2>窓口の混雑を測る待ち行列モデル</h2>
+<p>出生死滅過程の最も有名な応用が待ち行列理論である。ケンドールの記号 $A/B/s$ は、到着間隔分布 $A$、サービス時間分布 $B$、窓口数 $s$ を表す。$M$ はマルコフ性（無記憶性）すなわちポアソン到着または指数サービス時間を意味する。</p>
+<p>まず、客が到着率 $\lambda$ のポアソン過程で来店し、窓口が $1$ つだけで、1人あたりの対応時間が平均 $1/\mu$ の指数分布 $\mathrm{Exp}(\mu)$ に従う $M/M/1$ モデルを解こう。これは出生死滅過程においてすべての $n$ で $\lambda_n = \lambda$、$n \ge 1$ で $\mu_n = \mu$ とおいた特別の場合である。比 $\rho = \lambda / \mu$ を<strong>トラフィック密度</strong>（窓口利用率）と呼ぶ。平衡方程式から $\pi_n = \rho^n \pi_0$ となるため、級数 $\sum_{n=0}^{\infty} \rho^n$ が収束するための条件は $\rho &lt; 1$（到着率が処理率を下回ること）である。このとき $\sum_{n=0}^{\infty} \rho^n = \frac{1}{1-\rho}$ だから、定常状態における系内人数 $N$（待ち客と対応中の客の合計）の確率分布は幾何分布になる。</p>
+<p>$$\pi_n = (1 - \rho)\rho^n \qquad (n = 0, 1, 2, \dots)$$</p>
+<p>定常状態での平均系内人数 $L = E[N]$ は、等比級数の微分公式 $\sum_{n=1}^{\infty} n \rho^{n-1} = \frac{1}{(1-\rho)^2}$ を用いて次のように計算できる。</p>
+<p>$$L = \sum_{n=0}^{\infty} n (1 - \rho)\rho^n = (1 - \rho)\rho \sum_{n=1}^{\infty} n \rho^{n-1} = \frac{\rho}{1 - \rho}$$</p>
+<p>また窓口に並んでいる（まだ対応が始まっていない）平均待ち人数 $L_q$ は、$n \ge 1$ のとき待ち人数が $n - 1$ 人であることから、</p>
+<p>$$L_q = \sum_{n=1}^{\infty} (n - 1)\pi_n = L - (1 - \pi_0) = \frac{\rho}{1 - \rho} - \rho = \frac{\rho^2}{1 - \rho}$$</p>
+<p>と求まる。ここで、待ち行列の機種を問わず幅広い定常システムで成り立つ<strong>リトルの公式</strong>を導入する。平均到着率を $\lambda$、系内平均人数を $L$、客1人あたりの平均系内滞在時間（待ち時間＋サービス時間）を $W$ とするとき、</p>
+<p>$$L = \lambda W, \qquad L_q = \lambda W_q$$</p>
+<p>が成立する（$W_q$ は平均待ち時間）。客が1人滞在している間に平均 $\lambda W$ 人の後続客が到着し、定常状態ではそれがそのまま平均系内人数 $L$ に一致するという保存則である。リトルの公式を $M/M/1$ の結果に当てはめると、</p>
+<p>$$W = \frac{L}{\lambda} = \frac{\rho}{\lambda(1-\rho)} = \frac{1}{\mu - \lambda}, \qquad W_q = \frac{L_q}{\lambda} = \frac{\rho}{\mu - \lambda} = W - \frac{1}{\mu}$$</p>
+<p>が得られる。具体的な数値で確かめてみよう。1時間あたり平均 $\lambda = 4$ 人の客が来店し、1人の熟練スタッフが平均 $10$ 分（$\mu = 6$ 人/時間）で対応する窓口を考える。$\rho = 4/6 = 2/3 &lt; 1$ だから定常状態が存在し、</p>
+<p>$$L = \frac{2/3}{1 - 2/3} = 2\ \text{人}, \qquad L_q = \frac{4/9}{1/3} = \frac{4}{3}\ \text{人}, \qquad W = \frac{1}{6 - 4} = 0.5\ \text{時間（30分）}, \qquad W_q = \frac{2/3}{2} = \frac{1}{3}\ \text{時間（20分）}$$</p>
+<p>となる。平均処理時間は $10$ 分なのに、窓口が $2/3$ の割合で埋まっているだけで客は平均 $20$ 分も待たされ、合計 $30$ 分店内に滞在することになる。</p>
+<p>次に、同じ来店率 $\lambda = 4$ 人/時間に対し、処理速度が半分のスタッフ（平均 $20$ 分、$\mu = 3$ 人/時間）を $s = 2$ 人配置する $M/M/2$ モデルと比較してみよう。一般に窓口が $s$ 個ある $M/M/s$ モデルでは、系内人数 $n$ が $s$ 人未満なら稼働中の窓口は $n$ 個なので死滅率は $\mu_n = n\mu$、$n \ge s$ なら全窓口が稼働しているので $\mu_n = s\mu$ となる。$a = \lambda/\mu$、窓口1つあたりの利用率を $\rho = \lambda/(s\mu) = a/s &lt; 1$ とおけば、平衡方程式より</p>
+<p>$$\pi_n = \begin{cases} \dfrac{a^n}{n!} \pi_0 &amp; (0 \le n &lt; s) \\[8pt] \dfrac{a^n}{s!\, s^{n-s}} \pi_0 = \dfrac{a^s}{s!} \rho^{n-s} \pi_0 &amp; (n \ge s) \end{cases}$$</p>
+<p>となる。全確率の和が $1$ という条件から、$\pi_0$ は</p>
+<p>$$\pi_0 = \left( \sum_{n=0}^{s-1} \frac{a^n}{n!} + \frac{a^s}{s!(1 - \rho)} \right)^{-1}$$</p>
+<p>と決まる。また到着した客が空き窓口を見つけられず待たされる確率 $P(\text{待ち発生}) = \sum_{n=s}^{\infty} \pi_n = \frac{a^s}{s!(1-\rho)}\pi_0$（アーランのC公式）を用いると、平均待ち人数と平均系内人数は</p>
+<p>$$L_q = \sum_{n=s}^{\infty} (n - s)\pi_n = \frac{a^s \rho}{s!(1-\rho)^2}\pi_0 = P(\text{待ち発生})\frac{\rho}{1-\rho}, \qquad L = L_q + a$$</p>
+<p>で計算できる。先の $s = 2, \lambda = 4, \mu = 3$ の例では $a = 4/3$、$\rho = 2/3$ である。順番に代入すると、</p>
+<p>$$\pi_0 = \left(1 + \frac{4}{3} + \frac{(4/3)^2}{2 \cdot (1/3)}\right)^{-1} = \left(1 + \frac{4}{3} + \frac{8}{3}\right)^{-1} = \frac{1}{5}$$</p>
+<p>$$P(\text{待ち発生}) = \frac{8}{3} \times \frac{1}{5} = \frac{8}{15}, \qquad L_q = \frac{8}{15} \cdot \frac{2/3}{1/3} = \frac{16}{15}\ \text{人}, \qquad L = \frac{16}{15} + \frac{4}{3} = \frac{12}{5} = 2.4\ \text{人}$$</p>
+<p>リトルの公式で時間に直せば、平均待ち時間 $W_q = L_q / 4 = 4/15$ 時間（$16$ 分）、平均滞在時間 $W = L / 4 = 3/5$ 時間（$36$ 分）となる。1人の高速スタッフ（$M/M/1$）と2人の半速スタッフ（$M/M/2$）は総処理能力 $s\mu = 6$ 人/時間が同じだが、2人窓口のほうが「待ち時間 $W_q$」は $20$ 分から $16$ 分へ短くなる一方、対応自体に $20$ 分かかるため「総滞在時間 $W$」は $30$ 分から $36$ 分へ延びるという違いがくっきり表れる。</p>
+
+<div id="fig-ch15"></div>
+<h2>ランダムウォークの極限としてのブラウン運動</h2>
+<p>ここまでの過程は、状態が $0, 1, 2, \dots$ と整数値をとって飛び飛びに変化していた。今度は、時間だけでなく状態も連続的に揺れ動く過程を考える。</p>
+<p>時刻を微小幅 $\Delta t$ ごとに刻み、各ステップで独立に確率 $1/2$ で $+\Delta x$、確率 $1/2$ で $-\Delta x$ だけ移動する1次元対称ランダムウォークを考える。時刻 $t$ までのステップ数は $n = \lfloor t / \Delta t \rfloor$ 回だから、時刻 $t$ での位置 $S(t)$ の期待値は $0$、分散は $n (\Delta x)^2 \approx t (\Delta x)^2 / \Delta t$ となる。もし歩幅を $\Delta x = \Delta t$ と選べば $\Delta t \to 0$ で分散が $0$ に潰れてしまい、逆に $\Delta x$ が大きすぎれば分散が発散してしまう。分散が時刻 $t$ に等しい非自明な極限を残すためには、歩幅を時間の平方根に比例する $\Delta x = \sqrt{\Delta t}$ に設定する必要がある。すると中心極限定理によって、$\Delta t \to 0$ の極限で $S(t)$ は平均 $0$、分散 $t$ の正規分布 $N(0, t)$ に近づく。</p>
+<p>この極限として得られる連続時間・連続状態の確率過程 $\{B(t)\}_{t \ge 0}$ が<strong>標準ブラウン運動</strong>（ウィーナー過程）である。標準ブラウン運動は次の4つの性質で定義される。</p>
+<ol>
+<li>$B(0) = 0$ である。</li>
+<li>互いに重ならない時間区間における増分は互いに独立である（独立増分性）。</li>
+<li>任意の $0 \le s &lt; t$ に対して、増分 $B(t) - B(s)$ は正規分布 $N(0, t - s)$ に従う（定常かつ正規な増分）。</li>
+<li>標本経路 $t \mapsto B(t)$ は確率 $1$ で連続である。</li>
+</ol>
+<p>性質2と3から、2つの時刻 $s, t \ge 0$ の共分散を簡単に導出できる。一般性を失わず $s \le t$ として $B(t) = B(s) + \{B(t) - B(s)\}$ と分解すると、$B(s)$ と $B(t) - B(s)$ は独立で期待値がいずれも $0$ なので、</p>
+<p>$$\mathrm{Cov}(B(s), B(t)) = E[B(s)\{B(s) + (B(t) - B(s))\}] = E[B(s)^2] + E[B(s)]E[B(t) - B(s)] = s$$</p>
+<p>となる。$s &gt; t$ の場合も対称に $t$ となるから、任意の $s, t \ge 0$ に対して</p>
+<p>$$\mathrm{Cov}(B(s), B(t)) = \min(s, t)$$</p>
+<p>が成り立つ。また標準ブラウン運動の標本経路は連続であるにもかかわらず、微小時間 $h$ における増分の標準偏差が $\sqrt{h}$ のオーダーであるため、差分商 $\{B(t+h) - B(t)\}/h$ の標準偏差は $1/\sqrt{h} \to \infty$ となって発散する。すなわちブラウン運動の経路は「どこでも連続だが、確率 $1$ で至る所微分不可能」という激しいギザギザを持つ。なお定数 $\mu$ と $\sigma &gt; 0$ を用いて $X(t) = \mu t + \sigma B(t)$ とした過程はドリフト付きブラウン運動と呼ばれ、金融工学における株価モデル（幾何ブラウン運動 $S(t) = S_0 \exp(\mu t + \sigma B(t))$）の基礎になっている。</p>
+
+<div id="fig-ch15-b"></div>
+<h2>公正な賭けを表すマルチンゲール</h2>
+<p>コイン投げで勝てば $+1$ 円、負ければ $-1$ 円という公正な賭けを繰り返すとき、時刻 $n$ までの累積所持金を $M_n$ とする。現在の所持金と過去の勝敗履歴をすべて知っていたとしても、次の時刻 $n+1$ の所持金の条件付き期待値は現在の所持金 $M_n$ に等しい。この「将来に偏り（有利も不利も）がない」という性質を一般化した確率過程が<strong>マルチンゲール</strong>である。</p>
+<p>時刻 $n$ までに観測されたすべての情報を $\mathcal{F}_n$（たとえば $X_0, X_1, \dots, X_n$ の履歴）で表す。確率過程 $\{M_n\}_{n \ge 0}$ が各 $n$ について $E[|M_n|] &lt; \infty$ かつ</p>
+<p>$$E[M_{n+1} \mid \mathcal{F}_n] = M_n$$</p>
+<p>を満たすとき、$\{M_n\}$ をマルチンゲールと呼ぶ。連続時間では任意の $0 \le s &lt; t$ に対して $E[M(t) \mid \mathcal{F}_s] = M(s)$ と定義される。条件付き期待値の反復則から、マルチンゲールでは任意の $n$ について $E[M_n] = E[M_0]$ と期待値が常に一定に保たれる。なお、$E[M_{n+1} \mid \mathcal{F}_n] \ge M_n$ なら劣マルチンゲール（上昇傾向）、$E[M_{n+1} \mid \mathcal{F}_n] \le M_n$ なら優マルチンゲール（下降傾向）という。</p>
+<p>標準ブラウン運動 $B(t)$ と、それから作られる過程 $Y(t) = B(t)^2 - t$ がいずれもマルチンゲールになることを直接確かめてみよう。$0 \le s &lt; t$ に対して増分 $\Delta B = B(t) - B(s)$ は $\mathcal{F}_s$ と独立で $E[\Delta B] = 0$、$E[(\Delta B)^2] = t - s$ である。まず $B(t)$ については</p>
+<p>$$E[B(t) \mid \mathcal{F}_s] = E[B(s) + \Delta B \mid \mathcal{F}_s] = B(s) + E[\Delta B] = B(s)$$</p>
+<p>となりマルチンゲールである。次に $Y(t) = B(t)^2 - t$ を $B(t) = B(s) + \Delta B$ で展開すると、$B(s)$ は $\mathcal{F}_s$ のもとで既知（定数扱い）だから、</p>
+<p>$$E[B(t)^2 - t \mid \mathcal{F}_s] = E[B(s)^2 + 2 B(s)\Delta B + (\Delta B)^2 - t \mid \mathcal{F}_s] = B(s)^2 + 2 B(s) \cdot 0 + (t - s) - t = B(s)^2 - s$$</p>
+<p>となり、見事に $Y(s)$ に一致する。$B(t)^2$ 単体では時間とともに分散 $t$ だけ増える劣マルチンゲールだが、その増加分 $t$ を差し引くことで再び公正な過程に戻るのである。</p>
+<h2>世代を追う分岐過程と絶滅確率</h2>
+<p>最後に、離散時間の確率過程でありながらマルコフ連鎖の枠を超えて人口学や感染症の流行モデルで使われる<strong>分岐過程</strong>（ゴルトン・ワトソン過程）を扱う。</p>
+<p>時刻 $0$ に $Z_0 = 1$ 個の個体（たとえば1人の感染者、あるいは1個の細胞）が存在する。各個体は次の世代に互いに独立かつ同一の分布に従って $Y \in \{0, 1, 2, \dots\}$ 個の子孫を残して消滅する。子孫数の確率分布を $p_k = P(Y = k)$、その平均を $m = E[Y]$ とおくと、第 $n$ 世代の個体数 $Z_n$ から第 $n+1$ 世代の個体数 $Z_{n+1}$ は</p>
+<p>$$Z_{n+1} = \sum_{i=1}^{Z_n} Y_{n,i}$$</p>
+<p>で与えられる（$Z_n = 0$ なら $Z_{n+1} = 0$）。まず第 $n$ 世代の期待個体数を求める。$Z_n$ を与えたときの条件付き期待値は $E[Z_{n+1} \mid Z_n] = m Z_n$ だから、両辺の期待値をとって $E[Z_{n+1}] = m E[Z_n]$ を得る。$Z_0 = 1$ より帰納的に</p>
+<p>$$E[Z_n] = m^n$$</p>
+<p>である。平均子孫数 $m$ が $1$ より小さければ期待個体数は指数的に $0$ へ減衰し、$m &gt; 1$ なら指数的に増えていく。しかし $m &gt; 1$ であっても、運悪く最初の数世代で全員の子孫が $0$ になれば家系は途絶える。では、いずれかの世代で個体数が $0$ になる<strong>絶滅確率</strong> $q = P(\bigcup_{n=1}^{\infty} \{Z_n = 0\})$ はどう求まるか。</p>
+<p>ここで子孫数 $Y$ の確率母関数 $G(s) = E[s^Y] = \sum_{k=0}^{\infty} p_k s^k$（$0 \le s \le 1$）が強力な道具になる。第 $n$ 世代の個体数 $Z_n$ の確率母関数を $G_n(s) = E[s^{Z_n}]$ とおくと、$G_1(s) = G(s)$ である。$Z_{n+1} = \sum_{i=1}^{Z_n} Y_{n,i}$ に条件付き期待値の法則を適用すると、</p>
+<p>$$G_{n+1}(s) = E\left[E\left[s^{\sum_{i=1}^{Z_n} Y_{n,i}} \;\middle|\; Z_n\right]\right] = E\left[\{G(s)\}^{Z_n}\right] = G_n(G(s))$$</p>
+<p>という合成関数の関係が成り立つ。第 $n$ 世代までに絶滅している確率は $q_n = P(Z_n = 0) = G_n(0)$ であり、$q_1 = G(0) = p_0$、$q_2 = G(q_1)$、一般に $q_{n+1} = G(q_n)$ を満たす単調非減少列となる。$n \to \infty$ の極限 $q = \lim_{n \to \infty} q_n$ は、$G(s)$ の連続性から不動点方程式</p>
+<p>$$q = G(q)$$</p>
+<p>を満たす。$G(1) = 1$ なので $s = 1$ は常に解だが、$G(s)$ が $[0, 1]$ 上で単調増加かつ下に凸（$p_0 + p_1 &lt; 1$ のとき狭義凸）で $G'(1) = m$ であることから、グラフ $y = G(s)$ と直線 $y = s$ の交点の位置関係は $m$ の値で2通りに分かれる。</p>
+<ol>
+<li>$m \le 1$（ただし $p_1 = 1$ の自明な場合を除く）のとき、$G'(1) \le 1$ より $0 \le s &lt; 1$ で常に $G(s) &gt; s$ となるため、交点は $s = 1$ のみであり、絶滅確率は $q = 1$（必ず絶滅する）である。</li>
+<li>$m &gt; 1$ のとき、$G'(1) &gt; 1$ だから $s = 1$ の手前で曲線 $y = G(s)$ が直線 $y = s$ の下側へ潜り込み、区間 $[0, 1)$ 内にただ1つの交点を持つ。この最小の非負解が絶滅確率 $q &lt; 1$ となる。</li>
+</ol>
+<p>具体的な数値例で解いてみよう。1個体が残す子孫数が $0$ 個の確率 $p_0 = 1/4$、$1$ 個の確率 $p_1 = 1/4$、$2$ 個の確率 $p_2 = 1/2$ である分岐過程を考える。平均子孫数は $m = 0 \cdot \frac{1}{4} + 1 \cdot \frac{1}{4} + 2 \cdot \frac{1}{2} = \frac{5}{4} &gt; 1$ なので、絶滅せずに存続する確率が正に残る。確率母関数方程式 $G(s) = s$ を立てると、</p>
+<p>$$\frac{1}{4} + \frac{1}{4} s + \frac{1}{2} s^2 = s$$</p>
+<p>両辺に $4$ を掛けて整理すれば $2s^2 - 3s + 1 = 0$、因数分解して $(2s - 1)(s - 1) = 0$ を得る。したがって $0 \le s &lt; 1$ の解は $q = 1/2$ であり、平均子孫数が $1.25$ 人あっても、1個体から始めた家系は $50\%$ の確率で絶滅する。また初期個体数が $Z_0 = k$ 個であれば、$k$ 本の家系が互いに独立にすべて絶滅する必要があるので、絶滅確率は $q^k$（この例で $k = 3$ なら $(1/2)^3 = 1/8$）へと急激に下がる。</p>
+<h2>確認問題</h2>
+<h3>問題1</h3>
+<p>ある交差点を通過する車両は、1時間あたり平均 $\lambda = 12$ 台のポアソン過程に従う。通過車両のうち $25\%$ が大型車、$75\%$ が乗用車であり、車種は車両ごとに互いに独立であるとする。</p>
+<ol>
+<li>15分間に通過する大型車の台数がちょうど $1$ 台である確率を求めよ（$e$ を用いたままでよい）。</li>
+<li>ある時刻から観測を始め、2台目の大型車が通過するまでの待ち時間 $S_2$ の期待値と分散（単位は時間および分）を求めよ。</li>
+</ol>
+<h3>問題2</h3>
+<p>ある相談窓口に客が平均到着率 $\lambda = 6$ 人/時間のポアソン過程で来店する。窓口の対応時間は1人あたり平均 $10$ 分（$\mu = 6$ 人/時間）の指数分布に従うものとする。</p>
+<ol>
+<li>窓口が1つだけ（$M/M/1$）では定常状態が存在しない理由を述べよ。</li>
+<li>窓口を2つに増やした $M/M/2$ モデルにおいて、系内に客が0人である定常確率 $\pi_0$、来店した客が待たされる確率、平均待ち人数 $L_q$、平均系内人数 $L$、および平均待ち時間 $W_q$（分）と平均滞在時間 $W$（分）をそれぞれ求めよ。</li>
+</ol>
+<h3>問題3</h3>
+<ol>
+<li>標準ブラウン運動 $\{B(t)\}_{t \ge 0}$ について、$B(2) + B(5)$ の分布と、$\mathrm{Cov}(B(2), B(5) - B(1))$ を求めよ。</li>
+<li>初期個体数 $Z_0 = 1$ のゴルトン・ワトソン分岐過程において、1個体が次世代に残す子孫数 $Y$ の確率分布が $P(Y = 0) = 1/5$、$P(Y = 1) = 1/5$、$P(Y = 2) = 3/5$ で与えられている。第3世代の期待個体数 $E[Z_3]$ と、この分岐過程の絶滅確率 $q$ を求めよ。また初期個体数が $Z_0 = 2$ のときの絶滅確率を求めよ。</li>
+</ol>
+<h2>確認問題の解答</h2>
+<details class="answer-box"><summary>確認問題の解答と解説を表示する</summary><div class="answer-body"><h3>問題1の解答</h3>
+<ol>
+<li>ポアソン過程の分岐の性質より、大型車の通過は強度 $\lambda_A = 12 \times 0.25 = 3$ 台/時間のポアソン過程に従う。15分間は $t = 1/4$ 時間なので、この間の大型車通過台数は平均 $\lambda_A t = 3 \times \frac{1}{4} = \frac{3}{4}$ のポアソン分布に従う。よってちょうど $1$ 台である確率は
+$$P(N_A(1/4) = 1) = \frac{(3/4)^1}{1!} e^{-3/4} = \frac{3}{4} e^{-3/4}$$
+である。</li>
+<li>2台目の大型車が到着するまでの時間 $S_2$ は、形状母数 $k = 2$、レート母数 $\lambda_A = 3$ のガンマ分布 $\mathrm{Ga}(2, 3)$ に従う（独立な $\mathrm{Exp}(3)$ の2個の和）。したがって、
+$$E[S_2] = \frac{2}{3}\ \text{時間} = 40\ \text{分}, \qquad \mathrm{Var}(S_2) = \frac{2}{3^2} = \frac{2}{9}\ \text{時間}^2 = \frac{2}{9} \times 3600 = 800\ \text{分}^2$$
+となる。</li>
+</ol>
+<h3>問題2の解答</h3>
+<ol>
+<li>$M/M/1$ モデルではトラフィック密度が $\rho = \lambda / \mu = 6 / 6 = 1$ となる。定常分布が存在する条件 $\rho &lt; 1$ を満たさず、待ち行列が時間とともに際限なく延びていくため定常状態は存在しない。</li>
+<li>$s = 2, \lambda = 6, \mu = 6$ より、$a = \lambda / \mu = 1$、1窓口あたりの利用率は $\rho = a / s = 1/2 &lt; 1$ である。定常確率 $\pi_0$ は
+$$\pi_0 = \left(1 + a + \frac{a^2}{2!(1 - \rho)}\right)^{-1} = \left(1 + 1 + \frac{1}{2 \cdot (1/2)}\right)^{-1} = \frac{1}{3}$$
+となる。来店した客が待たされる確率は系内人数が $2$ 人以上の確率に等しく、
+$$P(\text{待ち発生}) = \frac{a^2}{2!(1 - \rho)} \pi_0 = 1 \times \frac{1}{3} = \frac{1}{3}$$
+である。これより平均待ち人数と平均系内人数は
+$$L_q = P(\text{待ち発生})\frac{\rho}{1 - \rho} = \frac{1}{3} \cdot \frac{1/2}{1/2} = \frac{1}{3}\ \text{人}, \qquad L = L_q + a = \frac{1}{3} + 1 = \frac{4}{3}\ \text{人}$$
+と求まる。リトルの公式より、
+$$W_q = \frac{L_q}{\lambda} = \frac{1/3}{6} = \frac{1}{18}\ \text{時間} = \frac{10}{3}\ \text{分（約3.33分）}$$
+$$W = \frac{L}{\lambda} = \frac{4/3}{6} = \frac{2}{9}\ \text{時間} = \frac{40}{3}\ \text{分（約13.33分）}$$
+となる（確かに $W = W_q + 1/\mu = \frac{10}{3} + 10 = \frac{40}{3}$ 分を満たしている）。</li>
+</ol>
+<h3>問題3の解答</h3>
+<ol>
+<li>$B(2)$ と $B(5)$ は結合正規分布に従うため、その線形結合 $B(2) + B(5)$ も正規分布に従う。平均は $E[B(2) + B(5)] = 0$ であり、分散は $\mathrm{Cov}(B(s), B(t)) = \min(s, t)$ を用いて
+$$\mathrm{Var}(B(2) + B(5)) = \mathrm{Var}(B(2)) + \mathrm{Var}(B(5)) + 2\mathrm{Cov}(B(2), B(5)) = 2 + 5 + 2 \times 2 = 11$$
+となるから、$B(2) + B(5) \sim N(0, 11)$ である。また共分散の双線形性より、
+$$\mathrm{Cov}(B(2), B(5) - B(1)) = \mathrm{Cov}(B(2), B(5)) - \mathrm{Cov}(B(2), B(1)) = \min(2, 5) - \min(2, 1) = 2 - 1 = 1$$
+である（$B(2) = B(1) + \{B(2)-B(1)\}$ と $B(5)-B(1) = \{B(2)-B(1)\} + \{B(5)-B(2)\}$ の重複区間 $[1, 2]$ の長さ $1$ に一致する）。</li>
+<li>平均子孫数は $m = 0 \cdot \frac{1}{5} + 1 \cdot \frac{1}{5} + 2 \cdot \frac{3}{5} = \frac{7}{5}$ だから、第3世代の期待個体数は
+$$E[Z_3] = m^3 = \left(\frac{7}{5}\right)^3 = \frac{343}{125} = 2.744$$
+である。$m &gt; 1$ なので絶滅確率 $q$ は $G(s) = s$ の区間 $[0, 1)$ 内の解として求まる。
+$$\frac{1}{5} + \frac{1}{5} s + \frac{3}{5} s^2 = s \implies 3s^2 - 4s + 1 = 0 \implies (3s - 1)(s - 1) = 0$$
+よって $Z_0 = 1$ のときの絶滅確率は $q = 1/3$ である。初期個体数が $Z_0 = 2$ のときは2系統が独立にどちらも絶滅する必要があるから、絶滅確率は $q^2 = (1/3)^2 = 1/9$ となる。</li>
+</ol>
+<p><a href="14_markov_chains.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="16_multiple_regression.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="14_markov_chains.html">← 第14章 マルコフ連鎖</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="16_multiple_regression.html">第16章 重回帰分析 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part2.js"></script>
+  <script src="../assets/fig_extra2.js"></script>
+</body>
+</html>

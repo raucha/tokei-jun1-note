@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第26章 その他の多変量解析手法 — 統計検定準1級 学習テキスト</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+</head>
+<body>
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-label="目次を開く">目次</button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <a class="sidebar-brand" href="../index.html">統計検定準1級 学習テキスト<small>全33章・100点のインタラクティブ図版</small></a>
+<div class="sidebar-group-title">付録・案内</div><ul class="sidebar-nav">
+<li><a href="../index.html">トップページ・目次</a></li>
+<li><a href="../appendix/overview_map.html">全体系統図と学習ルート</a></li>
+<li><a href="../appendix/formula_reference.html">公式と分布の早見表</a></li>
+<li><a href="../docs/anti_ai_writing_research.html">編集規範とAI臭さ対策</a></li>
+</ul>
+<div class="sidebar-group-title">第I部 確率と分布</div><ul class="sidebar-nav">
+<li><a href="../chapters/01_events_and_probability.html">第1章 事象と確率</a></li>
+<li><a href="../chapters/02_distributions_and_generating_functions.html">第2章 確率分布と母関数</a></li>
+<li><a href="../chapters/03_distribution_characteristics.html">第3章 分布の特性値</a></li>
+<li><a href="../chapters/04_transformation_of_variables.html">第4章 変数変換</a></li>
+<li><a href="../chapters/05_discrete_distributions.html">第5章 離散型分布</a></li>
+<li><a href="../chapters/06_continuous_and_sampling_distributions.html">第6章 連続型分布と標本分布</a></li>
+<li><a href="../chapters/07_limit_theorems_and_asymptotics.html">第7章 極限定理と漸近理論</a></li>
+</ul>
+<div class="sidebar-group-title">第II部 統計的推測</div><ul class="sidebar-nav">
+<li><a href="../chapters/08_estimation_basics.html">第8章 統計的推定の基礎</a></li>
+<li><a href="../chapters/09_interval_estimation.html">第9章 区間推定</a></li>
+<li><a href="../chapters/10_hypothesis_testing_basics.html">第10章 検定の基礎と検定法の導出</a></li>
+<li><a href="../chapters/11_normal_distribution_tests.html">第11章 正規分布に関する検定</a></li>
+<li><a href="../chapters/12_general_distribution_tests.html">第12章 一般の分布に関する検定法</a></li>
+<li><a href="../chapters/13_nonparametric_methods.html">第13章 ノンパラメトリック法</a></li>
+</ul>
+<div class="sidebar-group-title">第III部 確率過程</div><ul class="sidebar-nav">
+<li><a href="../chapters/14_markov_chains.html">第14章 マルコフ連鎖</a></li>
+<li><a href="../chapters/15_stochastic_processes.html">第15章 確率過程の基礎</a></li>
+</ul>
+<div class="sidebar-group-title">第IV部 回帰分析と実験計画</div><ul class="sidebar-nav">
+<li><a href="../chapters/16_multiple_regression.html">第16章 重回帰分析</a></li>
+<li><a href="../chapters/17_regression_diagnostics.html">第17章 回帰診断法</a></li>
+<li><a href="../chapters/18_qualitative_regression.html">第18章 質的回帰</a></li>
+<li><a href="../chapters/19_other_regression_methods.html">第19章 回帰分析その他</a></li>
+<li><a href="../chapters/20_anova_and_experimental_design.html">第20章 分散分析と実験計画法</a></li>
+<li><a href="../chapters/21_sampling_methods.html">第21章 標本調査法</a></li>
+</ul>
+<div class="sidebar-group-title">第V部 多変量解析</div><ul class="sidebar-nav">
+<li><a href="../chapters/22_principal_component_analysis.html">第22章 主成分分析</a></li>
+<li><a href="../chapters/23_discriminant_analysis.html">第23章 判別分析</a></li>
+<li><a href="../chapters/24_cluster_analysis.html">第24章 クラスター分析</a></li>
+<li><a href="../chapters/25_factor_analysis_and_graphical_models.html">第25章 因子分析とグラフィカルモデル</a></li>
+<li><a href="../chapters/26_other_multivariate_methods.html" class="active">第26章 その他の多変量解析手法</a></li>
+</ul>
+<div class="sidebar-group-title">第VI部 発展的モデリングと計算統計</div><ul class="sidebar-nav">
+<li><a href="../chapters/27_time_series_analysis.html">第27章 時系列解析</a></li>
+<li><a href="../chapters/28_contingency_tables.html">第28章 分割表</a></li>
+<li><a href="../chapters/29_incomplete_data.html">第29章 不完全データの統計処理</a></li>
+<li><a href="../chapters/30_model_selection.html">第30章 モデル選択</a></li>
+<li><a href="../chapters/31_bayesian_methods.html">第31章 ベイズ法</a></li>
+<li><a href="../chapters/32_simulation.html">第32章 シミュレーション</a></li>
+<li><a href="../chapters/33_causal_inference.html">第33章 統計的因果推論</a></li>
+</ul>
+    </aside>
+    <main class="main-wrap">
+      <article class="article">
+        <h1>第26章 その他の多変量解析手法</h1>
+<div class="fig-toc"><span class="fig-toc-label">この章の図版（3点）</span><a href="#fig-ch26-a">MDSによる距離からの配置復元</a> <a href="#fig-ch26">決定木の分割閾値とジニ</a> <a href="#fig-ch26-b">バギングの分散削減</a></div>
+<p>体力測定で、生徒ごとの筋力に関する2指標（握力 $X_1$、背筋力 $X_2$）と、持久力・柔軟性に関する2指標（持久走スコア $Y_1$、長座体前屈 $Y_2$）を記録したとする。個々のペアの相関係数は4つ得られるが、「筋力グループ全体」と「持久力・柔軟性グループ全体」の結びつきを最も強く引き出す合成指標を作れないだろうか。目的変数が1つであれば重回帰分析で説明変数の線形結合を作れば済むが、目的変数の側も複数になると、左右それぞれの合成変数を同時に最適化する必要がある。</p>
+<p>多変量データには、このような2組の変数群の関係だけでなく、対象間の距離表しか手元にないケース、カテゴリ変数のクロス集計表を地図のように描きたいケース、あるいは非線形な条件分岐で予測したいケースもある。これらは主成分分析や因子分析とは別の問いに答える手法であり、固有値分解・特異値分解・貪欲探索といった共通の数理基盤でつながっている。</p>
+<h2>2組の変数群をつなぐ正準相関分析</h2>
+<p>$p$ 次元の確率ベクトル $\mathbf{X} = (X_1, \dots, X_p)^\top$ と $q$ 次元の確率ベクトル $\mathbf{Y} = (Y_1, \dots, Y_q)^\top$ に対し、それぞれの線形結合 $u = \mathbf{a}^\top \mathbf{X}$ と $v = \mathbf{b}^\top \mathbf{Y}$ の相関係数 $\mathrm{Corr}(u, v)$ を最大化する手法を<strong>正準相関分析</strong>（CCA）と呼ぶ。平均はあらかじめ差し引いて $E[\mathbf{X}] = \mathbf{0}$、$E[\mathbf{Y}] = \mathbf{0}$ とし、共分散行列をブロック分割して表す。</p>
+<p>$$
+\mathrm{Cov}\begin{pmatrix} \mathbf{X} \\ \mathbf{Y} \end{pmatrix} = \begin{pmatrix} \Sigma_{XX} &amp; \Sigma_{XY} \\ \Sigma_{YX} &amp; \Sigma_{YY} \end{pmatrix}
+$$</p>
+<p>ここで $\Sigma_{YX} = \Sigma_{XY}^\top$ であり、$\Sigma_{XX}$ と $\Sigma_{YY}$ は正定値とする。合成変数 $u, v$ の分散と共分散はそれぞれ $\mathrm{Var}(u) = \mathbf{a}^\top \Sigma_{XX} \mathbf{a}$、$\mathrm{Var}(v) = \mathbf{b}^\top \Sigma_{YY} \mathbf{b}$、$\mathrm{Cov}(u, v) = \mathbf{a}^\top \Sigma_{XY} \mathbf{b}$ となる。相関係数は定数倍に対して不変なので、$\mathbf{a}^\top \Sigma_{XX} \mathbf{a} = 1$、$\mathbf{b}^\top \Sigma_{YY} \mathbf{b} = 1$ という制約のもとで $\mathbf{a}^\top \Sigma_{XY} \mathbf{b}$ を最大化すればよい。</p>
+<p>ラグランジュ乗数 $\lambda_1, \lambda_2$ を導入した目的関数は次のように書ける。</p>
+<p>$$
+L(\mathbf{a}, \mathbf{b}, \lambda_1, \lambda_2) = \mathbf{a}^\top \Sigma_{XY} \mathbf{b} - \frac{\lambda_1}{2}(\mathbf{a}^\top \Sigma_{XX} \mathbf{a} - 1) - \frac{\lambda_2}{2}(\mathbf{b}^\top \Sigma_{YY} \mathbf{b} - 1)
+$$</p>
+<p>$\mathbf{a}$ と $\mathbf{b}$ で偏微分して $\mathbf{0}$ とおくと、次の連立方程式が得られる。</p>
+<p>$$
+\Sigma_{XY} \mathbf{b} - \lambda_1 \Sigma_{XX} \mathbf{a} = \mathbf{0}, \qquad \Sigma_{YX} \mathbf{a} - \lambda_2 \Sigma_{YY} \mathbf{b} = \mathbf{0}
+$$</p>
+<p>第1式に左から $\mathbf{a}^\top$、第2式に左から $\mathbf{b}^\top$ を掛けると、制約条件より $\lambda_1 = \lambda_2 = \mathbf{a}^\top \Sigma_{XY} \mathbf{b}$ となる。この共通の値こそが求める相関係数 $\rho$ に等しい。$\rho &gt; 0$ のとき第2式から $\mathbf{b} = \frac{1}{\rho}\Sigma_{YY}^{-1}\Sigma_{YX}\mathbf{a}$ を得て、第1式に代入すると $\mathbf{a}$ に関する<strong>一般化固有値問題</strong>へ帰着する。</p>
+<p>$$
+\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}\mathbf{a} = \rho^2 \Sigma_{XX}\mathbf{a} \quad \Longleftrightarrow \quad \Sigma_{XX}^{-1}\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX}\mathbf{a} = \rho^2 \mathbf{a}
+$$</p>
+<p>この固有値 $\rho^2$ の非負平方根が<strong>正準相関係数</strong>であり、大きい順に $\rho_1 \ge \rho_2 \ge \dots \ge \rho_r$（$r = \min(p, q)$）だけ存在する。対応する合成変数 $(u_k, v_k)$ を第 $k$ 正準変量と呼び、異なる次数 $k \neq l$ の間では $\mathrm{Cov}(u_k, u_l) = \mathrm{Cov}(v_k, v_l) = \mathrm{Cov}(u_k, v_l) = 0$ が成り立つ。</p>
+<p>具体的な数値で解いてみよう。標準化された2変数群 $\mathbf{X} = (X_1, X_2)^\top$ と $\mathbf{Y} = (Y_1, Y_2)^\top$ の相関行列ブロックが次で与えられたとする。</p>
+<p>$$
+\Sigma_{XX} = \Sigma_{YY} = \begin{pmatrix} 1 &amp; 0.5 \\ 0.5 &amp; 1 \end{pmatrix}, \qquad \Sigma_{XY} = \begin{pmatrix} 0.7 &amp; 0.5 \\ 0.5 &amp; 0.7 \end{pmatrix}
+$$</p>
+<p>まず $\Sigma_{XX}$ の行列式は $1 - 0.25 = 0.75 = 3/4$ なので、逆行列は $\Sigma_{XX}^{-1} = \frac{4}{3}\begin{pmatrix} 1 &amp; -0.5 \\ -0.5 &amp; 1 \end{pmatrix}$ となる。これに $\Sigma_{XY}$ を掛けると、</p>
+<p>$$
+\Sigma_{XX}^{-1}\Sigma_{XY} = \frac{4}{3}\begin{pmatrix} 1 &amp; -0.5 \\ -0.5 &amp; 1 \end{pmatrix}\begin{pmatrix} 0.7 &amp; 0.5 \\ 0.5 &amp; 0.7 \end{pmatrix} = \frac{4}{3}\begin{pmatrix} 0.45 &amp; 0.15 \\ 0.15 &amp; 0.45 \end{pmatrix} = \begin{pmatrix} 0.6 &amp; 0.2 \\ 0.2 &amp; 0.6 \end{pmatrix}
+$$</p>
+<p>対称性より $\Sigma_{YY}^{-1}\Sigma_{YX}$ も同じ行列になるため、固有値を求めるべき行列はその2乗である。</p>
+<p>$$
+M = \Sigma_{XX}^{-1}\Sigma_{XY}\Sigma_{YY}^{-1}\Sigma_{YX} = \begin{pmatrix} 0.6 &amp; 0.2 \\ 0.2 &amp; 0.6 \end{pmatrix}^2 = \begin{pmatrix} 0.40 &amp; 0.24 \\ 0.24 &amp; 0.40 \end{pmatrix}
+$$</p>
+<p>$2\times 2$ 対称行列の対角成分が等しいとき、固有値は和と差から直ちに求まる。第1固有値は $\rho_1^2 = 0.40 + 0.24 = 0.64$、第2固有値は $\rho_2^2 = 0.40 - 0.24 = 0.16$ であり、正準相関係数は $\rho_1 = 0.8$、$\rho_2 = 0.4$ となる。$\rho_1^2 = 0.64$ の固有ベクトルは $(1, 1)^\top$ の定数倍だが、$\mathrm{Var}(u_1) = \mathbf{a}_1^\top \Sigma_{XX} \mathbf{a}_1 = c^2(1 + 1 + 2\cdot 0.5) = 3c^2 = 1$ より $c = 1/\sqrt{3}$ が定まる。対称性から $\mathbf{b}_1 = \frac{1}{\sqrt{3}}(1, 1)^\top$ となり、第1正準変量 $u_1 = \frac{X_1+X_2}{\sqrt{3}}$ と $v_1 = \frac{Y_1+Y_2}{\sqrt{3}}$ は元の個別の相関係数（最大 $0.7$）を上回る $0.8$ の相関を示す。第2正準変量は $(1, -1)^\top$ の方向で $\mathbf{a}_2^\top \Sigma_{XX}\mathbf{a}_2 = 1 + 1 - 1 = 1$ より $u_2 = X_1 - X_2$、$v_2 = Y_1 - Y_2$ となる。</p>
+<p>ここで $q = 1$、すなわち $\mathbf{Y}$ が1変数 $Y$ のみの場合を考えると、$\Sigma_{YY} = \sigma_Y^2$、$\Sigma_{XY} = \boldsymbol{\sigma}_{XY}$（$p\times 1$ ベクトル）となり、固有値方程式の右辺に対応するスカラー値が $\rho^2 = \frac{1}{\sigma_Y^2}\boldsymbol{\sigma}_{XY}^\top \Sigma_{XX}^{-1}\boldsymbol{\sigma}_{XY}$ に一致する。これは $Y$ を $\mathbf{X}$ に重回帰したときの決定係数 $R^2$ そのものであり、正準係数の方向 $\Sigma_{XX}^{-1}\boldsymbol{\sigma}_{XY}$ は重回帰係数ベクトル $\boldsymbol{\beta}$ に比例する。正準相関分析は重回帰分析を多変量目的変数へ自然に拡張した枠組みになっている。</p>
+<h2>距離行列から配置を復元する多次元尺度構成法</h2>
+<p>各地点の緯度経度は不明だが、3つの都市間の直線距離だけは測れていて、都市1と都市2が $8$、都市1と都市3が $5$、都市2と都市3が $5$ だとわかっているとする。この距離表だけから、3都市を平面上にどう配置すればよいか。このように、対象 $i, j$ 間の非類似度（距離）行列 $D = (d_{ij})$ のみから、距離関係をなるべく保つ低次元座標 $\mathbf{x}_1, \dots, \mathbf{x}_n \in \mathbb{R}^k$ を構成する手法を<strong>多次元尺度構成法</strong>（MDS）と呼ぶ。</p>
+<p>まず与えられた距離がユークリッド距離であるとみなす<strong>古典的MDS</strong>の仕組みを導こう。座標行列を $X = (\mathbf{x}_1, \dots, \mathbf{x}_n)^\top$（$n \times k$ 行列）とし、重心が原点にある（$\sum_{i=1}^n \mathbf{x}_i = \mathbf{0}$）と仮定する。2点間のユークリッド距離の2乗を内積で展開すると次の式を得る。</p>
+<p>$$
+d_{ij}^2 = \|\mathbf{x}_i - \mathbf{x}_j\|^2 = \|\mathbf{x}_i\|^2 + \|\mathbf{x}_j\|^2 - 2\mathbf{x}_i^\top \mathbf{x}_j
+$$</p>
+<p>$D^{(2)} = (d_{ij}^2)$ を距離2乗行列、$B = X X^\top$（$(i, j)$ 成分が $\mathbf{x}_i^\top \mathbf{x}_j$）を内積行列とする。$\mathbf{c} = (\|\mathbf{x}_1\|^2, \dots, \|\mathbf{x}_n\|^2)^\top$ と全成分が $1$ の列ベクトル $\mathbf{1}$ を用いれば、上の関係は行列で $D^{(2)} = \mathbf{c}\mathbf{1}^\top + \mathbf{1}\mathbf{c}^\top - 2B$ と書ける。</p>
+<p>ここで<strong>中心化行列</strong> $H = I_n - \frac{1}{n}\mathbf{1}\mathbf{1}^\top$ を考える。$H\mathbf{1} = \mathbf{0}$ かつ $\mathbf{1}^\top H = \mathbf{0}^\top$ を満たすため、$D^{(2)}$ の両側から $H$ を掛ける操作（二重中心化）を行うと、$\mathbf{c}\mathbf{1}^\top$ と $\mathbf{1}\mathbf{c}^\top$ の項がきれいに消える。さらに座標が中心化されているため $HX = X$、すなわち $HBH = B$ が成り立つ。したがって内積行列 $B$ は距離2乗行列のみから復元できる。</p>
+<p>$$
+B = -\frac{1}{2} H D^{(2)} H
+$$</p>
+<p>$B$ は実対称行列なので固有値分解 $B = V \Lambda V^\top$ が可能である。正の固有値を大きい順に $\lambda_1 \ge \dots \ge \lambda_k &gt; 0$、対応する正規直交固有ベクトルを $\mathbf{v}_1, \dots, \mathbf{v}_k$ とすれば、$X = (\sqrt{\lambda_1}\mathbf{v}_1, \dots, \sqrt{\lambda_k}\mathbf{v}_k)$ とおくことで $XX^\top = \sum_{m=1}^k \lambda_m \mathbf{v}_m \mathbf{v}_m^\top \approx B$ となる低次元座標が得られる。</p>
+<p>先の3都市の例（$d_{12}=8, d_{13}=5, d_{23}=5$）で二重中心化を手計算してみよう。距離2乗行列 $D^{(2)}$ は次のようになる。</p>
+<p>$$
+D^{(2)} = \begin{pmatrix} 0 &amp; 64 &amp; 25 \\ 64 &amp; 0 &amp; 25 \\ 25 &amp; 25 &amp; 0 \end{pmatrix}
+$$</p>
+<p>二重中心化 $B = -\frac{1}{2}HD^{(2)}H$ の成分計算は、各成分 $d_{ij}^2$ から「行平均」と「列平均」を引き、「全体平均」を足して $-\frac{1}{2}$ を掛ける操作に等しい。行平均（列平均も同じ）は第1行・第2行が $(0+64+25)/3 = 89/3$、第3行が $(25+25+0)/3 = 50/3$ であり、全体平均は $(89+89+50)/9 = 228/9 = 76/3$ である。よって各成分は次のように求まる。</p>
+<ul>
+<li>$b_{11} = b_{22} = -\frac{1}{2}\left(0 - \frac{89}{3} - \frac{89}{3} + \frac{76}{3}\right) = -\frac{1}{2}\left(-\frac{102}{3}\right) = 17$</li>
+<li>$b_{12} = -\frac{1}{2}\left(64 - \frac{89}{3} - \frac{89}{3} + \frac{76}{3}\right) = -\frac{1}{2}\left(\frac{90}{3}\right) = -15$</li>
+<li>$b_{13} = b_{23} = -\frac{1}{2}\left(25 - \frac{89}{3} - \frac{50}{3} + \frac{76}{3}\right) = -\frac{1}{2}\left(\frac{12}{3}\right) = -2$</li>
+<li>$b_{33} = -\frac{1}{2}\left(0 - \frac{50}{3} - \frac{50}{3} + \frac{76}{3}\right) = -\frac{1}{2}\left(-\frac{24}{3}\right) = 4$</li>
+</ul>
+<p>得られた内積行列 $B$ とその固有値分解を確認する。</p>
+<p>$$
+B = \begin{pmatrix} 17 &amp; -15 &amp; -2 \\ -15 &amp; 17 &amp; -2 \\ -2 &amp; -2 &amp; 4 \end{pmatrix}
+$$</p>
+<p>すべての行和が $0$ なので $\mathbf{v}_3 = \frac{1}{\sqrt{3}}(1, 1, 1)^\top$ は固有値 $\lambda_3 = 0$ の固有ベクトルである。残り2つの固有ベクトルは対称性から $\mathbf{v}_1 = \frac{1}{\sqrt{2}}(-1, 1, 0)^\top$ と $\mathbf{v}_2 = \frac{1}{\sqrt{6}}(-1, -1, 2)^\top$ に直交する。実際に掛けると $B\mathbf{v}_1 = 32\mathbf{v}_1$、$B\mathbf{v}_2 = 6\mathbf{v}_2$ となり、固有値は $\lambda_1 = 32$、$\lambda_2 = 6$ と決まる。</p>
+<p>したがって2次元座標は第1軸が $\sqrt{32}\mathbf{v}_1 = (-4, 4, 0)^\top$、第2軸が $\sqrt{6}\mathbf{v}_2 = (-1, -1, 2)^\top$ となり、3都市の座標は $(-4, -1)$、$(4, -1)$、$(0, 2)$ と復元される。2点間の距離を検算すると、都市1と都市2は $\sqrt{(4-(-4))^2 + 0^2} = 8$、都市1と都市3は $\sqrt{(0-(-4))^2 + (2-(-1))^2} = \sqrt{16+9} = 5$ となり、元の距離表が寸分違わず戻っている。なお座標の回転や鏡映は距離を変えないため、向きは一意ではない。</p>
+<p>古典的MDSは距離の数値そのものをユークリッド距離で再現しようとする計量MDSの一種である。しかしアンケートで「ブランド間の似ていなさを5段階で評定する」ような場合、数値の差に厳密な比例尺度の意味はなく、大小の順序だけが信頼できることが多い。そこで、復元座標間の距離 $\hat{d}_{ij} = \|\mathbf{x}_i - \mathbf{x}_j\|$ が元の非類似度 $d_{ij}$ の順序関係をなるべく保つように配置を反復探索する手法が<strong>非計量MDS</strong>である。適合の悪さは、単調変換された距離 $\tilde{d}_{ij}$ とのずれを測るクラスカルの<strong>ストレス値</strong>で評価する。</p>
+<p>$$
+S = \sqrt{\frac{\sum_{i &lt; j} (\hat{d}_{ij} - \tilde{d}_{ij})^2}{\sum_{i &lt; j} \hat{d}_{ij}^2}}
+$$</p>
+<p>ストレス値が $0$ に近いほど低次元空間への当てはまりが良いと判断する。</p>
+
+<div id="fig-ch26-a"></div>
+<h2>分割表を低次元に映す対応分析</h2>
+<p>数値データではなく、2つの質的変数から成る $I \times J$ 分割表 $N = (n_{ij})$ が与えられたとき、行カテゴリと列カテゴリの結びつきを2次元の散布図として可視化したい。たとえば次の表は、2つの年齢層（若年層・中高年層）の $n = 100$ 人に3種類の飲料（コーヒー・緑茶・紅茶）のうち最も好むものを尋ねた架空の集計結果である。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">年齢層</th>
+<th style="text-align:center">コーヒー</th>
+<th style="text-align:center">緑茶</th>
+<th style="text-align:center">紅茶</th>
+<th style="text-align:center">行和</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">若年層</td>
+<td style="text-align:center">40</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">50</td>
+</tr>
+<tr>
+<td style="text-align:left">中高年層</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">20</td>
+<td style="text-align:center">20</td>
+<td style="text-align:center">50</td>
+</tr>
+<tr>
+<td style="text-align:left">列和</td>
+<td style="text-align:center">50</td>
+<td style="text-align:center">25</td>
+<td style="text-align:center">25</td>
+<td style="text-align:center">100</td>
+</tr>
+</tbody>
+</table></div>
+<p>全度数 $n$ で割った相対度数行列を $P = (p_{ij}) = (n_{ij}/n)$、行周辺和ベクトルを $\mathbf{r} = (r_1, \dots, r_I)^\top$、列周辺和ベクトルを $\mathbf{c} = (c_1, \dots, c_J)^\top$ とおく。上の表では $\mathbf{r} = (0.5, 0.5)^\top$、$\mathbf{c} = (0.5, 0.25, 0.25)^\top$ である。</p>
+<p>各行をその行和で割った条件付き分布 $(p_{i1}/r_i, \dots, p_{iJ}/r_i)$ を<strong>行プロフィール</strong>と呼ぶ。若年層の行プロフィールは $(0.8, 0.1, 0.1)$、中高年層は $(0.2, 0.4, 0.4)$ である。もし年齢層と飲料が独立であれば、どちらの行プロフィールも列周辺比 $\mathbf{c} = (0.5, 0.25, 0.25)$ に一致するはずだ。独立性からのずれを測るため、行 $i$ と行 $i'$ のプロフィール間の<strong>カイ二乗距離</strong>を次のように定義する。</p>
+<p>$$
+d_{\chi^2}^2(i, i') = \sum_{j=1}^J \frac{1}{c_j} \left(\frac{p_{ij}}{r_i} - \frac{p_{i'j}}{r_{i'}}\right)^2
+$$</p>
+<p>通常のユークリッド距離と異なり、列の周辺比 $c_j$ で割る重みが付いている。これにより、もともと全体度数が少ない列カテゴリでの差が過小評価されず、しかも2つの同質なカテゴリを統合しても距離が変わらない（分布の等価性）という性質が保たれる。上の例で若年層と中高年層のカイ二乗距離の2乗を計算すると、</p>
+<p>$$
+d_{\chi^2}^2(1, 2) = \frac{(0.8 - 0.2)^2}{0.5} + \frac{(0.1 - 0.4)^2}{0.25} + \frac{(0.1 - 0.4)^2}{0.25} = \frac{0.36}{0.5} + \frac{0.09}{0.25} + \frac{0.09}{0.25} = 0.72 + 0.36 + 0.36 = 1.44
+$$</p>
+<p>となり、距離は $1.2$ である。</p>
+<p>このカイ二乗距離を低次元のユークリッド空間で近似するのが<strong>対応分析</strong>（コレスポンデンス分析）である。対角行列 $D_r = \mathrm{diag}(r_1, \dots, r_I)$、$D_c = \mathrm{diag}(c_1, \dots, c_J)$ を用いて、独立時の期待相対度数 $\mathbf{r}\mathbf{c}^\top$ からのずれを標準化した残差行列 $S$ を作る。</p>
+<p>$$
+S = D_r^{-1/2}(P - \mathbf{r}\mathbf{c}^\top)D_c^{-1/2}
+$$</p>
+<p>$(i, j)$ 成分は $s_{ij} = \frac{p_{ij} - r_i c_j}{\sqrt{r_i c_j}}$ となる。この $S$ を特異値分解 $S = U \Lambda V^\top$（$\Lambda = \mathrm{diag}(\lambda_1, \dots, \lambda_K)$、$K \le \min(I-1, J-1)$）すると、行カテゴリの主座標は $F = D_r^{-1/2} U \Lambda$、列カテゴリの主座標は $G = D_c^{-1/2} V \Lambda$ で与えられる。</p>
+<p>ここで $S$ の全成分の2乗和、すなわち $\mathrm{tr}(S^\top S)$ を計算してみると、独立性のカイ二乗検定統計量 $\chi^2$ との密接な関係が現れる。</p>
+<p>$$
+\sum_{k=1}^K \lambda_k^2 = \mathrm{tr}(S^\top S) = \sum_{i=1}^I \sum_{j=1}^J \frac{(p_{ij} - r_i c_j)^2}{r_i c_j} = \frac{1}{n} \sum_{i=1}^I \sum_{j=1}^J \frac{(n_{ij} - n r_i c_j)^2}{n r_i c_j} = \frac{\chi^2}{n}
+$$</p>
+<p>この $\chi^2 / n$ を<strong>総イナーシャ</strong>と呼ぶ。主成分分析で全分散を固有値に分解したのと同じように、対応分析では総イナーシャ $\chi^2 / n$ を各軸の固有値 $\lambda_k^2$ に分解し、寄与率 $\lambda_k^2 / (\chi^2/n)$ で低次元表現の再現度を評価する。</p>
+<p>飲料の表で確かめておこう。期待度数は $(25, 12.5, 12.5)$ が上下の行に並ぶ。よってカイ二乗統計量は</p>
+<p>$$
+\chi^2 = 2 \times \left(\frac{15^2}{25} + \frac{(-7.5)^2}{12.5} + \frac{(-7.5)^2}{12.5}\right) = 2 \times (9 + 4.5 + 4.5) = 36
+$$</p>
+<p>であり、総イナーシャは $\chi^2 / n = 36 / 100 = 0.36$ となる。行数が $I=2$ なので非ゼロの特異値は最大 $K = \min(2-1, 3-1) = 1$ 個しかなく、$\lambda_1^2 = 0.36$ すなわち $\lambda_1 = 0.6$ がすべてのイナーシャを1軸で説明し切る。また、個体とカテゴリの反応を $0/1$ のダミー行列で表したデータに対し、行スコアと列スコアの相関係数を最大化する<strong>数量化III類</strong>（林の数量化III類）は、数学的に対応分析と同じ固有値問題を解いており、得られる最大相関係数が特異値 $\lambda_1$ に一致する。</p>
+<h2>分岐で予測を作る決定木とアンサンブル学習</h2>
+<p>説明変数と目的変数の関係が「気温が $25^\circ\mathrm{C}$ 以上かつ湿度が $70\%$ 以上なら売上が急増する」といった段階的な条件分岐で決まる場合、線形回帰やロジスティック回帰では交互作用項を手動で増やさなければ捉えにくい。データを説明変数の閾値によって再帰的に2分割し、木構造で予測ルールを表す手法が<strong>決定木</strong>であり、分類と回帰の両方を統一的に扱うアルゴリズムとして <strong>CART</strong>（Classification and Regression Trees）が広く使われる。</p>
+<p>分類木では、分割後の子ノードがなるべく単一クラスに揃う（純度が高まる）ような説明変数と閾値の組を探す。ノード $t$ に含まれるクラス $k$ の割合を $p_k$ とすると、不純度の指標として次の2つが代表的である。</p>
+<p>$$
+G(t) = 1 - \sum_{k=1}^K p_k^2 \qquad \text{（ジニ不純度）}, \qquad H(t) = -\sum_{k=1}^K p_k \log_2 p_k \qquad \text{（エントロピー）}
+$$</p>
+<p>ある分割によってデータ数 $N_t$ の親ノード $t$ が、データ数 $N_L, N_R$ の左右の子ノード $t_L, t_R$ に分かれたとき、不純度の減少量 $\Delta I$ は親の不純度から子の不純度の重み付き平均を引いて測る。</p>
+<p>$$
+\Delta I = I(t) - \left(\frac{N_L}{N_t} I(t_L) + \frac{N_R}{N_t} I(t_R)\right)
+$$</p>
+<p>10人の受講生データ（合格5人、不合格5人）で具体的に比べよう。親ノードのジニ不純度は $G(t) = 1 - 0.5^2 - 0.5^2 = 0.50$、エントロピーは $H(t) = -(0.5\log_2 0.5 + 0.5\log_2 0.5) = 1.00$ である。ここで2つの分割候補を比較する。</p>
+<ol>
+<li>分割案A（演習提出あり／なし）：左ノードが（合格4, 不合格1）、右ノードが（合格1, 不合格4）</li>
+<li>分割案B（出席率80%以上／未満）：左ノードが（合格4, 不合格2）、右ノードが（合格1, 不合格3）</li>
+</ol>
+<p>分割案Aでは左右ともデータ数 $5$ で、ジニ不純度は $G(t_L) = G(t_R) = 1 - 0.8^2 - 0.2^2 = 1 - 0.64 - 0.04 = 0.32$ となる。重み付き平均は $0.5 \times 0.32 + 0.5 \times 0.32 = 0.32$ なので、ジニ不純度の減少量は $\Delta G_A = 0.50 - 0.32 = 0.18$ である。</p>
+<p>分割案Bでは左ノードがデータ数 $6$ で $G(t_L) = 1 - (4/6)^2 - (2/6)^2 = 1 - 16/36 - 4/36 = 16/36 = 4/9$、右ノードがデータ数 $4$ で $G(t_R) = 1 - (1/4)^2 - (3/4)^2 = 1 - 1/16 - 9/16 = 6/16 = 3/8$ となる。重み付き平均は $\frac{6}{10}\cdot\frac{4}{9} + \frac{4}{10}\cdot\frac{3}{8} = \frac{4}{15} + \frac{3}{20} = \frac{25}{60} = \frac{5}{12} \approx 0.4167$ であり、減少量は $\Delta G_B = 0.50 - 0.4167 = 0.0833$ にとどまる。エントロピーで計算しても、$\Delta H_A \approx 1.00 - 0.7219 = 0.2781$ が $\Delta H_B \approx 1.00 - 0.8755 = 0.1245$ を大きく上回るため、CARTは分割案Aを採用する。</p>
+<p>目的変数が連続値の回帰木では、各ノードの予測値をノード内平均 $\bar{y}_t$ とし、不純度の代わりに残差平方和（あるいは平均二乗誤差）を用いる。すなわち分割による平方和減少量</p>
+<p>$$
+\Delta \mathrm{SSE} = \sum_{i \in t}(y_i - \bar{y}_t)^2 - \left(\sum_{i \in t_L}(y_i - \bar{y}_{t_L})^2 + \sum_{i \in t_R}(y_i - \bar{y}_{t_R})^2\right)
+$$</p>
+<p>を最大化する分割を選ぶ。</p>
+<p>決定木は葉ノードが1件になるまで分割を続ければ訓練データの誤差を $0$ にできるが、訓練データのノイズまで覚え込んでしまい未知データへの予測精度が落ちる（過学習）。これを防ぐため、CARTでは一度十分に大きな木 $T_0$ を成長させたのち、葉ノード数 $|T|$ にペナルティを課したコスト複雑度基準</p>
+<p>$$
+R_\alpha(T) = R(T) + \alpha |T|
+$$</p>
+<p>を最小化するように枝を切り落とす<strong>剪定</strong>（プルーニング）を行う。ここで $R(T)$ は木 $T$ の誤分類率や残差平方和、$\alpha \ge 0$ は交差検証で選ぶ調整パラメータである。</p>
+<p>単一の決定木は解釈しやすい反面、訓練データがわずかに変わるだけで根元付近の分割が入れ替わり、予測結果が大きくぶれる（高バリアンス）弱点を持つ。複数の決定木を組み合わせて予測を安定化・高精度化する仕組みがアンサンブル学習である。</p>
+<p><strong>バギング</strong>（Bootstrap Aggregating）は、元のデータから重複を許すブートストラップ標本を $B$ 個生成し、それぞれから独立に深い決定木を学習させて、回帰なら平均、分類なら多数決で統合する。互いに異なる標本から作った予測器を平均することで、バイアスをほとんど増やさずに予測の分散を引き下げる効果がある。ただし強い説明変数が1つあると、どの木も似た構造になり相関が残ってしまう。そこで各ノードの分割候補を全 $p$ 個の説明変数からランダムに選んだ一部（分類では $\sqrt{p}$ 個程度、回帰では $p/3$ 個程度）に制限し、木同士の相関をさらに下げる拡張が<strong>ランダムフォレスト</strong>である。</p>
+<p>バギングやランダムフォレストが複数の木を並列に作るのに対し、<strong>ブースティング</strong>は浅い決定木（弱学習器）を直列に積み上げる。前の段階までのモデルが誤分類したデータに大きな重みを付けて次の木を学習する AdaBoost や、現在のモデルの損失関数の負の勾配（二乗誤差なら残差そのもの）を目的変数として次の回帰木を当てはめていく勾配ブースティングがある。ブースティングは主にバイアスを段階的に削る働きをするため、学習率を小さく抑えたり木の本数を検証データで監視したりして過学習を避ける工夫が伴う。</p>
+
+<div id="fig-ch26"></div>
+
+<div id="fig-ch26-b"></div>
+<h2>確認問題</h2>
+<p><strong>問1</strong>
+標準化された2変数 $\mathbf{X} = (X_1, X_2)^\top$ と1変数 $Y$ の相関行列が次で与えられている。</p>
+<p>$$
+\Sigma_{XX} = \begin{pmatrix} 1 &amp; 0.25 \\ 0.25 &amp; 1 \end{pmatrix}, \qquad \Sigma_{XY} = \begin{pmatrix} 0.70 \\ 0.55 \end{pmatrix}, \qquad \Sigma_{YY} = 1
+$$</p>
+<p>$\mathbf{X}$ と $Y$ の間の正準相関係数 $\rho_1$ と、第1正準変量 $u_1 = \mathbf{a}_1^\top \mathbf{X}$（ただし $\mathrm{Var}(u_1) = 1$）を求めよ。</p>
+<p><strong>問2</strong>
+2つの地域（都市部・地方部）と3つの移動手段（電車・自動車・自転車）に関する $n = 100$ 人のクロス集計表が次のように得られた。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">地域</th>
+<th style="text-align:center">電車</th>
+<th style="text-align:center">自動車</th>
+<th style="text-align:center">自転車</th>
+<th style="text-align:center">計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">都市部</td>
+<td style="text-align:center">30</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">50</td>
+</tr>
+<tr>
+<td style="text-align:left">地方部</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">30</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">50</td>
+</tr>
+<tr>
+<td style="text-align:left">計</td>
+<td style="text-align:center">40</td>
+<td style="text-align:center">40</td>
+<td style="text-align:center">20</td>
+<td style="text-align:center">100</td>
+</tr>
+</tbody>
+</table></div>
+<p>この分割表に対する対応分析において、(1) 都市部と地方部の行プロフィール間のカイ二乗距離の2乗、(2) 総イナーシャ $\chi^2 / n$ と第1特異値 $\lambda_1$ の2乗、をそれぞれ求めよ。</p>
+<p><strong>問3</strong>
+連続値の目的変数 $y$ を持つ6件のデータがあり、説明変数 $x$ の昇順に並べたときの $y$ の値が $(2, 4, 6, 12, 16, 20)$ であった。CARTによる回帰木で最初の分割を行うとき、左3件・右3件に分ける分割案1と、左2件・右4件に分ける分割案2のそれぞれについて残差平方和の減少量 $\Delta\mathrm{SSE}$ を計算し、どちらが選ばれるか答えよ。</p>
+<details class="answer-box"><summary>解答と解説を表示する</summary><div class="answer-body">
+<p><strong>問1の解答</strong>
+$q = 1$ の正準相関分析なので、$\rho_1^2 = \Sigma_{XY}^\top \Sigma_{XX}^{-1}\Sigma_{XY}$ となる。まず $\boldsymbol{\beta} = \Sigma_{XX}^{-1}\Sigma_{XY}$ を連立方程式 $\Sigma_{XX}\boldsymbol{\beta} = \Sigma_{XY}$ から解く。</p>
+<p>$$
+\beta_1 + 0.25\beta_2 = 0.70, \qquad 0.25\beta_1 + \beta_2 = 0.55
+$$</p>
+<p>第2式を4倍して $\beta_1 + 4\beta_2 = 2.20$ とし、第1式を引くと $3.75\beta_2 = 1.50$ より $\beta_2 = 0.40$、第1式へ戻して $\beta_1 = 0.70 - 0.10 = 0.60$ を得る。よって</p>
+<p>$$
+\rho_1^2 = \Sigma_{XY}^\top \boldsymbol{\beta} = 0.70 \times 0.60 + 0.55 \times 0.40 = 0.42 + 0.22 = 0.64
+$$</p>
+<p>となり、正準相関係数は $\rho_1 = \sqrt{0.64} = 0.80$ である（$Y$ を $\mathbf{X}$ に重回帰した重相関係数 $R$ に一致する）。次に $\mathbf{a}_1$ は $\boldsymbol{\beta} = (0.60, 0.40)^\top$ に比例し、$\boldsymbol{\beta}^\top \Sigma_{XX}\boldsymbol{\beta} = \boldsymbol{\beta}^\top \Sigma_{XY} = \rho_1^2 = 0.64$ なので、分散を $1$ に正規化するには $\rho_1 = 0.80$ で割ればよい。したがって $\mathbf{a}_1 = \frac{1}{0.80}(0.60, 0.40)^\top = (0.75, 0.50)^\top$、第1正準変量は $u_1 = 0.75 X_1 + 0.50 X_2$ である。</p>
+<p><strong>問2の解答</strong>
+(1) 行周辺比は $\mathbf{r} = (0.5, 0.5)^\top$、列周辺比は $\mathbf{c} = (0.4, 0.4, 0.2)^\top$ である。都市部の行プロフィールは $(30/50, 10/50, 10/50) = (0.6, 0.2, 0.2)$、地方部の行プロフィールは $(0.2, 0.6, 0.2)$ となる。よってカイ二乗距離の2乗は</p>
+<p>$$
+d_{\chi^2}^2(1, 2) = \frac{(0.6 - 0.2)^2}{0.4} + \frac{(0.2 - 0.6)^2}{0.4} + \frac{(0.2 - 0.2)^2}{0.2} = \frac{0.16}{0.4} + \frac{0.16}{0.4} + 0 = 0.80
+$$</p>
+<p>である。
+(2) 独立時の期待度数は両行とも $(20, 20, 10)$ なので、カイ二乗統計量は</p>
+<p>$$
+\chi^2 = \frac{(30-20)^2}{20} + \frac{(10-20)^2}{20} + \frac{(10-10)^2}{10} + \frac{(10-20)^2}{20} + \frac{(30-20)^2}{20} + \frac{(10-10)^2}{10} = 5 + 5 + 0 + 5 + 5 + 0 = 20
+$$</p>
+<p>となる。総イナーシャは $\chi^2 / n = 20 / 100 = 0.20$ である。行数が $2$ のため非ゼロの特異値は1個（$\min(2-1, 3-1) = 1$）のみ存在し、$\lambda_1^2 = 0.20$ となる。</p>
+<p><strong>問3の解答</strong>
+親ノードの平均は $(2+4+6+12+16+20)/6 = 60/6 = 10$ であり、親ノードの残差平方和は</p>
+<p>$$
+\mathrm{SSE}_{\text{親}} = (2-10)^2 + (4-10)^2 + (6-10)^2 + (12-10)^2 + (16-10)^2 + (20-10)^2 = 64 + 36 + 16 + 4 + 36 + 100 = 256
+$$</p>
+<p>である。分割案1では左が $(2, 4, 6)$（平均 $4$、残差平方和 $4 + 0 + 4 = 8$）、右が $(12, 16, 20)$（平均 $16$、残差平方和 $16 + 0 + 16 = 32$）なので、合計残差平方和は $8 + 32 = 40$、減少量は $\Delta\mathrm{SSE}_1 = 256 - 40 = 216$ となる。</p>
+<p>分割案2では左が $(2, 4)$（平均 $3$、残差平方和 $1 + 1 = 2$）、右が $(6, 12, 16, 20)$（平均 $54/4 = 13.5$、残差平方和 $(-7.5)^2 + (-1.5)^2 + 2.5^2 + 6.5^2 = 56.25 + 2.25 + 6.25 + 42.25 = 107$）なので、合計残差平方和は $2 + 107 = 109$、減少量は $\Delta\mathrm{SSE}_2 = 256 - 109 = 147$ となる。$\Delta\mathrm{SSE}_1 &gt; \Delta\mathrm{SSE}_2$ より、分割案1が選ばれる。</p>
+<p><a href="25_factor_analysis_and_graphical_models.html">前の章へ</a> | <a href="../index.html">目次へ</a> | <a href="27_time_series_analysis.html">次の章へ</a> | <a href="../appendix/formula_reference.html">公式早見表</a></p>
+</div></details>
+<nav class="chapter-footer"><span><a href="25_factor_analysis_and_graphical_models.html">← 第25章 因子分析とグラフィカルモデル</a></span><span><a href="../index.html">目次</a> ・ <a href="../appendix/formula_reference.html">公式早見表</a></span><span><a href="27_time_series_analysis.html">第27章 時系列解析 →</a></span></nav>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/app.js"></script>
+  <script src="../assets/fig_core.js"></script>
+  <script src="../assets/fig_part3.js"></script>
+  <script src="../assets/fig_extra3.js"></script>
+</body>
+</html>
